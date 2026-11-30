@@ -43,6 +43,92 @@ class TestBotsStructure:
         self.bots_client = getattr(self.client, "bots")
 
 
+    def test_update_bot_exists(self):
+        """Test that update_bot method exists with correct signature."""
+        # Check method exists
+        method = getattr(BotsClient, "update_bot", None)
+        assert method is not None, f"Method update_bot does not exist on BotsClient"
+        # Check method is callable
+        assert callable(method), f"update_bot is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"update_bot should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from update_bot"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_update_bot_return_annotation(self):
+        """Test that update_bot has proper return type annotation."""
+        method = getattr(BotsClient, "update_bot")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method update_bot should have return type annotation"
+
+
+    def test_delete_bot_exists(self):
+        """Test that delete_bot method exists with correct signature."""
+        # Check method exists
+        method = getattr(BotsClient, "delete_bot", None)
+        assert method is not None, f"Method delete_bot does not exist on BotsClient"
+        # Check method is callable
+        assert callable(method), f"delete_bot is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"delete_bot should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_bot"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_bot_return_annotation(self):
+        """Test that delete_bot has proper return type annotation."""
+        method = getattr(BotsClient, "delete_bot")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_bot should have return type annotation"
+
+
     def test_get_exists(self):
         """Test that get method exists with correct signature."""
         # Check method exists
@@ -223,101 +309,15 @@ class TestBotsStructure:
         ), f"Method revoke_bot_token should have return type annotation"
 
 
-    def test_update_bot_exists(self):
-        """Test that update_bot method exists with correct signature."""
-        # Check method exists
-        method = getattr(BotsClient, "update_bot", None)
-        assert method is not None, f"Method update_bot does not exist on BotsClient"
-        # Check method is callable
-        assert callable(method), f"update_bot is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"update_bot should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from update_bot"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_update_bot_return_annotation(self):
-        """Test that update_bot has proper return type annotation."""
-        method = getattr(BotsClient, "update_bot")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_bot should have return type annotation"
-
-
-    def test_delete_bot_exists(self):
-        """Test that delete_bot method exists with correct signature."""
-        # Check method exists
-        method = getattr(BotsClient, "delete_bot", None)
-        assert method is not None, f"Method delete_bot does not exist on BotsClient"
-        # Check method is callable
-        assert callable(method), f"delete_bot is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"delete_bot should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_bot"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_delete_bot_return_annotation(self):
-        """Test that delete_bot has proper return type annotation."""
-        method = getattr(BotsClient, "delete_bot")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_bot should have return type annotation"
-
-
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
+            "update_bot",
+            "delete_bot",
             "get",
             "create_bot",
             "rotate_bot_token",
             "revoke_bot_token",
-            "update_bot",
-            "delete_bot",
         ]
         for expected_method in expected_methods:
             assert hasattr(

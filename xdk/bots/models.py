@@ -17,6 +17,18 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
+# Request model for update_bot
+UpdateBotRequest = schemas.UpdateBotRequest
+
+
+# Response model for update_bot
+UpdateBotResponse = schemas.UpdateBotResponse
+
+
+# Response model for delete_bot
+DeleteBotResponse = schemas.DeleteBotResponse
+
+
 # Response model for get
 GetResponse = schemas.GetBotsResponse
 
@@ -39,15 +51,3 @@ RotateBotTokenResponse = schemas.RotateBotTokenResponse
 
 # Response model for revoke_bot_token
 RevokeBotTokenResponse = schemas.RevokeBotTokenResponse
-
-
-# Request model for update_bot
-UpdateBotRequest = schemas.UpdateBotRequest
-
-
-# Response model for update_bot
-UpdateBotResponse = schemas.UpdateBotResponse
-
-
-# Response model for delete_bot
-DeleteBotResponse = schemas.DeleteBotResponse

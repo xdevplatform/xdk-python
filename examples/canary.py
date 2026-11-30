@@ -64,7 +64,7 @@ class _CanaryHttpServer(ThreadingHTTPServer):
 
 class XdkPythonCanaryApp:
     SDK_NAME = "python"
-    SDK_VERSION = "0.12.0"
+    SDK_VERSION = "0.13.0"
 
 
     def __init__(self, enable_live_probes: bool = False) -> None:

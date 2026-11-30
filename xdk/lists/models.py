@@ -29,6 +29,18 @@ AddMemberRequest = schemas.AddListsMemberRequest
 AddMemberResponse = schemas.AddListsMemberResponse
 
 
+# Response model for remove_member_by_user_id
+RemoveMemberByUserIdResponse = schemas.RemoveListsMemberByUserIdResponse
+
+
+# Response model for get_followers
+GetFollowersResponse = schemas.GetListsFollowersResponse
+
+
+# Response model for get_posts
+GetPostsResponse = schemas.GetListsPostsResponse
+
+
 # Response model for get_by_id
 GetByIdResponse = schemas.GetListsByIdResponse
 
@@ -45,21 +57,9 @@ UpdateResponse = schemas.UpdateListsResponse
 DeleteResponse = schemas.DeleteListsResponse
 
 
-# Response model for get_followers
-GetFollowersResponse = schemas.GetListsFollowersResponse
-
-
-# Response model for remove_member_by_user_id
-RemoveMemberByUserIdResponse = schemas.RemoveListsMemberByUserIdResponse
-
-
 # Request model for create
 CreateRequest = schemas.CreateListsRequest
 
 
 # Response model for create
 CreateResponse = schemas.CreateListsResponse
-
-
-# Response model for get_posts
-GetPostsResponse = schemas.GetListsPostsResponse

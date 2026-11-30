@@ -13,7 +13,7 @@ for the generated Python SDK package.
 Generated automatically - do not edit manually.
 -->
 
-The official Python SDK for the X API v2 (`v0.12.0`).
+The official Python SDK for the X API v2 (`v0.13.0`).
 
 ## Installation
 
@@ -93,8 +93,13 @@ client = Client(bearer_token="YOUR_BEARER_TOKEN")
 for post in Cursor(client.posts.search_recent, "xdk", max_results=10).items(limit=25):
     print(post)
 
-# Resilient NDJSON streaming with exponential backoff reconnect
-stream_cfg = StreamConfig(max_retries=5, initial_backoff=1.0, timeout=90.0)
+# Resilient NDJSON streaming with idle timeout & heartbeat handling
+stream_cfg = StreamConfig(
+    max_retries=-1,
+    initial_backoff=1.0,
+    idle_timeout=60.0,
+    on_keep_alive=lambda: None,
+)
 for event in client.stream.posts(stream_config=stream_cfg):
     print(event.data)
 ```

@@ -21,8 +21,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 project = "X API SDK"
 copyright = "2024, X Developer Platform"
 author = "X Developer Platform"
-release = "0.12.0"
-version = "0.12.0"
+release = "0.13.0"
+version = "0.13.0"
 
 # -- General configuration ----------------------------------------------------
 

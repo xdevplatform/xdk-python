@@ -15,9 +15,15 @@ from .client import Client
 from .oauth1_auth import OAuth1, OAuth1AccessToken, OAuth1RequestToken
 from .oauth2_auth import OAuth2PKCEAuth
 from .paginator import Cursor, cursor, PaginationError
-from .streaming import StreamConfig, StreamError, StreamErrorType, StreamState
+from .streaming import (
+    StreamConfig,
+    StreamError,
+    StreamErrorType,
+    StreamIdleTimeoutError,
+    StreamState,
+)
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 __all__ = [
     "Client",
     "Cursor",
@@ -31,5 +37,6 @@ __all__ = [
     "StreamConfig",
     "StreamError",
     "StreamErrorType",
+    "StreamIdleTimeoutError",
     "StreamState",
 ]
