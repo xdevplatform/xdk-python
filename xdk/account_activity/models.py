@@ -17,14 +17,6 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for get_subscriptions
-GetSubscriptionsResponse = schemas.GetAccountActivitySubscriptionsResponse
-
-
-# Response model for get_subscription_count
-GetSubscriptionCountResponse = schemas.GetAccountActivitySubscriptionCountResponse
-
-
 # Response model for validate_subscription
 ValidateSubscriptionResponse = schemas.ValidateAccountActivitySubscriptionResponse
 
@@ -61,5 +53,13 @@ class CreateSubscriptionRequest(
 CreateSubscriptionResponse = schemas.CreateAccountActivitySubscriptionResponse
 
 
+# Response model for get_subscription_count
+GetSubscriptionCountResponse = schemas.GetAccountActivitySubscriptionCountResponse
+
+
 # Response model for delete_subscription
 DeleteSubscriptionResponse = schemas.DeleteAccountActivitySubscriptionResponse
+
+
+# Response model for get_subscriptions
+GetSubscriptionsResponse = schemas.GetAccountActivitySubscriptionsResponse

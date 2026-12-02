@@ -19,53 +19,53 @@ from .oauth2_auth import OAuth2PKCEAuth
 from .oauth1_auth import OAuth1
 from .paginator import Cursor, cursor, PaginationError
 
-from .trends.client import TrendsClient
-
-from .stream.client import StreamClient
-
-from .community_notes.client import CommunityNotesClient
-
-from .chat.client import ChatClient
-
-from .spaces.client import SpacesClient
-
-from .media.client import MediaClient
-
-from .lists.client import ListsClient
-
-from .articles.client import ArticlesClient
-
-from .webhooks.client import WebhooksClient
-
-from .news.client import NewsClient
-
-from .account.client import AccountClient
-
-from .connections.client import ConnectionsClient
-
-from .compliance.client import ComplianceClient
-
-from .calls.client import CallsClient
-
-from .activity.client import ActivityClient
+from .account_activity.client import AccountActivityClient
 
 from .usage.client import UsageClient
 
-from .direct_messages.client import DirectMessagesClient
+from .activity.client import ActivityClient
 
-from .users.client import UsersClient
-
-from .general.client import GeneralClient
+from .account.client import AccountClient
 
 from .bots.client import BotsClient
 
+from .broadcasts.client import BroadcastsClient
+
+from .trends.client import TrendsClient
+
+from .media.client import MediaClient
+
+from .general.client import GeneralClient
+
+from .lists.client import ListsClient
+
+from .connections.client import ConnectionsClient
+
+from .calls.client import CallsClient
+
+from .stream.client import StreamClient
+
+from .webhooks.client import WebhooksClient
+
+from .chat.client import ChatClient
+
 from .posts.client import PostsClient
 
-from .account_activity.client import AccountActivityClient
+from .articles.client import ArticlesClient
+
+from .users.client import UsersClient
+
+from .direct_messages.client import DirectMessagesClient
+
+from .community_notes.client import CommunityNotesClient
 
 from .communities.client import CommunitiesClient
 
-from .broadcasts.client import BroadcastsClient
+from .spaces.client import SpacesClient
+
+from .news.client import NewsClient
+
+from .compliance.client import ComplianceClient
 
 
 class Client:
@@ -107,7 +107,7 @@ class Client:
             retry_backoff: Initial backoff delay in seconds for transient retries (defaults to 0.5).
         """
         self.session = requests.Session()
-        self.session.headers.update({"User-Agent": "xdk-python/0.13.0"})
+        self.session.headers.update({"User-Agent": "xdk-python/0.13.1"})
         self.base_url = base_url.rstrip("/")
         self.bearer_token = bearer_token
         self.timeout = timeout
@@ -140,30 +140,30 @@ class Client:
         # Set up OAuth1 authentication if provided
         self.auth = auth
         # Initialize clients for each tag
-        self.trends = TrendsClient(self)
-        self.stream = StreamClient(self)
-        self.community_notes = CommunityNotesClient(self)
-        self.chat = ChatClient(self)
-        self.spaces = SpacesClient(self)
-        self.media = MediaClient(self)
-        self.lists = ListsClient(self)
-        self.articles = ArticlesClient(self)
-        self.webhooks = WebhooksClient(self)
-        self.news = NewsClient(self)
-        self.account = AccountClient(self)
-        self.connections = ConnectionsClient(self)
-        self.compliance = ComplianceClient(self)
-        self.calls = CallsClient(self)
-        self.activity = ActivityClient(self)
-        self.usage = UsageClient(self)
-        self.direct_messages = DirectMessagesClient(self)
-        self.users = UsersClient(self)
-        self.general = GeneralClient(self)
-        self.bots = BotsClient(self)
-        self.posts = PostsClient(self)
         self.account_activity = AccountActivityClient(self)
-        self.communities = CommunitiesClient(self)
+        self.usage = UsageClient(self)
+        self.activity = ActivityClient(self)
+        self.account = AccountClient(self)
+        self.bots = BotsClient(self)
         self.broadcasts = BroadcastsClient(self)
+        self.trends = TrendsClient(self)
+        self.media = MediaClient(self)
+        self.general = GeneralClient(self)
+        self.lists = ListsClient(self)
+        self.connections = ConnectionsClient(self)
+        self.calls = CallsClient(self)
+        self.stream = StreamClient(self)
+        self.webhooks = WebhooksClient(self)
+        self.chat = ChatClient(self)
+        self.posts = PostsClient(self)
+        self.articles = ArticlesClient(self)
+        self.users = UsersClient(self)
+        self.direct_messages = DirectMessagesClient(self)
+        self.community_notes = CommunityNotesClient(self)
+        self.communities = CommunitiesClient(self)
+        self.spaces = SpacesClient(self)
+        self.news = NewsClient(self)
+        self.compliance = ComplianceClient(self)
 
 
     @property

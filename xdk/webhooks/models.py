@@ -37,14 +37,6 @@ ValidateResponse = schemas.ValidateWebhooksResponse
 DeleteResponse = schemas.DeleteWebhooksResponse
 
 
-# Request model for create_webhook_replay_job
-CreateWebhookReplayJobRequest = schemas.CreateWebhookReplayJobRequest
-
-
-# Response model for create_webhook_replay_job
-CreateWebhookReplayJobResponse = schemas.CreateWebhookReplayJobResponse
-
-
 # Response model for get
 GetResponse = schemas.GetWebhooksResponse
 
@@ -55,3 +47,11 @@ CreateRequest = schemas.CreateWebhooksRequest
 
 # Response model for create
 CreateResponse = schemas.CreateWebhooksResponse
+
+
+# Request model for create_webhook_replay_job
+CreateWebhookReplayJobRequest = schemas.CreateWebhookReplayJobRequest
+
+
+# Response model for create_webhook_replay_job
+CreateWebhookReplayJobResponse = schemas.CreateWebhookReplayJobResponse

@@ -17,12 +17,12 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for delete_all
-DeleteAllResponse = schemas.DeleteAllConnectionsResponse
-
-
 # Response model for delete_by_endpoint
 DeleteByEndpointResponse = schemas.DeleteConnectionsByEndpointResponse
+
+
+# Response model for delete_all
+DeleteAllResponse = schemas.DeleteAllConnectionsResponse
 
 
 # Response model for get_connection_history

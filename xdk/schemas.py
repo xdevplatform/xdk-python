@@ -10967,7 +10967,7 @@ class RemoveChatGroupMembersGroupKeyRotationData(BaseModel):
         List["RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle"]
     ] = Field(
         default=None,
-        description="Message keys re-encrypted with the rotated conversation key.",
+        description="Pin keys re-wrapped with the rotated conversation key.",
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -10990,11 +10990,20 @@ class RemoveChatGroupMembersGroupKeyRotationDataConversationParticipantKeys(Base
 class RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle(BaseModel):
     """Model for RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle"""
 
-    base64_encoded_encrypted_pmk: str = Field(
-        description="Base64-encoded message key, encrypted with the new conversation key."
-    )
     message_sequence_id: str = Field(
         description="Sequence ID of the message the key belongs to."
+    )
+    base64_encoded_encrypted_edit_message_key: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key.",
+    )
+    base64_encoded_encrypted_message_key: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key.",
+    )
+    base64_encoded_encrypted_pmk: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key.",
     )
     pme_sequence_id: Optional[str] = Field(
         default=None, description="Sequence ID of the key's origin event."
@@ -13167,7 +13176,7 @@ class UpdateChatGroupRequest(BaseModel):
     group_name: Optional[str] = Field(default=None, description="Encrypted group name.")
     rotated_pmk_bundle: Optional[List["UpdateChatGroupRotatedPmkBundle"]] = Field(
         default=None,
-        description="Message keys re-encrypted with the rotated conversation key.",
+        description="Pin keys re-wrapped with the rotated conversation key.",
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -13197,11 +13206,20 @@ class UpdateChatGroupResponseData(BaseModel):
 class UpdateChatGroupRotatedPmkBundle(BaseModel):
     """Model for UpdateChatGroupRotatedPmkBundle"""
 
-    base64_encoded_encrypted_pmk: str = Field(
-        description="Base64-encoded message key, encrypted with the new conversation key."
-    )
     message_sequence_id: str = Field(
         description="Sequence ID of the message the key belongs to."
+    )
+    base64_encoded_encrypted_edit_message_key: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key.",
+    )
+    base64_encoded_encrypted_message_key: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key.",
+    )
+    base64_encoded_encrypted_pmk: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key.",
     )
     pme_sequence_id: Optional[str] = Field(
         default=None, description="Sequence ID of the key's origin event."
