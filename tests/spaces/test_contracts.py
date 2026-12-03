@@ -294,8 +294,8 @@ class TestSpacesContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_get_by_creator_ids_request_structure(self):
-        """Test get_by_creator_ids request structure."""
+    def test_get_buyers_request_structure(self):
+        """Test get_buyers request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -308,11 +308,11 @@ class TestSpacesContracts:
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
-            kwargs["user_ids"] = ["test_item"]
+            kwargs["id"] = "test_id"
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.spaces_client, "get_by_creator_ids")
+                method = getattr(self.spaces_client, "get_buyers")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -393,7 +393,7 @@ class TestSpacesContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/spaces/by/creator_ids"
+                expected_path = "/2/spaces/{id}/buyers"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -421,12 +421,12 @@ class TestSpacesContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.get.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for get_by_creator_ids: {e}")
+                    pytest.fail(f"Contract test failed for get_buyers: {e}")
 
 
-    def test_get_by_creator_ids_required_parameters(self):
-        """Test that get_by_creator_ids handles parameters correctly."""
-        method = getattr(self.spaces_client, "get_by_creator_ids")
+    def test_get_buyers_required_parameters(self):
+        """Test that get_buyers handles parameters correctly."""
+        method = getattr(self.spaces_client, "get_buyers")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -446,8 +446,8 @@ class TestSpacesContracts:
                     next(result)
 
 
-    def test_get_by_creator_ids_response_structure(self):
-        """Test get_by_creator_ids response structure validation."""
+    def test_get_buyers_response_structure(self):
+        """Test get_buyers response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -460,10 +460,10 @@ class TestSpacesContracts:
             mock_session.get.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
-            kwargs["user_ids"] = ["test"]
+            kwargs["id"] = "test_value"
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.spaces_client, "get_by_creator_ids")
+            method = getattr(self.spaces_client, "get_buyers")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -497,13 +497,13 @@ class TestSpacesContracts:
                 )
 
 
-    def test_get_by_creator_ids_loopback_http_roundtrip(self):
-        """Execute get_by_creator_ids end-to-end over real TCP loopback HTTP."""
+    def test_get_buyers_loopback_http_roundtrip(self):
+        """Execute get_buyers end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":[{"created_at":"2025-01-15T12:00:00.000Z","creator_id":"test_value","ended_at":"2025-01-15T12:00:00.000Z","host_ids":["test_value"],"id":"1234567890","invited_user_ids":["test_value"],"is_ticketed":true,"lang":"test_value","participant_count":1,"scheduled_start":"2025-01-15T12:00:00.000Z","speaker_ids":["test_value"],"started_at":"2025-01-15T12:00:00.000Z","state":"test_value","subscriber_count":1,"title":"test_value","topic_ids":["test_value"],"updated_at":"2025-01-15T12:00:00.000Z"}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"result_count":1}}'
+        full_mock_json = '{"data":[{"active_follower_count":1,"affiliation":{},"confirmed_email":"test_value","connection_status":["blocking"],"created_at":"2025-01-15T12:00:00.000Z","description":"test_value","entities":{},"id":"1234567890","is_identity_verified":true,"location":"test_value","most_recent_post_id":"test_value","name":"test_value","org_only":true,"parody":true,"pinned_post_id":"test_value","profile_banner_url":"test_value","profile_image_url":"test_value","protected":true,"public_metrics":{"followers_count":1,"following_count":1,"listed_count":1,"post_count":1},"receives_your_chat":"test_value","receives_your_dm":true,"subscriber_count":1,"subscribes_to_you":true,"subscription":{"subscribes_to_you":true},"subscription_type":"test_value","url":"test_value","username":"XDevelopers","verified":true,"verified_followers_count":1,"verified_type":"test_value","withheld":{}}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"result_count":1}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -511,8 +511,8 @@ class TestSpacesContracts:
             )
         )
         kwargs = {}
-        kwargs["user_ids"] = ["test_item"]
-        method = getattr(self.loopback_spaces_client, "get_by_creator_ids")
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_spaces_client, "get_buyers")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -768,8 +768,8 @@ class TestSpacesContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_get_buyers_request_structure(self):
-        """Test get_buyers request structure."""
+    def test_get_by_creator_ids_request_structure(self):
+        """Test get_by_creator_ids request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -782,11 +782,11 @@ class TestSpacesContracts:
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
-            kwargs["id"] = "test_id"
+            kwargs["user_ids"] = ["test_item"]
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.spaces_client, "get_buyers")
+                method = getattr(self.spaces_client, "get_by_creator_ids")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -867,7 +867,7 @@ class TestSpacesContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/spaces/{id}/buyers"
+                expected_path = "/2/spaces/by/creator_ids"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -895,12 +895,12 @@ class TestSpacesContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.get.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for get_buyers: {e}")
+                    pytest.fail(f"Contract test failed for get_by_creator_ids: {e}")
 
 
-    def test_get_buyers_required_parameters(self):
-        """Test that get_buyers handles parameters correctly."""
-        method = getattr(self.spaces_client, "get_buyers")
+    def test_get_by_creator_ids_required_parameters(self):
+        """Test that get_by_creator_ids handles parameters correctly."""
+        method = getattr(self.spaces_client, "get_by_creator_ids")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -920,8 +920,8 @@ class TestSpacesContracts:
                     next(result)
 
 
-    def test_get_buyers_response_structure(self):
-        """Test get_buyers response structure validation."""
+    def test_get_by_creator_ids_response_structure(self):
+        """Test get_by_creator_ids response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -934,10 +934,10 @@ class TestSpacesContracts:
             mock_session.get.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
-            kwargs["id"] = "test_value"
+            kwargs["user_ids"] = ["test"]
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.spaces_client, "get_buyers")
+            method = getattr(self.spaces_client, "get_by_creator_ids")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -971,13 +971,13 @@ class TestSpacesContracts:
                 )
 
 
-    def test_get_buyers_loopback_http_roundtrip(self):
-        """Execute get_buyers end-to-end over real TCP loopback HTTP."""
+    def test_get_by_creator_ids_loopback_http_roundtrip(self):
+        """Execute get_by_creator_ids end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":[{"active_follower_count":1,"affiliation":{},"confirmed_email":"test_value","connection_status":["blocking"],"created_at":"2025-01-15T12:00:00.000Z","description":"test_value","entities":{},"id":"1234567890","is_identity_verified":true,"location":"test_value","most_recent_post_id":"test_value","name":"test_value","org_only":true,"parody":true,"pinned_post_id":"test_value","profile_banner_url":"test_value","profile_image_url":"test_value","protected":true,"public_metrics":{"followers_count":1,"following_count":1,"listed_count":1,"post_count":1},"receives_your_chat":"test_value","receives_your_dm":true,"subscriber_count":1,"subscribes_to_you":true,"subscription":{"subscribes_to_you":true},"subscription_type":"test_value","url":"test_value","username":"XDevelopers","verified":true,"verified_followers_count":1,"verified_type":"test_value","withheld":{}}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"result_count":1}}'
+        full_mock_json = '{"data":[{"created_at":"2025-01-15T12:00:00.000Z","creator_id":"test_value","ended_at":"2025-01-15T12:00:00.000Z","host_ids":["test_value"],"id":"1234567890","invited_user_ids":["test_value"],"is_ticketed":true,"lang":"test_value","participant_count":1,"scheduled_start":"2025-01-15T12:00:00.000Z","speaker_ids":["test_value"],"started_at":"2025-01-15T12:00:00.000Z","state":"test_value","subscriber_count":1,"title":"test_value","topic_ids":["test_value"],"updated_at":"2025-01-15T12:00:00.000Z"}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"result_count":1}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -985,8 +985,8 @@ class TestSpacesContracts:
             )
         )
         kwargs = {}
-        kwargs["id"] = "test_id"
-        method = getattr(self.loopback_spaces_client, "get_buyers")
+        kwargs["user_ids"] = ["test_item"]
+        method = getattr(self.loopback_spaces_client, "get_by_creator_ids")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)

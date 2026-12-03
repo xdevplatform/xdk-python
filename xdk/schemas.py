@@ -9502,11 +9502,15 @@ class MuteChatUserRequest(BaseModel):
     user_id: str = Field(description="The user to mute.")
     broadcast_id: Optional[str] = Field(
         default=None,
-        description="A broadcast whose host's chats the user is muted in. Required with `message_id`.",
+        description="A live broadcast whose host's chats the user is muted in. Required with `message_id`. Cannot be combined with `host_id`.",
     )
     end_at_ms: Optional[str] = Field(
         default=None,
         description="The Unix timestamp in milliseconds when the mute expires. Omit this field to mute indefinitely.",
+    )
+    host_id: Optional[str] = Field(
+        default=None,
+        description="The host whose chats the user is muted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`.",
     )
     message_id: Optional[str] = Field(
         default=None,

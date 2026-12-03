@@ -23,7 +23,7 @@ from .streaming import (
     StreamState,
 )
 
-__version__ = "0.13.1"
+__version__ = "0.13.2"
 __all__ = [
     "Client",
     "Cursor",
