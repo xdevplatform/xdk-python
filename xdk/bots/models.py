@@ -29,18 +29,6 @@ UpdateBotResponse = schemas.UpdateBotResponse
 DeleteBotResponse = schemas.DeleteBotResponse
 
 
-# Request model for rotate_bot_token
-RotateBotTokenRequest = schemas.RotateBotTokenRequest
-
-
-# Response model for rotate_bot_token
-RotateBotTokenResponse = schemas.RotateBotTokenResponse
-
-
-# Response model for revoke_bot_token
-RevokeBotTokenResponse = schemas.RevokeBotTokenResponse
-
-
 # Response model for get
 GetResponse = schemas.GetBotsResponse
 
@@ -51,3 +39,15 @@ CreateBotRequest = schemas.CreateBotRequest
 
 # Response model for create_bot
 CreateBotResponse = schemas.CreateBotResponse
+
+
+# Request model for rotate_bot_token
+RotateBotTokenRequest = schemas.RotateBotTokenRequest
+
+
+# Response model for rotate_bot_token
+RotateBotTokenResponse = schemas.RotateBotTokenResponse
+
+
+# Response model for revoke_bot_token
+RevokeBotTokenResponse = schemas.RevokeBotTokenResponse

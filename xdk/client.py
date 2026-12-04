@@ -19,53 +19,208 @@ from .oauth2_auth import OAuth2PKCEAuth
 from .oauth1_auth import OAuth1
 from .paginator import Cursor, cursor, PaginationError
 
-from .community_notes.client import CommunityNotesClient
-
 from .posts.client import PostsClient
 
-from .users.client import UsersClient
-
-from .media.client import MediaClient
-
-from .activity.client import ActivityClient
-
-from .direct_messages.client import DirectMessagesClient
-
-from .bots.client import BotsClient
-
-from .broadcasts.client import BroadcastsClient
-
 from .compliance.client import ComplianceClient
-
-from .news.client import NewsClient
-
-from .lists.client import ListsClient
-
-from .spaces.client import SpacesClient
-
-from .chat.client import ChatClient
-
-from .general.client import GeneralClient
-
-from .webhooks.client import WebhooksClient
 
 from .calls.client import CallsClient
 
 from .connections.client import ConnectionsClient
 
-from .stream.client import StreamClient
+from .users.client import UsersClient
 
 from .usage.client import UsageClient
+
+from .articles.client import ArticlesClient
+
+from .direct_messages.client import DirectMessagesClient
+
+from .communities.client import CommunitiesClient
+
+from .lists.client import ListsClient
+
+from .broadcasts.client import BroadcastsClient
+
+from .news.client import NewsClient
+
+from .webhooks.client import WebhooksClient
+
+from .community_notes.client import CommunityNotesClient
+
+from .activity.client import ActivityClient
 
 from .account_activity.client import AccountActivityClient
 
 from .trends.client import TrendsClient
 
-from .articles.client import ArticlesClient
+from .media.client import MediaClient
+
+from .chat.client import ChatClient
+
+from .spaces.client import SpacesClient
+
+from .stream.client import StreamClient
+
+from .bots.client import BotsClient
+
+from .general.client import GeneralClient
 
 from .account.client import AccountClient
 
-from .communities.client import CommunitiesClient
+
+def _ci_header(headers: Any, name: str) -> Optional[str]:
+    """Case-insensitive header lookup tolerant of dicts, requests headers, and Mocks."""
+    if headers is None:
+        return None
+    if hasattr(headers, "get"):
+        val = headers.get(name)
+        if isinstance(val, str) and val:
+            return val
+    if hasattr(headers, "items"):
+        target = name.lower()
+        try:
+            for k, v in headers.items():
+                if (
+                    isinstance(k, str)
+                    and k.lower() == target
+                    and isinstance(v, str)
+                    and v
+                ):
+                    return v
+        except Exception:
+            pass
+    return None
+
+
+def _parse_float(value: Any) -> Optional[float]:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        parsed = float(value)
+        return parsed if parsed == parsed else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_int(value: Any) -> Optional[int]:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().lstrip("-").isdigit():
+        try:
+            return int(value.strip())
+        except ValueError:
+            return None
+    return None
+
+
+def _parse_str(data: Dict[str, Any], key: str) -> Optional[str]:
+    val = data.get(key)
+    return val if isinstance(val, str) and val else None
+
+
+def _parse_str_list(data: Dict[str, Any], key: str) -> List[str]:
+    val = data.get(key)
+    if not isinstance(val, list):
+        return []
+    return [item for item in val if isinstance(item, str)]
+
+
+class ApiError(requests.HTTPError):
+    """HTTP error raised by the X API with structured RFC 7807 fields and correlation metadata.
+
+    Subclasses ``requests.HTTPError`` for full backwards compatibility.
+    """
+
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: Optional[int] = None,
+        response: Optional[requests.Response] = None,
+        request: Optional[Any] = None,
+        data: Optional[Any] = None,
+        request_id: Optional[str] = None,
+        retry_after: Optional[float] = None,
+        api_version: Optional[str] = None,
+    ):
+        super().__init__(message, response=response, request=request)
+        self.status_code: Optional[int] = status_code
+        self.data: Optional[Any] = data
+        self.request_id: Optional[str] = request_id
+        self.retry_after: Optional[float] = retry_after
+        self.api_version: Optional[str] = api_version
+        obj = data if isinstance(data, dict) else {}
+        self.error_type: Optional[str] = _parse_str(obj, "type")
+        self.title: Optional[str] = _parse_str(obj, "title")
+        self.detail: Optional[str] = _parse_str(obj, "detail")
+        self.missing_scopes: List[str] = _parse_str_list(obj, "missing_scopes")
+        self.provided_auth_type: Optional[str] = _parse_str(obj, "provided_auth_type")
+        self.supported_auth_types: List[str] = _parse_str_list(
+            obj, "supported_auth_types"
+        )
+        self.used: Optional[int] = _parse_int(obj.get("used"))
+        self.cap: Optional[int] = _parse_int(obj.get("cap"))
+        self.billing_url: Optional[str] = _parse_str(obj, "billing_url")
+        self.limit_scope: Optional[str] = _parse_str(obj, "limit_scope")
+        self.limit_window: Optional[str] = _parse_str(obj, "limit_window")
+        self.limit: Optional[int] = _parse_int(obj.get("limit"))
+        self.remaining: Optional[int] = _parse_int(obj.get("remaining"))
+        self.reset: Optional[int] = _parse_int(obj.get("reset"))
+        if self.retry_after is None:
+            self.retry_after = _parse_float(obj.get("retry_after"))
+
+
+    @classmethod
+    def from_response(cls, response: requests.Response) -> "ApiError":
+        status_code = getattr(response, "status_code", None)
+        headers = getattr(response, "headers", None)
+        request_id = _ci_header(headers, "x-request-id")
+        api_version = _ci_header(headers, "api-version")
+        retry_after = _parse_float(_ci_header(headers, "retry-after"))
+        data: Optional[Any] = None
+        try:
+            parsed = response.json()
+            if isinstance(parsed, (dict, list)):
+                data = parsed
+        except Exception:
+            text = getattr(response, "text", None)
+            if isinstance(text, str) and text:
+                data = text
+        detail: Optional[str] = None
+        if isinstance(data, dict):
+            detail = (
+                _parse_str(data, "detail")
+                or _parse_str(data, "message")
+                or _parse_str(data, "title")
+                or _parse_str(data, "error_description")
+                or _parse_str(data, "error")
+            )
+            if (
+                detail is None
+                and isinstance(data.get("errors"), list)
+                and data["errors"]
+            ):
+                first = data["errors"][0]
+                if isinstance(first, dict):
+                    detail = _parse_str(first, "detail") or _parse_str(first, "message")
+        msg = f"HTTP {status_code}" if status_code is not None else "HTTP Error"
+        if detail:
+            msg = f"{msg}: {detail}"
+        if request_id:
+            msg = f"{msg} (x-request-id: {request_id})"
+        return cls(
+            msg,
+            status_code=status_code if isinstance(status_code, int) else None,
+            response=response,
+            request=getattr(response, "request", None),
+            data=data,
+            request_id=request_id,
+            retry_after=retry_after,
+            api_version=api_version,
+        )
 
 
 class Client:
@@ -88,6 +243,7 @@ class Client:
         timeout: Optional[float] = None,
         max_retries: int = 0,
         retry_backoff: float = 0.5,
+        api_minor_version: Optional[Union[int, str]] = None,
     ):
         """Initialize the X API client.
         Args:
@@ -105,9 +261,15 @@ class Client:
             timeout: Optional default request timeout in seconds.
             max_retries: Maximum retry attempts on transient 429/5xx responses (defaults to 0).
             retry_backoff: Initial backoff delay in seconds for transient retries (defaults to 0.5).
+            api_minor_version: Optional X API minor version to send via the ``x-api-minor-version`` header.
         """
         self.session = requests.Session()
-        self.session.headers.update({"User-Agent": "xdk-python/0.13.2"})
+        self.session.headers.update({"User-Agent": "xdk-python/0.14.0"})
+        self.api_minor_version = (
+            str(api_minor_version) if api_minor_version is not None else None
+        )
+        if self.api_minor_version:
+            self.session.headers["x-api-minor-version"] = self.api_minor_version
         self.base_url = base_url.rstrip("/")
         self.bearer_token = bearer_token
         self.timeout = timeout
@@ -140,30 +302,30 @@ class Client:
         # Set up OAuth1 authentication if provided
         self.auth = auth
         # Initialize clients for each tag
-        self.community_notes = CommunityNotesClient(self)
         self.posts = PostsClient(self)
-        self.users = UsersClient(self)
-        self.media = MediaClient(self)
-        self.activity = ActivityClient(self)
-        self.direct_messages = DirectMessagesClient(self)
-        self.bots = BotsClient(self)
-        self.broadcasts = BroadcastsClient(self)
         self.compliance = ComplianceClient(self)
-        self.news = NewsClient(self)
-        self.lists = ListsClient(self)
-        self.spaces = SpacesClient(self)
-        self.chat = ChatClient(self)
-        self.general = GeneralClient(self)
-        self.webhooks = WebhooksClient(self)
         self.calls = CallsClient(self)
         self.connections = ConnectionsClient(self)
-        self.stream = StreamClient(self)
+        self.users = UsersClient(self)
         self.usage = UsageClient(self)
+        self.articles = ArticlesClient(self)
+        self.direct_messages = DirectMessagesClient(self)
+        self.communities = CommunitiesClient(self)
+        self.lists = ListsClient(self)
+        self.broadcasts = BroadcastsClient(self)
+        self.news = NewsClient(self)
+        self.webhooks = WebhooksClient(self)
+        self.community_notes = CommunityNotesClient(self)
+        self.activity = ActivityClient(self)
         self.account_activity = AccountActivityClient(self)
         self.trends = TrendsClient(self)
-        self.articles = ArticlesClient(self)
+        self.media = MediaClient(self)
+        self.chat = ChatClient(self)
+        self.spaces = SpacesClient(self)
+        self.stream = StreamClient(self)
+        self.bots = BotsClient(self)
+        self.general = GeneralClient(self)
         self.account = AccountClient(self)
-        self.communities = CommunitiesClient(self)
 
 
     @property
@@ -238,6 +400,14 @@ class Client:
                 time.sleep(max(0.0, delay))
                 continue
             return response
+
+
+    def _raise_for_status(self, response: requests.Response) -> None:
+        """Raise ApiError (a requests.HTTPError subclass) on HTTP 4xx/5xx responses."""
+        status_code = getattr(response, "status_code", None)
+        if isinstance(status_code, int) and status_code >= 400:
+            raise ApiError.from_response(response)
+        response.raise_for_status()
 
 
     def get_authorization_url(self, state=None):

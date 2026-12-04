@@ -17,10 +17,6 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for delete_by_endpoint
-DeleteByEndpointResponse = schemas.DeleteConnectionsByEndpointResponse
-
-
 # Response model for get_connection_history
 GetConnectionHistoryResponse = schemas.GetConnectionHistoryResponse
 
@@ -31,6 +27,10 @@ DeleteByUuidsRequest = schemas.DeleteConnectionsByUuidsRequest
 
 # Response model for delete_by_uuids
 DeleteByUuidsResponse = schemas.DeleteConnectionsByUuidsResponse
+
+
+# Response model for delete_by_endpoint
+DeleteByEndpointResponse = schemas.DeleteConnectionsByEndpointResponse
 
 
 # Response model for delete_all

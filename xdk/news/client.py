@@ -180,7 +180,7 @@ class NewsClient:
                 headers=_build_request_headers(),
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
@@ -321,7 +321,7 @@ class NewsClient:
                 headers=_build_request_headers(),
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable

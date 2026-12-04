@@ -24,21 +24,21 @@ from .. import schemas
 if TYPE_CHECKING:
     from ..client import Client
 from .models import (
-    GetScheduledCallResponse,
-    UpdateScheduledCallRequest,
-    UpdateScheduledCallResponse,
-    CancelScheduledCallResponse,
+    CreateCallRequest,
+    CreateCallResponse,
     ListScheduledResponse,
     ScheduleCallRequest,
     ScheduleCallResponse,
-    GetCallResponse,
-    LeaveCallResponse,
     JoinCallRequest,
     JoinCallResponse,
     RespondToScheduledCallRequest,
     RespondToScheduledCallResponse,
-    CreateCallRequest,
-    CreateCallResponse,
+    GetCallResponse,
+    LeaveCallResponse,
+    GetScheduledCallResponse,
+    UpdateScheduledCallRequest,
+    UpdateScheduledCallResponse,
+    CancelScheduledCallResponse,
 )
 
 
@@ -50,221 +50,15 @@ class CallsClient:
         self.client = client
 
 
-    def get_scheduled_call(
-        self,
-        id: str,
-        scheduled_call_fields: Optional[
-            List[
-                Literal[
-                    "calendar",
-                    "call_id",
-                    "description",
-                    "end_time",
-                    "id",
-                    "join_url",
-                    "occurrence_start_time",
-                    "recurrence",
-                    "start_time",
-                    "status",
-                    "time_zone",
-                    "title",
-                ]
-            ]
-        ] = None,
-        expansions: Optional[
-            List[Literal["call_id", "invitees", "organizer_id"]]
-        ] = None,
-        call_fields: Optional[
-            List[
-                Literal[
-                    "conversation_id",
-                    "created_at",
-                    "id",
-                    "join_policy",
-                    "join_url",
-                    "participant_count",
-                    "title",
-                    "viewer_may_join",
-                ]
-            ]
-        ] = None,
-        user_fields: Optional[
-            List[
-                Literal[
-                    "active_follower_count",
-                    "confirmed_email",
-                    "connection_status",
-                    "created_at",
-                    "description",
-                    "entities",
-                    "id",
-                    "is_identity_verified",
-                    "location",
-                    "name",
-                    "org_only",
-                    "parody",
-                    "profile_banner_url",
-                    "profile_image_url",
-                    "protected",
-                    "public_metrics",
-                    "receives_your_chat",
-                    "receives_your_dm",
-                    "subscriber_count",
-                    "subscribes_to_you",
-                    "subscription",
-                    "subscription_type",
-                    "url",
-                    "username",
-                    "verified",
-                    "verified_followers_count",
-                    "verified_type",
-                    "withheld",
-                ]
-            ]
-        ] = None,
-    ) -> GetScheduledCallResponse:
+    def create_call(self, body: CreateCallRequest) -> CreateCallResponse:
         """
-        Get a Scheduled Call
-        Returns a scheduled call the authenticated user organizes or is invited to, at its occurrence running now or its next one within a year: its time, call, recurrence and who is invited and how they answered. Changes can take a few seconds to show here. Use scheduled_call.fields to select which fields are returned.
-        Args:
-            id: id
-            scheduled_call_fields: A comma separated list of ScheduledCall fields to display.
-            expansions: A comma separated list of fields to expand.
-            call_fields: A comma separated list of Call fields to display.
-            user_fields: A comma separated list of User fields to display.
-            Returns:
-            GetScheduledCallResponse: Response data
-        """
-        url = self.client.base_url + "/2/calls/scheduled/{id}"
-        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
-        # Per-request authentication headers are built dynamically below without mutating session.headers
-        params = {}
-        if scheduled_call_fields is not None:
-            params["scheduled_call.fields"] = ",".join(
-                str(item) for item in scheduled_call_fields
-            )
-        if expansions is not None:
-            params["expansions"] = ",".join(str(item) for item in expansions)
-        if call_fields is not None:
-            params["call.fields"] = ",".join(str(item) for item in call_fields)
-        if user_fields is not None:
-            params["user.fields"] = ",".join(str(item) for item in user_fields)
-        headers = {}
-        # Prepare request data
-        json_data = None
-        # Select authentication method based on endpoint requirements and available credentials
-        # Priority strategy (matches TypeScript):
-        # 1. If endpoint only accepts one method, use that (if available)
-        # 2. If endpoint accepts multiple methods:
-        #    - For write operations (POST/PUT/DELETE/PATCH): Prefer OAuth1 > OAuth2 User Token > Bearer Token
-        #    - For read operations (GET): Prefer Bearer Token > OAuth2 User Token > OAuth1
-        # 3. If no security requirements in OpenAPI spec: omit Authorization header
-        selected_auth = None
-        # Check what auth methods we have available
-        available_bearer = bool(self.client.bearer_token)
-        available_oauth2 = bool(self.client.access_token)
-        available_oauth1 = bool(self.client.auth and self.client.auth.access_token)
-        # Count acceptable schemes
-        acceptable_schemes = []
-        acceptable_schemes.append("OAuth2UserToken")
-        acceptable_schemes.append("UserToken")
-        # If only one scheme is acceptable, use it if available
-        if len(acceptable_schemes) == 1:
-            scheme = acceptable_schemes[0]
-            if scheme == "BearerToken" and available_bearer:
-                selected_auth = "bearer_token"
-            elif scheme == "OAuth2UserToken" and available_oauth2:
-                selected_auth = "oauth2_user_context"
-            elif scheme == "UserToken" and available_oauth1:
-                selected_auth = "oauth1"
-        # Multiple schemes acceptable - use priority based on operation type
-        elif len(acceptable_schemes) > 1:
-            is_write_operation = "GET" in ["POST", "PUT", "DELETE", "PATCH"]
-            if is_write_operation:
-                # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
-                if "UserToken" in acceptable_schemes and available_oauth1:
-                    selected_auth = "oauth1"
-                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
-                    selected_auth = "oauth2_user_context"
-                elif "BearerToken" in acceptable_schemes and available_bearer:
-                    selected_auth = "bearer_token"
-            else:
-                # Priority for read operations: Bearer Token > OAuth2 User Token > OAuth1
-                if "BearerToken" in acceptable_schemes and available_bearer:
-                    selected_auth = "bearer_token"
-                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
-                    selected_auth = "oauth2_user_context"
-                elif "UserToken" in acceptable_schemes and available_oauth1:
-                    selected_auth = "oauth1"
-        if not selected_auth and acceptable_schemes:
-            raise ValueError(
-                f"Authentication required for this endpoint. Required schemes: {acceptable_schemes}. "
-                f"Available: {[s for s in acceptable_schemes if (s == 'BearerToken' and available_bearer) or (s == 'OAuth2UserToken' and available_oauth2) or (s == 'UserToken' and available_oauth1)]}"
-            )
-        def _build_request_headers() -> Dict[str, str]:
-            req_headers = headers.copy()
-            if selected_auth == "oauth1":
-                # Build OAuth1 header per attempt so retries generate a fresh nonce and timestamp
-                full_url = url
-                if params:
-                    query_string = urllib.parse.urlencode(params)
-                    full_url = f"{url}?{query_string}" if query_string else url
-                req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="GET",
-                    url=full_url,
-                    body="",
-                )
-            elif selected_auth == "bearer_token":
-                if self.client.bearer_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.bearer_token}"
-                elif self.client.access_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
-            elif selected_auth == "oauth2_user_context":
-                if (
-                    self.client.oauth2_auth
-                    and self.client.token
-                    and self.client.is_token_expired()
-                ):
-                    self.client.refresh_token()
-                if self.client.access_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
-            return req_headers
-        # Make the request
-        if self.client.timeout is not None or self.client.max_retries > 0:
-            response = self.client._send_with_retry(
-                "get",
-                url,
-                params=params,
-                headers_factory=_build_request_headers,
-            )
-        else:
-            response = self.client.session.get(
-                url,
-                params=params,
-                headers=_build_request_headers(),
-            )
-        # Check for errors
-        response.raise_for_status()
-        # Parse the response data
-        response_data = response.json()
-        # Convert to Pydantic model if applicable
-        return GetScheduledCallResponse.model_validate(response_data)
-
-
-    def update_scheduled_call(
-        self, id: str, body: UpdateScheduledCallRequest
-    ) -> UpdateScheduledCallResponse:
-        """
-        Update a Scheduled Call
-        Moves, renames or re-invites a scheduled call the authenticated user organizes. Only the fields sent change. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it.
-        Args:
-            id: id
-            body: At least one of `start_time`, `duration_minutes`, `title`, `description`, `invitee_ids`, `recurrence`, `time_zone` is required.
+        Create a Call
+        Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
+        body: Request body
         Returns:
-            UpdateScheduledCallResponse: Response data
+            CreateCallResponse: Response data
         """
-        url = self.client.base_url + "/2/calls/scheduled/{id}"
-        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
+        url = self.client.base_url + "/2/calls"
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
         headers = {}
@@ -304,7 +98,7 @@ class CallsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "PUT" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -335,7 +129,7 @@ class CallsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="PUT",
+                    method="POST",
                     url=full_url,
                     body="",
                 )
@@ -357,155 +151,25 @@ class CallsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "put",
+                "post",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
                 json=json_data,
             )
         else:
-            response = self.client.session.put(
+            response = self.client.session.post(
                 url,
                 params=params,
                 headers=_build_request_headers(),
                 json=json_data,
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return UpdateScheduledCallResponse.model_validate(response_data)
-
-
-    def cancel_scheduled_call(
-        self,
-        id: str,
-        scope: Optional[Literal["all", "this", "this_and_following"]] = None,
-        occurrence_start_time: Optional[str] = None,
-        notify_invitees: Optional[bool] = None,
-    ) -> CancelScheduledCallResponse:
-        """
-        Cancel a Scheduled Call
-        Cancels a scheduled call the authenticated user organizes, and takes it off invitees' calendars. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it. Cancelling what is already cancelled succeeds.
-        Args:
-            id: id
-            scope: Which occurrences: all (the default without occurrence_start_time), this (the default with it), or this_and_following.
-            occurrence_start_time: Start of the occurrence that scope this or this_and_following refers to (RFC 3339).
-            notify_invitees: Whether invitees get an email about it. Defaults to true.
-            Returns:
-            CancelScheduledCallResponse: Response data
-        """
-        url = self.client.base_url + "/2/calls/scheduled/{id}"
-        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
-        # Per-request authentication headers are built dynamically below without mutating session.headers
-        params = {}
-        if scope is not None:
-            params["scope"] = scope
-        if occurrence_start_time is not None:
-            params["occurrence_start_time"] = occurrence_start_time
-        if notify_invitees is not None:
-            params["notify_invitees"] = str(notify_invitees).lower()
-        headers = {}
-        # Prepare request data
-        json_data = None
-        # Select authentication method based on endpoint requirements and available credentials
-        # Priority strategy (matches TypeScript):
-        # 1. If endpoint only accepts one method, use that (if available)
-        # 2. If endpoint accepts multiple methods:
-        #    - For write operations (POST/PUT/DELETE/PATCH): Prefer OAuth1 > OAuth2 User Token > Bearer Token
-        #    - For read operations (GET): Prefer Bearer Token > OAuth2 User Token > OAuth1
-        # 3. If no security requirements in OpenAPI spec: omit Authorization header
-        selected_auth = None
-        # Check what auth methods we have available
-        available_bearer = bool(self.client.bearer_token)
-        available_oauth2 = bool(self.client.access_token)
-        available_oauth1 = bool(self.client.auth and self.client.auth.access_token)
-        # Count acceptable schemes
-        acceptable_schemes = []
-        acceptable_schemes.append("OAuth2UserToken")
-        acceptable_schemes.append("UserToken")
-        # If only one scheme is acceptable, use it if available
-        if len(acceptable_schemes) == 1:
-            scheme = acceptable_schemes[0]
-            if scheme == "BearerToken" and available_bearer:
-                selected_auth = "bearer_token"
-            elif scheme == "OAuth2UserToken" and available_oauth2:
-                selected_auth = "oauth2_user_context"
-            elif scheme == "UserToken" and available_oauth1:
-                selected_auth = "oauth1"
-        # Multiple schemes acceptable - use priority based on operation type
-        elif len(acceptable_schemes) > 1:
-            is_write_operation = "DELETE" in ["POST", "PUT", "DELETE", "PATCH"]
-            if is_write_operation:
-                # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
-                if "UserToken" in acceptable_schemes and available_oauth1:
-                    selected_auth = "oauth1"
-                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
-                    selected_auth = "oauth2_user_context"
-                elif "BearerToken" in acceptable_schemes and available_bearer:
-                    selected_auth = "bearer_token"
-            else:
-                # Priority for read operations: Bearer Token > OAuth2 User Token > OAuth1
-                if "BearerToken" in acceptable_schemes and available_bearer:
-                    selected_auth = "bearer_token"
-                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
-                    selected_auth = "oauth2_user_context"
-                elif "UserToken" in acceptable_schemes and available_oauth1:
-                    selected_auth = "oauth1"
-        if not selected_auth and acceptable_schemes:
-            raise ValueError(
-                f"Authentication required for this endpoint. Required schemes: {acceptable_schemes}. "
-                f"Available: {[s for s in acceptable_schemes if (s == 'BearerToken' and available_bearer) or (s == 'OAuth2UserToken' and available_oauth2) or (s == 'UserToken' and available_oauth1)]}"
-            )
-        def _build_request_headers() -> Dict[str, str]:
-            req_headers = headers.copy()
-            if selected_auth == "oauth1":
-                # Build OAuth1 header per attempt so retries generate a fresh nonce and timestamp
-                full_url = url
-                if params:
-                    query_string = urllib.parse.urlencode(params)
-                    full_url = f"{url}?{query_string}" if query_string else url
-                req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="DELETE",
-                    url=full_url,
-                    body="",
-                )
-            elif selected_auth == "bearer_token":
-                if self.client.bearer_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.bearer_token}"
-                elif self.client.access_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
-            elif selected_auth == "oauth2_user_context":
-                if (
-                    self.client.oauth2_auth
-                    and self.client.token
-                    and self.client.is_token_expired()
-                ):
-                    self.client.refresh_token()
-                if self.client.access_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
-            return req_headers
-        # Make the request
-        if self.client.timeout is not None or self.client.max_retries > 0:
-            response = self.client._send_with_retry(
-                "delete",
-                url,
-                params=params,
-                headers_factory=_build_request_headers,
-            )
-        else:
-            response = self.client.session.delete(
-                url,
-                params=params,
-                headers=_build_request_headers(),
-            )
-        # Check for errors
-        response.raise_for_status()
-        # Parse the response data
-        response_data = response.json()
-        # Convert to Pydantic model if applicable
-        return CancelScheduledCallResponse.model_validate(response_data)
+        return CreateCallResponse.model_validate(response_data)
 
 
     def list_scheduled(
@@ -712,7 +376,7 @@ class CallsClient:
                 headers=_build_request_headers(),
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
@@ -834,11 +498,262 @@ class CallsClient:
                 json=json_data,
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
         return ScheduleCallResponse.model_validate(response_data)
+
+
+    def join_call(self, id: str, body: JoinCallRequest) -> JoinCallResponse:
+        """
+        Join a Call
+        Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
+        Args:
+            id: id
+            body: Request body
+        Returns:
+            JoinCallResponse: Response data
+        """
+        url = self.client.base_url + "/2/calls/{id}/join"
+        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
+        # Per-request authentication headers are built dynamically below without mutating session.headers
+        params = {}
+        headers = {}
+        headers["Content-Type"] = "application/json"
+        # Prepare request data
+        json_data = None
+        if body is not None:
+            json_data = (
+                body.model_dump(exclude_none=True)
+                if hasattr(body, "model_dump")
+                else body
+            )
+        # Select authentication method based on endpoint requirements and available credentials
+        # Priority strategy (matches TypeScript):
+        # 1. If endpoint only accepts one method, use that (if available)
+        # 2. If endpoint accepts multiple methods:
+        #    - For write operations (POST/PUT/DELETE/PATCH): Prefer OAuth1 > OAuth2 User Token > Bearer Token
+        #    - For read operations (GET): Prefer Bearer Token > OAuth2 User Token > OAuth1
+        # 3. If no security requirements in OpenAPI spec: omit Authorization header
+        selected_auth = None
+        # Check what auth methods we have available
+        available_bearer = bool(self.client.bearer_token)
+        available_oauth2 = bool(self.client.access_token)
+        available_oauth1 = bool(self.client.auth and self.client.auth.access_token)
+        # Count acceptable schemes
+        acceptable_schemes = []
+        acceptable_schemes.append("OAuth2UserToken")
+        # If only one scheme is acceptable, use it if available
+        if len(acceptable_schemes) == 1:
+            scheme = acceptable_schemes[0]
+            if scheme == "BearerToken" and available_bearer:
+                selected_auth = "bearer_token"
+            elif scheme == "OAuth2UserToken" and available_oauth2:
+                selected_auth = "oauth2_user_context"
+            elif scheme == "UserToken" and available_oauth1:
+                selected_auth = "oauth1"
+        # Multiple schemes acceptable - use priority based on operation type
+        elif len(acceptable_schemes) > 1:
+            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
+            if is_write_operation:
+                # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
+                if "UserToken" in acceptable_schemes and available_oauth1:
+                    selected_auth = "oauth1"
+                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
+                    selected_auth = "oauth2_user_context"
+                elif "BearerToken" in acceptable_schemes and available_bearer:
+                    selected_auth = "bearer_token"
+            else:
+                # Priority for read operations: Bearer Token > OAuth2 User Token > OAuth1
+                if "BearerToken" in acceptable_schemes and available_bearer:
+                    selected_auth = "bearer_token"
+                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
+                    selected_auth = "oauth2_user_context"
+                elif "UserToken" in acceptable_schemes and available_oauth1:
+                    selected_auth = "oauth1"
+        if not selected_auth and acceptable_schemes:
+            raise ValueError(
+                f"Authentication required for this endpoint. Required schemes: {acceptable_schemes}. "
+                f"Available: {[s for s in acceptable_schemes if (s == 'BearerToken' and available_bearer) or (s == 'OAuth2UserToken' and available_oauth2) or (s == 'UserToken' and available_oauth1)]}"
+            )
+        def _build_request_headers() -> Dict[str, str]:
+            req_headers = headers.copy()
+            if selected_auth == "oauth1":
+                # Build OAuth1 header per attempt so retries generate a fresh nonce and timestamp
+                full_url = url
+                if params:
+                    query_string = urllib.parse.urlencode(params)
+                    full_url = f"{url}?{query_string}" if query_string else url
+                req_headers["Authorization"] = self.client.auth.build_request_header(
+                    method="POST",
+                    url=full_url,
+                    body="",
+                )
+            elif selected_auth == "bearer_token":
+                if self.client.bearer_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.bearer_token}"
+                elif self.client.access_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
+            elif selected_auth == "oauth2_user_context":
+                if (
+                    self.client.oauth2_auth
+                    and self.client.token
+                    and self.client.is_token_expired()
+                ):
+                    self.client.refresh_token()
+                if self.client.access_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
+            return req_headers
+        # Make the request
+        if self.client.timeout is not None or self.client.max_retries > 0:
+            response = self.client._send_with_retry(
+                "post",
+                url,
+                params=params,
+                headers_factory=_build_request_headers,
+                json=json_data,
+            )
+        else:
+            response = self.client.session.post(
+                url,
+                params=params,
+                headers=_build_request_headers(),
+                json=json_data,
+            )
+        # Check for errors
+        self.client._raise_for_status(response)
+        # Parse the response data
+        response_data = response.json()
+        # Convert to Pydantic model if applicable
+        return JoinCallResponse.model_validate(response_data)
+
+
+    def respond_to_scheduled_call(
+        self, id: str, body: RespondToScheduledCallRequest
+    ) -> RespondToScheduledCallResponse:
+        """
+        Respond to a Scheduled Call
+        Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
+        Args:
+            id: id
+            body: Request body
+        Returns:
+            RespondToScheduledCallResponse: Response data
+        """
+        url = self.client.base_url + "/2/calls/scheduled/{id}/rsvp"
+        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
+        # Per-request authentication headers are built dynamically below without mutating session.headers
+        params = {}
+        headers = {}
+        headers["Content-Type"] = "application/json"
+        # Prepare request data
+        json_data = None
+        if body is not None:
+            json_data = (
+                body.model_dump(exclude_none=True)
+                if hasattr(body, "model_dump")
+                else body
+            )
+        # Select authentication method based on endpoint requirements and available credentials
+        # Priority strategy (matches TypeScript):
+        # 1. If endpoint only accepts one method, use that (if available)
+        # 2. If endpoint accepts multiple methods:
+        #    - For write operations (POST/PUT/DELETE/PATCH): Prefer OAuth1 > OAuth2 User Token > Bearer Token
+        #    - For read operations (GET): Prefer Bearer Token > OAuth2 User Token > OAuth1
+        # 3. If no security requirements in OpenAPI spec: omit Authorization header
+        selected_auth = None
+        # Check what auth methods we have available
+        available_bearer = bool(self.client.bearer_token)
+        available_oauth2 = bool(self.client.access_token)
+        available_oauth1 = bool(self.client.auth and self.client.auth.access_token)
+        # Count acceptable schemes
+        acceptable_schemes = []
+        acceptable_schemes.append("OAuth2UserToken")
+        acceptable_schemes.append("UserToken")
+        # If only one scheme is acceptable, use it if available
+        if len(acceptable_schemes) == 1:
+            scheme = acceptable_schemes[0]
+            if scheme == "BearerToken" and available_bearer:
+                selected_auth = "bearer_token"
+            elif scheme == "OAuth2UserToken" and available_oauth2:
+                selected_auth = "oauth2_user_context"
+            elif scheme == "UserToken" and available_oauth1:
+                selected_auth = "oauth1"
+        # Multiple schemes acceptable - use priority based on operation type
+        elif len(acceptable_schemes) > 1:
+            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
+            if is_write_operation:
+                # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
+                if "UserToken" in acceptable_schemes and available_oauth1:
+                    selected_auth = "oauth1"
+                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
+                    selected_auth = "oauth2_user_context"
+                elif "BearerToken" in acceptable_schemes and available_bearer:
+                    selected_auth = "bearer_token"
+            else:
+                # Priority for read operations: Bearer Token > OAuth2 User Token > OAuth1
+                if "BearerToken" in acceptable_schemes and available_bearer:
+                    selected_auth = "bearer_token"
+                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
+                    selected_auth = "oauth2_user_context"
+                elif "UserToken" in acceptable_schemes and available_oauth1:
+                    selected_auth = "oauth1"
+        if not selected_auth and acceptable_schemes:
+            raise ValueError(
+                f"Authentication required for this endpoint. Required schemes: {acceptable_schemes}. "
+                f"Available: {[s for s in acceptable_schemes if (s == 'BearerToken' and available_bearer) or (s == 'OAuth2UserToken' and available_oauth2) or (s == 'UserToken' and available_oauth1)]}"
+            )
+        def _build_request_headers() -> Dict[str, str]:
+            req_headers = headers.copy()
+            if selected_auth == "oauth1":
+                # Build OAuth1 header per attempt so retries generate a fresh nonce and timestamp
+                full_url = url
+                if params:
+                    query_string = urllib.parse.urlencode(params)
+                    full_url = f"{url}?{query_string}" if query_string else url
+                req_headers["Authorization"] = self.client.auth.build_request_header(
+                    method="POST",
+                    url=full_url,
+                    body="",
+                )
+            elif selected_auth == "bearer_token":
+                if self.client.bearer_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.bearer_token}"
+                elif self.client.access_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
+            elif selected_auth == "oauth2_user_context":
+                if (
+                    self.client.oauth2_auth
+                    and self.client.token
+                    and self.client.is_token_expired()
+                ):
+                    self.client.refresh_token()
+                if self.client.access_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
+            return req_headers
+        # Make the request
+        if self.client.timeout is not None or self.client.max_retries > 0:
+            response = self.client._send_with_retry(
+                "post",
+                url,
+                params=params,
+                headers_factory=_build_request_headers,
+                json=json_data,
+            )
+        else:
+            response = self.client.session.post(
+                url,
+                params=params,
+                headers=_build_request_headers(),
+                json=json_data,
+            )
+        # Check for errors
+        self.client._raise_for_status(response)
+        # Parse the response data
+        response_data = response.json()
+        # Convert to Pydantic model if applicable
+        return RespondToScheduledCallResponse.model_validate(response_data)
 
 
     def get_call(
@@ -1010,7 +925,7 @@ class CallsClient:
                 headers=_build_request_headers(),
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
@@ -1124,37 +1039,115 @@ class CallsClient:
                 headers=_build_request_headers(),
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
         return LeaveCallResponse.model_validate(response_data)
 
 
-    def join_call(self, id: str, body: JoinCallRequest) -> JoinCallResponse:
+    def get_scheduled_call(
+        self,
+        id: str,
+        scheduled_call_fields: Optional[
+            List[
+                Literal[
+                    "calendar",
+                    "call_id",
+                    "description",
+                    "end_time",
+                    "id",
+                    "join_url",
+                    "occurrence_start_time",
+                    "recurrence",
+                    "start_time",
+                    "status",
+                    "time_zone",
+                    "title",
+                ]
+            ]
+        ] = None,
+        expansions: Optional[
+            List[Literal["call_id", "invitees", "organizer_id"]]
+        ] = None,
+        call_fields: Optional[
+            List[
+                Literal[
+                    "conversation_id",
+                    "created_at",
+                    "id",
+                    "join_policy",
+                    "join_url",
+                    "participant_count",
+                    "title",
+                    "viewer_may_join",
+                ]
+            ]
+        ] = None,
+        user_fields: Optional[
+            List[
+                Literal[
+                    "active_follower_count",
+                    "confirmed_email",
+                    "connection_status",
+                    "created_at",
+                    "description",
+                    "entities",
+                    "id",
+                    "is_identity_verified",
+                    "location",
+                    "name",
+                    "org_only",
+                    "parody",
+                    "profile_banner_url",
+                    "profile_image_url",
+                    "protected",
+                    "public_metrics",
+                    "receives_your_chat",
+                    "receives_your_dm",
+                    "subscriber_count",
+                    "subscribes_to_you",
+                    "subscription",
+                    "subscription_type",
+                    "url",
+                    "username",
+                    "verified",
+                    "verified_followers_count",
+                    "verified_type",
+                    "withheld",
+                ]
+            ]
+        ] = None,
+    ) -> GetScheduledCallResponse:
         """
-        Join a Call
-        Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
+        Get a Scheduled Call
+        Returns a scheduled call the authenticated user organizes or is invited to, at its occurrence running now or its next one within a year: its time, call, recurrence and who is invited and how they answered. Changes can take a few seconds to show here. Use scheduled_call.fields to select which fields are returned.
         Args:
             id: id
-            body: Request body
-        Returns:
-            JoinCallResponse: Response data
+            scheduled_call_fields: A comma separated list of ScheduledCall fields to display.
+            expansions: A comma separated list of fields to expand.
+            call_fields: A comma separated list of Call fields to display.
+            user_fields: A comma separated list of User fields to display.
+            Returns:
+            GetScheduledCallResponse: Response data
         """
-        url = self.client.base_url + "/2/calls/{id}/join"
+        url = self.client.base_url + "/2/calls/scheduled/{id}"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
+        if scheduled_call_fields is not None:
+            params["scheduled_call.fields"] = ",".join(
+                str(item) for item in scheduled_call_fields
+            )
+        if expansions is not None:
+            params["expansions"] = ",".join(str(item) for item in expansions)
+        if call_fields is not None:
+            params["call.fields"] = ",".join(str(item) for item in call_fields)
+        if user_fields is not None:
+            params["user.fields"] = ",".join(str(item) for item in user_fields)
         headers = {}
-        headers["Content-Type"] = "application/json"
         # Prepare request data
         json_data = None
-        if body is not None:
-            json_data = (
-                body.model_dump(exclude_none=True)
-                if hasattr(body, "model_dump")
-                else body
-            )
         # Select authentication method based on endpoint requirements and available credentials
         # Priority strategy (matches TypeScript):
         # 1. If endpoint only accepts one method, use that (if available)
@@ -1170,6 +1163,7 @@ class CallsClient:
         # Count acceptable schemes
         acceptable_schemes = []
         acceptable_schemes.append("OAuth2UserToken")
+        acceptable_schemes.append("UserToken")
         # If only one scheme is acceptable, use it if available
         if len(acceptable_schemes) == 1:
             scheme = acceptable_schemes[0]
@@ -1181,7 +1175,7 @@ class CallsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "GET" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -1212,7 +1206,7 @@ class CallsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="POST",
+                    method="GET",
                     url=full_url,
                     body="",
                 )
@@ -1234,40 +1228,38 @@ class CallsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "post",
+                "get",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
-                json=json_data,
             )
         else:
-            response = self.client.session.post(
+            response = self.client.session.get(
                 url,
                 params=params,
                 headers=_build_request_headers(),
-                json=json_data,
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return JoinCallResponse.model_validate(response_data)
+        return GetScheduledCallResponse.model_validate(response_data)
 
 
-    def respond_to_scheduled_call(
-        self, id: str, body: RespondToScheduledCallRequest
-    ) -> RespondToScheduledCallResponse:
+    def update_scheduled_call(
+        self, id: str, body: UpdateScheduledCallRequest
+    ) -> UpdateScheduledCallResponse:
         """
-        Respond to a Scheduled Call
-        Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
+        Update a Scheduled Call
+        Moves, renames or re-invites a scheduled call the authenticated user organizes. Only the fields sent change. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it.
         Args:
             id: id
-            body: Request body
+            body: At least one of `start_time`, `duration_minutes`, `title`, `description`, `invitee_ids`, `recurrence`, `time_zone` is required.
         Returns:
-            RespondToScheduledCallResponse: Response data
+            UpdateScheduledCallResponse: Response data
         """
-        url = self.client.base_url + "/2/calls/scheduled/{id}/rsvp"
+        url = self.client.base_url + "/2/calls/scheduled/{id}"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -1308,7 +1300,7 @@ class CallsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "PUT" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -1339,7 +1331,7 @@ class CallsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="POST",
+                    method="PUT",
                     url=full_url,
                     body="",
                 )
@@ -1361,48 +1353,58 @@ class CallsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "post",
+                "put",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
                 json=json_data,
             )
         else:
-            response = self.client.session.post(
+            response = self.client.session.put(
                 url,
                 params=params,
                 headers=_build_request_headers(),
                 json=json_data,
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return RespondToScheduledCallResponse.model_validate(response_data)
+        return UpdateScheduledCallResponse.model_validate(response_data)
 
 
-    def create_call(self, body: CreateCallRequest) -> CreateCallResponse:
+    def cancel_scheduled_call(
+        self,
+        id: str,
+        scope: Optional[Literal["all", "this", "this_and_following"]] = None,
+        occurrence_start_time: Optional[str] = None,
+        notify_invitees: Optional[bool] = None,
+    ) -> CancelScheduledCallResponse:
         """
-        Create a Call
-        Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
-        body: Request body
-        Returns:
-            CreateCallResponse: Response data
+        Cancel a Scheduled Call
+        Cancels a scheduled call the authenticated user organizes, and takes it off invitees' calendars. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it. Cancelling what is already cancelled succeeds.
+        Args:
+            id: id
+            scope: Which occurrences: all (the default without occurrence_start_time), this (the default with it), or this_and_following.
+            occurrence_start_time: Start of the occurrence that scope this or this_and_following refers to (RFC 3339).
+            notify_invitees: Whether invitees get an email about it. Defaults to true.
+            Returns:
+            CancelScheduledCallResponse: Response data
         """
-        url = self.client.base_url + "/2/calls"
+        url = self.client.base_url + "/2/calls/scheduled/{id}"
+        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
+        if scope is not None:
+            params["scope"] = scope
+        if occurrence_start_time is not None:
+            params["occurrence_start_time"] = occurrence_start_time
+        if notify_invitees is not None:
+            params["notify_invitees"] = str(notify_invitees).lower()
         headers = {}
-        headers["Content-Type"] = "application/json"
         # Prepare request data
         json_data = None
-        if body is not None:
-            json_data = (
-                body.model_dump(exclude_none=True)
-                if hasattr(body, "model_dump")
-                else body
-            )
         # Select authentication method based on endpoint requirements and available credentials
         # Priority strategy (matches TypeScript):
         # 1. If endpoint only accepts one method, use that (if available)
@@ -1430,7 +1432,7 @@ class CallsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "DELETE" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -1461,7 +1463,7 @@ class CallsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="POST",
+                    method="DELETE",
                     url=full_url,
                     body="",
                 )
@@ -1483,22 +1485,20 @@ class CallsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "post",
+                "delete",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
-                json=json_data,
             )
         else:
-            response = self.client.session.post(
+            response = self.client.session.delete(
                 url,
                 params=params,
                 headers=_build_request_headers(),
-                json=json_data,
             )
         # Check for errors
-        response.raise_for_status()
+        self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return CreateCallResponse.model_validate(response_data)
+        return CancelScheduledCallResponse.model_validate(response_data)

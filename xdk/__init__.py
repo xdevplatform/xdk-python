@@ -11,7 +11,7 @@ Generated automatically - do not edit manually.
 """
 
 from . import schemas
-from .client import Client
+from .client import ApiError, Client
 from .oauth1_auth import OAuth1, OAuth1AccessToken, OAuth1RequestToken
 from .oauth2_auth import OAuth2PKCEAuth
 from .paginator import Cursor, cursor, PaginationError
@@ -23,8 +23,9 @@ from .streaming import (
     StreamState,
 )
 
-__version__ = "0.13.2"
+__version__ = "0.14.0"
 __all__ = [
+    "ApiError",
     "Client",
     "Cursor",
     "cursor",

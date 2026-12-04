@@ -1363,6 +1363,25 @@ class ChatConversationInvite(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class ChatConversationKey(BaseModel):
+    """Model for ChatConversationKey"""
+
+    conversation_id: Optional[str] = Field(
+        default=None,
+        description="Public ID of the conversation this key belongs to (hyphen-joined for 1:1 chats, g-prefixed for groups).",
+    )
+    encoded_event: Optional[str] = Field(
+        default=None,
+        description="Base64-encoded Thrift MessageEvent wrapping a ConversationKeyChangeEvent. Decode and decrypt client-side with the Chat XDK.",
+    )
+    key_version: Optional[str] = Field(
+        default=None,
+        description="Version identifier of this conversation encryption key.",
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class ChatGroupInvite(BaseModel):
     """Model for ChatGroupInvite"""
 
@@ -1738,6 +1757,17 @@ class Connection(BaseModel):
     disconnected_at: Optional[str] = Field(default=None)
     endpoint_name: Optional[str] = Field(default=None)
     id: Optional[str] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class ConversationKeyOutOfDateProblem(BaseModel):
+    """Model for ConversationKeyOutOfDateProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/conversation-key-out-of-date"]
+    status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -6032,6 +6062,26 @@ class GetChatConversationEventsResponse(BaseModel):
     data: Optional[List["ChatMessageEvent"]] = Field(default=None)
     errors: Optional[List["Problem"]] = Field(default=None)
     meta: Optional["GetChatConversationEventsResponseMeta"] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class GetChatConversationKeysResponseMeta(BaseModel):
+    """Nested model for GetChatConversationKeysResponseMeta"""
+
+    result_count: Optional[int] = Field(
+        default=None, description="Number of items in the data array."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class GetChatConversationKeysResponse(BaseModel):
+    """Model for GetChatConversationKeysResponse"""
+
+    data: Optional[List["ChatConversationKey"]] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+    meta: Optional["GetChatConversationKeysResponseMeta"] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -10575,6 +10625,17 @@ class PublicKey(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class RecipientKeyChangedProblem(BaseModel):
+    """Model for RecipientKeyChangedProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/recipient-key-changed"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class RecipientNotMessageableProblem(BaseModel):
     """Model for RecipientNotMessageableProblem"""
 
@@ -11934,6 +11995,17 @@ class StreamPostsSampleResponse(BaseModel):
     data: Optional["Post"] = Field(default=None)
     errors: Optional[List["Problem"]] = Field(default=None)
     includes: Optional["Expansions"] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class TooManyRequestsProblem(BaseModel):
+    """Model for TooManyRequestsProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/too-many-requests"]
+    status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -15078,9 +15150,12 @@ Problem = Union[
     DisallowedResourceProblem,
     RecipientNotMessageableProblem,
     InternalErrorProblem,
+    TooManyRequestsProblem,
     ChatPermissionsUnavailableProblem,
+    ConversationKeyOutOfDateProblem,
     EncryptionRequiredProblem,
     MessageRequestNotSupportedProblem,
+    RecipientKeyChangedProblem,
     RecipientXchatSetupRequiredProblem,
     UnencryptedSendNotAllowedProblem,
     XchatSetupRequiredProblem,

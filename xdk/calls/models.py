@@ -17,20 +17,12 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for get_scheduled_call
-GetScheduledCallResponse = schemas.GetScheduledCallResponse
+# Request model for create_call
+CreateCallRequest = schemas.CreateCallRequest
 
 
-# Request model for update_scheduled_call
-UpdateScheduledCallRequest = schemas.UpdateScheduledCallRequest
-
-
-# Response model for update_scheduled_call
-UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
-
-
-# Response model for cancel_scheduled_call
-CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
+# Response model for create_call
+CreateCallResponse = schemas.CreateCallResponse
 
 
 # Response model for list_scheduled
@@ -43,14 +35,6 @@ ScheduleCallRequest = schemas.ScheduleCallRequest
 
 # Response model for schedule_call
 ScheduleCallResponse = schemas.ScheduleCallResponse
-
-
-# Response model for get_call
-GetCallResponse = schemas.GetCallResponse
-
-
-# Response model for leave_call
-LeaveCallResponse = schemas.LeaveCallResponse
 
 
 # Request model for join_call
@@ -69,9 +53,25 @@ RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
 RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
 
 
-# Request model for create_call
-CreateCallRequest = schemas.CreateCallRequest
+# Response model for get_call
+GetCallResponse = schemas.GetCallResponse
 
 
-# Response model for create_call
-CreateCallResponse = schemas.CreateCallResponse
+# Response model for leave_call
+LeaveCallResponse = schemas.LeaveCallResponse
+
+
+# Response model for get_scheduled_call
+GetScheduledCallResponse = schemas.GetScheduledCallResponse
+
+
+# Request model for update_scheduled_call
+UpdateScheduledCallRequest = schemas.UpdateScheduledCallRequest
+
+
+# Response model for update_scheduled_call
+UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
+
+
+# Response model for cancel_scheduled_call
+CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
