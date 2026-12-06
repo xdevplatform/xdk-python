@@ -57,8 +57,8 @@ class TestComplianceContracts:
             self.loopback_server.close()
 
 
-    def test_download_job_results_request_structure(self):
-        """Test download_job_results request structure."""
+    def test_upload_job_submission_request_structure(self):
+        """Test upload_job_submission request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -67,16 +67,17 @@ class TestComplianceContracts:
             mock_response.json.return_value = json.loads(r"""{}""")
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
+            mock_session.put.return_value = mock_response
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
             kwargs["token"] = "test_token"
             # Add request body if required
+            kwargs["body"] = b"test_payload"
             # Call the method
             try:
-                method = getattr(self.compliance_client, "download_job_results")
+                method = getattr(self.compliance_client, "upload_job_submission")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -99,7 +100,7 @@ class TestComplianceContracts:
                     )
                     # First call returns mock response, second call raises to prevent infinite reconnect loop
                     from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
+                    mock_session.put.side_effect = [
                         mock_streaming_response,
                         StreamError(
                             "Test complete", StreamErrorType.AUTHENTICATION_ERROR
@@ -148,16 +149,16 @@ class TestComplianceContracts:
                 # Verify the request was made
                 if is_streaming:
                     # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
+                    assert mock_session.put.call_count >= 1
                 else:
-                    mock_session.get.assert_called_once()
+                    mock_session.put.assert_called_once()
                 # Verify request structure
-                call_args = mock_session.get.call_args
+                call_args = mock_session.put.call_args
                 # Check URL structure
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/compliance/jobs/{id}/download"
+                expected_path = "/2/compliance/jobs/{id}/upload"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -183,14 +184,14 @@ class TestComplianceContracts:
                     or "not fully defined" in err_str
                 ):
                     # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
+                    mock_session.put.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for download_job_results: {e}")
+                    pytest.fail(f"Contract test failed for upload_job_submission: {e}")
 
 
-    def test_download_job_results_required_parameters(self):
-        """Test that download_job_results handles parameters correctly."""
-        method = getattr(self.compliance_client, "download_job_results")
+    def test_upload_job_submission_required_parameters(self):
+        """Test that upload_job_submission handles parameters correctly."""
+        method = getattr(self.compliance_client, "upload_job_submission")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -198,7 +199,7 @@ class TestComplianceContracts:
             mock_response.status_code = 400
             mock_response.json.return_value = {"error": "Missing required parameters"}
             mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
+            mock_session.put.return_value = mock_response
             # Call without required parameters should either raise locally or via server response
             # For generator methods (paginated), we need to iterate to trigger the exception
             import types
@@ -210,8 +211,8 @@ class TestComplianceContracts:
                     next(result)
 
 
-    def test_download_job_results_response_structure(self):
-        """Test download_job_results response structure validation."""
+    def test_upload_job_submission_response_structure(self):
+        """Test upload_job_submission response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -221,14 +222,15 @@ class TestComplianceContracts:
             mock_response.content = b"binary_data"
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
+            mock_session.put.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
             kwargs["token"] = "test_value"
             # Add request body if required
+            kwargs["body"] = b"test_payload"
             # Call method and verify response structure
-            method = getattr(self.compliance_client, "download_job_results")
+            method = getattr(self.compliance_client, "upload_job_submission")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -253,27 +255,33 @@ class TestComplianceContracts:
                         assert hasattr(
                             target, _key
                         ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
 
 
-    def test_download_job_results_loopback_http_roundtrip(self):
-        """Execute download_job_results end-to-end over real TCP loopback HTTP."""
+    def test_upload_job_submission_loopback_http_roundtrip(self):
+        """Execute upload_job_submission end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = "{}"
-        expected_binary = b"\x00\x01XDK\xff"
+        full_mock_json = '{"data":{"created_at":"test_value","download_expires_at":"test_value","download_url":"test_value","id":"1234567890","name":"test_value","resumable":true,"status":"test_value","type":"test_value","upload_expires_at":"test_value","upload_url":"test_value"}}'
         self.loopback_server.set_responder(
-            lambda _req: MockResponse.raw_bytes(
+            lambda _req: MockResponse.json(
                 200,
-                "application/octet-stream",
-                expected_binary,
+                full_mock_json,
             )
         )
         kwargs = {}
         kwargs["id"] = "test_id"
         kwargs["token"] = "test_token"
-        method = getattr(self.loopback_compliance_client, "download_job_results")
+        kwargs["body"] = b"binary_submission_payload"
+        method = getattr(self.loopback_compliance_client, "upload_job_submission")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -282,11 +290,13 @@ class TestComplianceContracts:
                 dumped = first_item.model_dump()
                 assert isinstance(dumped, (dict, list))
         else:
-            assert isinstance(result, bytes)
-            assert result == expected_binary
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
         recorded = self.loopback_server.last_request()
         assert recorded is not None
-        assert recorded.method == "GET"
+        assert recorded.method == "PUT"
         assert recorded.first_header("authorization") is not None
 
 
@@ -797,8 +807,8 @@ class TestComplianceContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_upload_job_submission_request_structure(self):
-        """Test upload_job_submission request structure."""
+    def test_download_job_results_request_structure(self):
+        """Test download_job_results request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -807,17 +817,16 @@ class TestComplianceContracts:
             mock_response.json.return_value = json.loads(r"""{}""")
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
+            mock_session.get.return_value = mock_response
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
             kwargs["token"] = "test_token"
             # Add request body if required
-            kwargs["body"] = b"test_payload"
             # Call the method
             try:
-                method = getattr(self.compliance_client, "upload_job_submission")
+                method = getattr(self.compliance_client, "download_job_results")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -840,7 +849,7 @@ class TestComplianceContracts:
                     )
                     # First call returns mock response, second call raises to prevent infinite reconnect loop
                     from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.put.side_effect = [
+                    mock_session.get.side_effect = [
                         mock_streaming_response,
                         StreamError(
                             "Test complete", StreamErrorType.AUTHENTICATION_ERROR
@@ -889,16 +898,16 @@ class TestComplianceContracts:
                 # Verify the request was made
                 if is_streaming:
                     # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.put.call_count >= 1
+                    assert mock_session.get.call_count >= 1
                 else:
-                    mock_session.put.assert_called_once()
+                    mock_session.get.assert_called_once()
                 # Verify request structure
-                call_args = mock_session.put.call_args
+                call_args = mock_session.get.call_args
                 # Check URL structure
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/compliance/jobs/{id}/upload"
+                expected_path = "/2/compliance/jobs/{id}/download"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -924,14 +933,14 @@ class TestComplianceContracts:
                     or "not fully defined" in err_str
                 ):
                     # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.put.assert_called_once()
+                    mock_session.get.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for upload_job_submission: {e}")
+                    pytest.fail(f"Contract test failed for download_job_results: {e}")
 
 
-    def test_upload_job_submission_required_parameters(self):
-        """Test that upload_job_submission handles parameters correctly."""
-        method = getattr(self.compliance_client, "upload_job_submission")
+    def test_download_job_results_required_parameters(self):
+        """Test that download_job_results handles parameters correctly."""
+        method = getattr(self.compliance_client, "download_job_results")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -939,7 +948,7 @@ class TestComplianceContracts:
             mock_response.status_code = 400
             mock_response.json.return_value = {"error": "Missing required parameters"}
             mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.put.return_value = mock_response
+            mock_session.get.return_value = mock_response
             # Call without required parameters should either raise locally or via server response
             # For generator methods (paginated), we need to iterate to trigger the exception
             import types
@@ -951,8 +960,8 @@ class TestComplianceContracts:
                     next(result)
 
 
-    def test_upload_job_submission_response_structure(self):
-        """Test upload_job_submission response structure validation."""
+    def test_download_job_results_response_structure(self):
+        """Test download_job_results response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -962,15 +971,14 @@ class TestComplianceContracts:
             mock_response.content = b"binary_data"
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
+            mock_session.get.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
             kwargs["token"] = "test_value"
             # Add request body if required
-            kwargs["body"] = b"test_payload"
             # Call method and verify response structure
-            method = getattr(self.compliance_client, "upload_job_submission")
+            method = getattr(self.compliance_client, "download_job_results")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -995,33 +1003,27 @@ class TestComplianceContracts:
                         assert hasattr(
                             target, _key
                         ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
 
 
-    def test_upload_job_submission_loopback_http_roundtrip(self):
-        """Execute upload_job_submission end-to-end over real TCP loopback HTTP."""
+    def test_download_job_results_loopback_http_roundtrip(self):
+        """Execute download_job_results end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"created_at":"test_value","download_expires_at":"test_value","download_url":"test_value","id":"1234567890","name":"test_value","resumable":true,"status":"test_value","type":"test_value","upload_expires_at":"test_value","upload_url":"test_value"}}'
+        full_mock_json = "{}"
+        expected_binary = b"\x00\x01XDK\xff"
         self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
+            lambda _req: MockResponse.raw_bytes(
                 200,
-                full_mock_json,
+                "application/octet-stream",
+                expected_binary,
             )
         )
         kwargs = {}
         kwargs["id"] = "test_id"
         kwargs["token"] = "test_token"
-        kwargs["body"] = b"binary_submission_payload"
-        method = getattr(self.loopback_compliance_client, "upload_job_submission")
+        method = getattr(self.loopback_compliance_client, "download_job_results")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -1030,13 +1032,11 @@ class TestComplianceContracts:
                 dumped = first_item.model_dump()
                 assert isinstance(dumped, (dict, list))
         else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
+            assert isinstance(result, bytes)
+            assert result == expected_binary
         recorded = self.loopback_server.last_request()
         assert recorded is not None
-        assert recorded.method == "PUT"
+        assert recorded.method == "GET"
         assert recorded.first_header("authorization") is not None
 
 

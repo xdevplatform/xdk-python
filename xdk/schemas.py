@@ -373,6 +373,20 @@ class AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyI
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class AddConversationKeysConnectedAppConversationKeys(BaseModel):
+    """Model for AddConversationKeysConnectedAppConversationKeys"""
+
+    encrypted_conversation_key: str = Field(
+        description="Conversation key encrypted with this connected app's public key."
+    )
+    public_key_version: str = Field(
+        description="Version of the connected app's public key used for encryption."
+    )
+    user_id: str = Field(description="Owner user ID of the connected app.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class AddConversationKeysConversationParticipantKeys(BaseModel):
     """Model for AddConversationKeysConversationParticipantKeys"""
 
@@ -403,6 +417,11 @@ class AddConversationKeysRequest(BaseModel):
     base64_encoded_key_rotation: Optional[str] = Field(
         default=None,
         description="Base64-encoded key rotation payload for ratchet tree key management.",
+    )
+    connected_app_conversation_keys: Optional[
+        List["AddConversationKeysConnectedAppConversationKeys"]
+    ] = Field(
+        default=None, description="Encrypted conversation keys for connected apps."
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -10612,6 +10631,16 @@ class ProfileUpdateActivityResponsePayload(BaseModel):
 class PublicKey(BaseModel):
     """Model for PublicKey"""
 
+    connected_apps: Optional["PublicKeyConnectedApps"] = Field(
+        default=None,
+        description="Connected third-party apps authorized for this user's X Chat key.",
+    )
+    connected_apps_binding_signature: Optional[str] = Field(
+        default=None, description="Signature over the connected apps list."
+    )
+    connected_apps_version: Optional[str] = Field(
+        default=None, description="Version of the connected apps list."
+    )
     identity_public_key_signature: Optional[str] = Field(default=None)
     juicebox_config: Optional[Dict[str, Any]] = Field(default=None)
     public_key: Optional[str] = Field(default=None)
@@ -15205,6 +15234,37 @@ Problem = Union[
     DuplicateRuleProblem,
     InvalidRuleProblem,
 ]
+
+
+class PublicKeyConnectedAppsItem(BaseModel):
+    """Nested model for PublicKeyConnectedAppsItem"""
+
+    client_app_id: Optional[Optional[str]] = Field(
+        default=None, description="ID of the connected client application."
+    )
+    identity_public_key_signature: Optional[Optional[str]] = Field(
+        default=None,
+        description="Signature over the connected app's identity public key.",
+    )
+    owner_id: Optional[Optional[str]] = Field(
+        default=None,
+        description="User ID of the account that owns the connected client application.",
+    )
+    public_key: Optional[Optional[str]] = Field(
+        default=None, description="Public encryption key for the connected app."
+    )
+    public_key_version: Optional[Optional[str]] = Field(
+        default=None, description="Version of the connected app's public key."
+    )
+    signing_public_key: Optional[Optional[str]] = Field(
+        default=None, description="Signing public key for the connected app."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+# Connected third-party apps authorized for this user's X Chat key.
+PublicKeyConnectedApps = List[PublicKeyConnectedAppsItem]
 
 # Unique identifier of a PublicKey
 PublicKeyId = str

@@ -24,10 +24,10 @@ from .. import schemas
 if TYPE_CHECKING:
     from ..client import Client
 from .models import (
+    UploadJobSubmissionResponse,
     GetJobsResponse,
     CreateJobsRequest,
     CreateJobsResponse,
-    UploadJobSubmissionResponse,
     GetJobsByIdResponse,
     DeleteJobsByIdResponse,
 )
@@ -41,10 +41,11 @@ class ComplianceClient:
         self.client = client
 
 
-    def download_job_results(
+    def upload_job_submission(
         self,
         id: str,
         token: str,
+        body: Union[bytes, bytearray, str],
         compliance_job_fields: Optional[
             List[
                 Literal[
@@ -61,18 +62,19 @@ class ComplianceClient:
                 ]
             ]
         ] = None,
-    ) -> bytes:
+    ) -> UploadJobSubmissionResponse:
         """
-        Download Compliance Job Results
-        Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
+        Upload Compliance Job Submission
+        Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
         Args:
             id: id
-            token: Signed download token from the job's download_url.
+            token: Signed upload token from the job's upload_url.
             compliance_job_fields: A comma separated list of ComplianceJob fields to display.
-            Returns:
-            Dict[str, Any]: Response data
+            body: Request body
+        Returns:
+            UploadJobSubmissionResponse: Response data
         """
-        url = self.client.base_url + "/2/compliance/jobs/{id}/download"
+        url = self.client.base_url + "/2/compliance/jobs/{id}/upload"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -83,8 +85,10 @@ class ComplianceClient:
                 str(item) for item in compliance_job_fields
             )
         headers = {}
+        headers["Content-Type"] = "application/octet-stream"
         # Prepare request data
         json_data = None
+        raw_data = body
         # Select authentication method based on endpoint requirements and available credentials
         # Priority strategy (matches TypeScript):
         # 1. If endpoint only accepts one method, use that (if available)
@@ -111,7 +115,7 @@ class ComplianceClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "GET" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "PUT" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -142,7 +146,7 @@ class ComplianceClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="GET",
+                    method="PUT",
                     url=full_url,
                     body="",
                 )
@@ -164,24 +168,25 @@ class ComplianceClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "get",
+                "put",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
+                data=raw_data,
             )
         else:
-            response = self.client.session.get(
+            response = self.client.session.put(
                 url,
                 params=params,
                 headers=_build_request_headers(),
+                data=raw_data,
             )
         # Check for errors
         self.client._raise_for_status(response)
         # Parse the response data
-        # Binary endpoint - return raw bytes
-        return response.content
+        response_data = response.json()
         # Convert to Pydantic model if applicable
-        return response_data
+        return UploadJobSubmissionResponse.model_validate(response_data)
 
 
     def get_jobs(
@@ -475,11 +480,10 @@ class ComplianceClient:
         return CreateJobsResponse.model_validate(response_data)
 
 
-    def upload_job_submission(
+    def download_job_results(
         self,
         id: str,
         token: str,
-        body: Union[bytes, bytearray, str],
         compliance_job_fields: Optional[
             List[
                 Literal[
@@ -496,19 +500,18 @@ class ComplianceClient:
                 ]
             ]
         ] = None,
-    ) -> UploadJobSubmissionResponse:
+    ) -> bytes:
         """
-        Upload Compliance Job Submission
-        Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
+        Download Compliance Job Results
+        Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
         Args:
             id: id
-            token: Signed upload token from the job's upload_url.
+            token: Signed download token from the job's download_url.
             compliance_job_fields: A comma separated list of ComplianceJob fields to display.
-            body: Request body
-        Returns:
-            UploadJobSubmissionResponse: Response data
+            Returns:
+            Dict[str, Any]: Response data
         """
-        url = self.client.base_url + "/2/compliance/jobs/{id}/upload"
+        url = self.client.base_url + "/2/compliance/jobs/{id}/download"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -519,10 +522,8 @@ class ComplianceClient:
                 str(item) for item in compliance_job_fields
             )
         headers = {}
-        headers["Content-Type"] = "application/octet-stream"
         # Prepare request data
         json_data = None
-        raw_data = body
         # Select authentication method based on endpoint requirements and available credentials
         # Priority strategy (matches TypeScript):
         # 1. If endpoint only accepts one method, use that (if available)
@@ -549,7 +550,7 @@ class ComplianceClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "PUT" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "GET" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -580,7 +581,7 @@ class ComplianceClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="PUT",
+                    method="GET",
                     url=full_url,
                     body="",
                 )
@@ -602,25 +603,24 @@ class ComplianceClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "put",
+                "get",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
-                data=raw_data,
             )
         else:
-            response = self.client.session.put(
+            response = self.client.session.get(
                 url,
                 params=params,
                 headers=_build_request_headers(),
-                data=raw_data,
             )
         # Check for errors
         self.client._raise_for_status(response)
         # Parse the response data
-        response_data = response.json()
+        # Binary endpoint - return raw bytes
+        return response.content
         # Convert to Pydantic model if applicable
-        return UploadJobSubmissionResponse.model_validate(response_data)
+        return response_data
 
 
     def get_jobs_by_id(
