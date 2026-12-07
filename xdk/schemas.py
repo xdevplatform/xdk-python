@@ -279,8 +279,21 @@ class AddChatGroupMembersRequest(BaseModel):
 class AddChatGroupMembersResponse(BaseModel):
     """Model for AddChatGroupMembersResponse"""
 
-    data: Optional["Post"] = Field(default=None)
+    data: Optional["AddChatGroupMembersResponseData"] = Field(default=None)
     errors: Optional[List["Problem"]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class AddChatGroupMembersResponseData(BaseModel):
+    """Model for AddChatGroupMembersResponseData"""
+
+    current_member_ids: List[str] = Field(
+        description="User IDs of the current members of the group conversation."
+    )
+    conversation_key_change_sequence_id: Optional[str] = Field(
+        default=None, description="Sequence ID of the conversation key change."
+    )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 

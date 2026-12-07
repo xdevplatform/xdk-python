@@ -21,9 +21,9 @@ from .. import schemas
 GetPersonalizedResponse = schemas.GetTrendsPersonalizedTrendsResponse
 
 
-# Response model for get_locations
-GetLocationsResponse = schemas.GetTrendsLocationsResponse
-
-
 # Response model for get_by_woeid
 GetByWoeidResponse = schemas.GetTrendsByWoeidResponse
+
+
+# Response model for get_locations
+GetLocationsResponse = schemas.GetTrendsLocationsResponse
