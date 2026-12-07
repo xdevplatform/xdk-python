@@ -25,6 +25,14 @@ CreateWebhookReplayJobRequest = schemas.CreateWebhookReplayJobRequest
 CreateWebhookReplayJobResponse = schemas.CreateWebhookReplayJobResponse
 
 
+# Response model for create_stream_link
+CreateStreamLinkResponse = schemas.CreateWebhooksStreamLinkResponse
+
+
+# Response model for delete_stream_link
+DeleteStreamLinkResponse = schemas.DeleteWebhooksStreamLinkResponse
+
+
 # Response model for get
 GetResponse = schemas.GetWebhooksResponse
 
@@ -35,14 +43,6 @@ CreateRequest = schemas.CreateWebhooksRequest
 
 # Response model for create
 CreateResponse = schemas.CreateWebhooksResponse
-
-
-# Response model for create_stream_link
-CreateStreamLinkResponse = schemas.CreateWebhooksStreamLinkResponse
-
-
-# Response model for delete_stream_link
-DeleteStreamLinkResponse = schemas.DeleteWebhooksStreamLinkResponse
 
 
 # Response model for validate

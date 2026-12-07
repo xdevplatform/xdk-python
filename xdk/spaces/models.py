@@ -21,10 +21,6 @@ from .. import schemas
 GetBuyersResponse = schemas.GetSpacesBuyersResponse
 
 
-# Response model for get_posts
-GetPostsResponse = schemas.GetSpacesPostsResponse
-
-
 # Response model for get_by_creator_ids
 GetByCreatorIdsResponse = schemas.GetSpacesByCreatorIdsResponse
 
@@ -33,9 +29,13 @@ GetByCreatorIdsResponse = schemas.GetSpacesByCreatorIdsResponse
 SearchResponse = schemas.SearchSpacesResponse
 
 
-# Response model for get_by_id
-GetByIdResponse = schemas.GetSpacesByIdResponse
-
-
 # Response model for get_by_ids
 GetByIdsResponse = schemas.GetSpacesByIdsResponse
+
+
+# Response model for get_posts
+GetPostsResponse = schemas.GetSpacesPostsResponse
+
+
+# Response model for get_by_id
+GetByIdResponse = schemas.GetSpacesByIdResponse

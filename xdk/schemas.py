@@ -333,13 +333,6 @@ class AddConversationKeysActionSignatures(BaseModel):
 class AddConversationKeysActionSignaturesMessageEventSignature(BaseModel):
     """Model for AddConversationKeysActionSignaturesMessageEventSignature"""
 
-    public_key_version: str = Field(
-        description="The version of the public key used for signing."
-    )
-    signature: str = Field(description="The signature of the message event.")
-    signature_version: str = Field(
-        description="The version of the signature algorithm."
-    )
     message_signing_key_info_list: Optional[
         List[
             "AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyInfoList"
@@ -348,9 +341,21 @@ class AddConversationKeysActionSignaturesMessageEventSignature(BaseModel):
         default=None,
         description="List of signing key information for message verification.",
     )
+    public_key_version: Optional[str] = Field(
+        default=None, description="The version of the public key used for signing."
+    )
+    signature: Optional[str] = Field(
+        default=None, description="The signature of the message event."
+    )
+    signature_version: Optional[str] = Field(
+        default=None, description="The version of the signature algorithm."
+    )
     signing_public_key: Optional[str] = Field(
         default=None, description="The public key used for signing."
     )
+    third_party_app_signature: Optional[
+        "AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature"
+    ] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -368,6 +373,32 @@ class AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyI
     )
     signing_public_key: Optional[str] = Field(
         default=None, description="The signing public key."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature(
+    BaseModel
+):
+    """Model for AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature"""
+
+    public_key_version: str = Field(
+        description="The version of the connected app's public key used for signing."
+    )
+    signature: str = Field(
+        description="Base64-encoded signature produced by the connected app."
+    )
+    signature_version: str = Field(
+        description="The version of the signature algorithm."
+    )
+    client_application_id: Optional[str] = Field(
+        default=None,
+        description="Optional client application ID of the connected app; when provided, it must match the calling app.",
+    )
+    owner_user_id: Optional[str] = Field(
+        default=None,
+        description="Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")

@@ -247,6 +247,47 @@ class TestListsStructure:
         ), f"Paginated method get_posts should have pagination parameters"
 
 
+    def test_create_exists(self):
+        """Test that create method exists with correct signature."""
+        # Check method exists
+        method = getattr(ListsClient, "create", None)
+        assert method is not None, f"Method create does not exist on ListsClient"
+        # Check method is callable
+        assert callable(method), f"create is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"create should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from create"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_create_return_annotation(self):
+        """Test that create has proper return type annotation."""
+        method = getattr(ListsClient, "create")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method create should have return type annotation"
+
+
     def test_get_followers_exists(self):
         """Test that get_followers method exists with correct signature."""
         # Check method exists
@@ -361,47 +402,6 @@ class TestListsStructure:
         assert (
             sig.return_annotation is not inspect.Signature.empty
         ), f"Method remove_member_by_user_id should have return type annotation"
-
-
-    def test_create_exists(self):
-        """Test that create method exists with correct signature."""
-        # Check method exists
-        method = getattr(ListsClient, "create", None)
-        assert method is not None, f"Method create does not exist on ListsClient"
-        # Check method is callable
-        assert callable(method), f"create is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"create should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from create"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_create_return_annotation(self):
-        """Test that create has proper return type annotation."""
-        method = getattr(ListsClient, "create")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create should have return type annotation"
 
 
     def test_get_members_exists(self):
@@ -522,9 +522,9 @@ class TestListsStructure:
             "update",
             "delete",
             "get_posts",
+            "create",
             "get_followers",
             "remove_member_by_user_id",
-            "create",
             "get_members",
             "add_member",
         ]
