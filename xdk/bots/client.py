@@ -24,15 +24,15 @@ from .. import schemas
 if TYPE_CHECKING:
     from ..client import Client
 from .models import (
-    RotateBotTokenRequest,
-    RotateBotTokenResponse,
-    RevokeBotTokenResponse,
-    GetResponse,
-    CreateBotRequest,
-    CreateBotResponse,
     UpdateBotRequest,
     UpdateBotResponse,
     DeleteBotResponse,
+    GetResponse,
+    CreateBotRequest,
+    CreateBotResponse,
+    RotateBotTokenRequest,
+    RotateBotTokenResponse,
+    RevokeBotTokenResponse,
 )
 
 
@@ -44,19 +44,17 @@ class BotsClient:
         self.client = client
 
 
-    def rotate_bot_token(
-        self, id: str, body: RotateBotTokenRequest
-    ) -> RotateBotTokenResponse:
+    def update_bot(self, id: str, body: UpdateBotRequest) -> UpdateBotResponse:
         """
-        Rotate Bot Token
-        Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
+        Update Bot
+        Updates a bot's handle, display name, or who may send it Direct Messages.
         Args:
             id: id
             body: Request body
         Returns:
-            RotateBotTokenResponse: Response data
+            UpdateBotResponse: Response data
         """
-        url = self.client.base_url + "/2/bots/{id}/token"
+        url = self.client.base_url + "/2/bots/{id}"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -85,7 +83,6 @@ class BotsClient:
         # Count acceptable schemes
         acceptable_schemes = []
         acceptable_schemes.append("BearerToken")
-        acceptable_schemes.append("OAuth2UserToken")
         # If only one scheme is acceptable, use it if available
         if len(acceptable_schemes) == 1:
             scheme = acceptable_schemes[0]
@@ -97,7 +94,7 @@ class BotsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "PUT" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -128,7 +125,7 @@ class BotsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="POST",
+                    method="PUT",
                     url=full_url,
                     body="",
                 )
@@ -150,14 +147,14 @@ class BotsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "post",
+                "put",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
                 json=json_data,
             )
         else:
-            response = self.client.session.post(
+            response = self.client.session.put(
                 url,
                 params=params,
                 headers=_build_request_headers(),
@@ -168,19 +165,19 @@ class BotsClient:
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return RotateBotTokenResponse.model_validate(response_data)
+        return UpdateBotResponse.model_validate(response_data)
 
 
-    def revoke_bot_token(self, id: str) -> RevokeBotTokenResponse:
+    def delete_bot(self, id: str) -> DeleteBotResponse:
         """
-        Revoke Bot Token
-        Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
+        Delete Bot
+        Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.
         Args:
             id: id
             Returns:
-            RevokeBotTokenResponse: Response data
+            DeleteBotResponse: Response data
         """
-        url = self.client.base_url + "/2/bots/{id}/token"
+        url = self.client.base_url + "/2/bots/{id}"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -202,6 +199,7 @@ class BotsClient:
         # Count acceptable schemes
         acceptable_schemes = []
         acceptable_schemes.append("BearerToken")
+        acceptable_schemes.append("OAuth2UserToken")
         # If only one scheme is acceptable, use it if available
         if len(acceptable_schemes) == 1:
             scheme = acceptable_schemes[0]
@@ -282,7 +280,7 @@ class BotsClient:
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return RevokeBotTokenResponse.model_validate(response_data)
+        return DeleteBotResponse.model_validate(response_data)
 
 
     def get(
@@ -604,17 +602,19 @@ class BotsClient:
         return CreateBotResponse.model_validate(response_data)
 
 
-    def update_bot(self, id: str, body: UpdateBotRequest) -> UpdateBotResponse:
+    def rotate_bot_token(
+        self, id: str, body: RotateBotTokenRequest
+    ) -> RotateBotTokenResponse:
         """
-        Update Bot
-        Updates a bot's handle, display name, or who may send it Direct Messages.
+        Rotate Bot Token
+        Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
         Args:
             id: id
             body: Request body
         Returns:
-            UpdateBotResponse: Response data
+            RotateBotTokenResponse: Response data
         """
-        url = self.client.base_url + "/2/bots/{id}"
+        url = self.client.base_url + "/2/bots/{id}/token"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -643,6 +643,7 @@ class BotsClient:
         # Count acceptable schemes
         acceptable_schemes = []
         acceptable_schemes.append("BearerToken")
+        acceptable_schemes.append("OAuth2UserToken")
         # If only one scheme is acceptable, use it if available
         if len(acceptable_schemes) == 1:
             scheme = acceptable_schemes[0]
@@ -654,7 +655,7 @@ class BotsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "PUT" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -685,7 +686,7 @@ class BotsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="PUT",
+                    method="POST",
                     url=full_url,
                     body="",
                 )
@@ -707,14 +708,14 @@ class BotsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "put",
+                "post",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
                 json=json_data,
             )
         else:
-            response = self.client.session.put(
+            response = self.client.session.post(
                 url,
                 params=params,
                 headers=_build_request_headers(),
@@ -725,19 +726,19 @@ class BotsClient:
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return UpdateBotResponse.model_validate(response_data)
+        return RotateBotTokenResponse.model_validate(response_data)
 
 
-    def delete_bot(self, id: str) -> DeleteBotResponse:
+    def revoke_bot_token(self, id: str) -> RevokeBotTokenResponse:
         """
-        Delete Bot
-        Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.
+        Revoke Bot Token
+        Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
         Args:
             id: id
             Returns:
-            DeleteBotResponse: Response data
+            RevokeBotTokenResponse: Response data
         """
-        url = self.client.base_url + "/2/bots/{id}"
+        url = self.client.base_url + "/2/bots/{id}/token"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
@@ -759,7 +760,6 @@ class BotsClient:
         # Count acceptable schemes
         acceptable_schemes = []
         acceptable_schemes.append("BearerToken")
-        acceptable_schemes.append("OAuth2UserToken")
         # If only one scheme is acceptable, use it if available
         if len(acceptable_schemes) == 1:
             scheme = acceptable_schemes[0]
@@ -840,4 +840,4 @@ class BotsClient:
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return DeleteBotResponse.model_validate(response_data)
+        return RevokeBotTokenResponse.model_validate(response_data)

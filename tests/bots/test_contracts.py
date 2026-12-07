@@ -57,8 +57,8 @@ class TestBotsContracts:
             self.loopback_server.close()
 
 
-    def test_rotate_bot_token_request_structure(self):
-        """Test rotate_bot_token request structure."""
+    def test_update_bot_request_structure(self):
+        """Test update_bot request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -67,27 +67,27 @@ class TestBotsContracts:
             mock_response.json.return_value = json.loads(r"""{}""")
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
+            mock_session.put.return_value = mock_response
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.bots.models import RotateBotTokenRequest
+            from xdk.bots.models import UpdateBotRequest
             try:
-                RotateBotTokenRequest.model_rebuild()
+                UpdateBotRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"scopes":["test_value"]}'
+            req_json_str = '{"display_name":"test_value","dm_permission":"everyone","handle":"test_value"}'
             try:
-                kwargs["body"] = RotateBotTokenRequest.model_validate_json(req_json_str)
+                kwargs["body"] = UpdateBotRequest.model_validate_json(req_json_str)
             except Exception:
-                kwargs["body"] = RotateBotTokenRequest.model_construct(
+                kwargs["body"] = UpdateBotRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.bots_client, "rotate_bot_token")
+                method = getattr(self.bots_client, "update_bot")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -110,7 +110,7 @@ class TestBotsContracts:
                     )
                     # First call returns mock response, second call raises to prevent infinite reconnect loop
                     from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
+                    mock_session.put.side_effect = [
                         mock_streaming_response,
                         StreamError(
                             "Test complete", StreamErrorType.AUTHENTICATION_ERROR
@@ -159,16 +159,16 @@ class TestBotsContracts:
                 # Verify the request was made
                 if is_streaming:
                     # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
+                    assert mock_session.put.call_count >= 1
                 else:
-                    mock_session.post.assert_called_once()
+                    mock_session.put.assert_called_once()
                 # Verify request structure
-                call_args = mock_session.post.call_args
+                call_args = mock_session.put.call_args
                 # Check URL structure
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/bots/{id}/token"
+                expected_path = "/2/bots/{id}"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -194,14 +194,14 @@ class TestBotsContracts:
                     or "not fully defined" in err_str
                 ):
                     # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
+                    mock_session.put.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for rotate_bot_token: {e}")
+                    pytest.fail(f"Contract test failed for update_bot: {e}")
 
 
-    def test_rotate_bot_token_required_parameters(self):
-        """Test that rotate_bot_token handles parameters correctly."""
-        method = getattr(self.bots_client, "rotate_bot_token")
+    def test_update_bot_required_parameters(self):
+        """Test that update_bot handles parameters correctly."""
+        method = getattr(self.bots_client, "update_bot")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -209,7 +209,7 @@ class TestBotsContracts:
             mock_response.status_code = 400
             mock_response.json.return_value = {"error": "Missing required parameters"}
             mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
+            mock_session.put.return_value = mock_response
             # Call without required parameters should either raise locally or via server response
             # For generator methods (paginated), we need to iterate to trigger the exception
             import types
@@ -221,8 +221,8 @@ class TestBotsContracts:
                     next(result)
 
 
-    def test_rotate_bot_token_response_structure(self):
-        """Test rotate_bot_token response structure validation."""
+    def test_update_bot_response_structure(self):
+        """Test update_bot response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -232,25 +232,25 @@ class TestBotsContracts:
             mock_response.content = b"binary_data"
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
+            mock_session.put.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.bots.models import RotateBotTokenRequest
+            from xdk.bots.models import UpdateBotRequest
             try:
-                RotateBotTokenRequest.model_rebuild()
+                UpdateBotRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"scopes":["test_value"]}'
+            req_json_str = '{"display_name":"test_value","dm_permission":"everyone","handle":"test_value"}'
             try:
-                kwargs["body"] = RotateBotTokenRequest.model_validate_json(req_json_str)
+                kwargs["body"] = UpdateBotRequest.model_validate_json(req_json_str)
             except Exception:
-                kwargs["body"] = RotateBotTokenRequest.model_construct(
+                kwargs["body"] = UpdateBotRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.bots_client, "rotate_bot_token")
+            method = getattr(self.bots_client, "update_bot")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -284,13 +284,13 @@ class TestBotsContracts:
                 )
 
 
-    def test_rotate_bot_token_loopback_http_roundtrip(self):
-        """Execute rotate_bot_token end-to-end over real TCP loopback HTTP."""
+    def test_update_bot_loopback_http_roundtrip(self):
+        """Execute update_bot end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"id":"1234567890","name":"test_value","scopes":["test_value"],"token":"test_value","token_expires_at_ms":5000000000,"username":"XDevelopers"}}'
+        full_mock_json = '{"data":{"updated":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -299,19 +299,19 @@ class TestBotsContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.bots.models import RotateBotTokenRequest
+        from xdk.bots.models import UpdateBotRequest
         try:
-            RotateBotTokenRequest.model_rebuild()
+            UpdateBotRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"scopes":["test_value"]}'
+        req_json_str = '{"display_name":"test_value","dm_permission":"everyone","handle":"test_value"}'
         try:
-            kwargs["body"] = RotateBotTokenRequest.model_validate_json(req_json_str)
+            kwargs["body"] = UpdateBotRequest.model_validate_json(req_json_str)
         except Exception:
-            kwargs["body"] = RotateBotTokenRequest.model_construct(
+            kwargs["body"] = UpdateBotRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_bots_client, "rotate_bot_token")
+        method = getattr(self.loopback_bots_client, "update_bot")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -326,12 +326,12 @@ class TestBotsContracts:
                 assert isinstance(dumped, (dict, list))
         recorded = self.loopback_server.last_request()
         assert recorded is not None
-        assert recorded.method == "POST"
+        assert recorded.method == "PUT"
         assert recorded.first_header("authorization") is not None
 
 
-    def test_revoke_bot_token_request_structure(self):
-        """Test revoke_bot_token request structure."""
+    def test_delete_bot_request_structure(self):
+        """Test delete_bot request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -348,7 +348,7 @@ class TestBotsContracts:
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.bots_client, "revoke_bot_token")
+                method = getattr(self.bots_client, "delete_bot")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -429,7 +429,7 @@ class TestBotsContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/bots/{id}/token"
+                expected_path = "/2/bots/{id}"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -457,12 +457,12 @@ class TestBotsContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.delete.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for revoke_bot_token: {e}")
+                    pytest.fail(f"Contract test failed for delete_bot: {e}")
 
 
-    def test_revoke_bot_token_required_parameters(self):
-        """Test that revoke_bot_token handles parameters correctly."""
-        method = getattr(self.bots_client, "revoke_bot_token")
+    def test_delete_bot_required_parameters(self):
+        """Test that delete_bot handles parameters correctly."""
+        method = getattr(self.bots_client, "delete_bot")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -482,8 +482,8 @@ class TestBotsContracts:
                     next(result)
 
 
-    def test_revoke_bot_token_response_structure(self):
-        """Test revoke_bot_token response structure validation."""
+    def test_delete_bot_response_structure(self):
+        """Test delete_bot response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -499,7 +499,7 @@ class TestBotsContracts:
             kwargs["id"] = "test_value"
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.bots_client, "revoke_bot_token")
+            method = getattr(self.bots_client, "delete_bot")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -533,13 +533,13 @@ class TestBotsContracts:
                 )
 
 
-    def test_revoke_bot_token_loopback_http_roundtrip(self):
-        """Execute revoke_bot_token end-to-end over real TCP loopback HTTP."""
+    def test_delete_bot_loopback_http_roundtrip(self):
+        """Execute delete_bot end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"revoked":true}}'
+        full_mock_json = '{"data":{"deleted":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -548,7 +548,7 @@ class TestBotsContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        method = getattr(self.loopback_bots_client, "revoke_bot_token")
+        method = getattr(self.loopback_bots_client, "delete_bot")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -1067,8 +1067,8 @@ class TestBotsContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_update_bot_request_structure(self):
-        """Test update_bot request structure."""
+    def test_rotate_bot_token_request_structure(self):
+        """Test rotate_bot_token request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -1077,27 +1077,27 @@ class TestBotsContracts:
             mock_response.json.return_value = json.loads(r"""{}""")
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.bots.models import UpdateBotRequest
+            from xdk.bots.models import RotateBotTokenRequest
             try:
-                UpdateBotRequest.model_rebuild()
+                RotateBotTokenRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"display_name":"test_value","dm_permission":"everyone","handle":"test_value"}'
+            req_json_str = '{"scopes":["test_value"]}'
             try:
-                kwargs["body"] = UpdateBotRequest.model_validate_json(req_json_str)
+                kwargs["body"] = RotateBotTokenRequest.model_validate_json(req_json_str)
             except Exception:
-                kwargs["body"] = UpdateBotRequest.model_construct(
+                kwargs["body"] = RotateBotTokenRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.bots_client, "update_bot")
+                method = getattr(self.bots_client, "rotate_bot_token")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -1120,7 +1120,7 @@ class TestBotsContracts:
                     )
                     # First call returns mock response, second call raises to prevent infinite reconnect loop
                     from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.put.side_effect = [
+                    mock_session.post.side_effect = [
                         mock_streaming_response,
                         StreamError(
                             "Test complete", StreamErrorType.AUTHENTICATION_ERROR
@@ -1169,16 +1169,16 @@ class TestBotsContracts:
                 # Verify the request was made
                 if is_streaming:
                     # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.put.call_count >= 1
+                    assert mock_session.post.call_count >= 1
                 else:
-                    mock_session.put.assert_called_once()
+                    mock_session.post.assert_called_once()
                 # Verify request structure
-                call_args = mock_session.put.call_args
+                call_args = mock_session.post.call_args
                 # Check URL structure
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/bots/{id}"
+                expected_path = "/2/bots/{id}/token"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -1204,14 +1204,14 @@ class TestBotsContracts:
                     or "not fully defined" in err_str
                 ):
                     # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.put.assert_called_once()
+                    mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for update_bot: {e}")
+                    pytest.fail(f"Contract test failed for rotate_bot_token: {e}")
 
 
-    def test_update_bot_required_parameters(self):
-        """Test that update_bot handles parameters correctly."""
-        method = getattr(self.bots_client, "update_bot")
+    def test_rotate_bot_token_required_parameters(self):
+        """Test that rotate_bot_token handles parameters correctly."""
+        method = getattr(self.bots_client, "rotate_bot_token")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -1219,7 +1219,7 @@ class TestBotsContracts:
             mock_response.status_code = 400
             mock_response.json.return_value = {"error": "Missing required parameters"}
             mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.put.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Call without required parameters should either raise locally or via server response
             # For generator methods (paginated), we need to iterate to trigger the exception
             import types
@@ -1231,8 +1231,8 @@ class TestBotsContracts:
                     next(result)
 
 
-    def test_update_bot_response_structure(self):
-        """Test update_bot response structure validation."""
+    def test_rotate_bot_token_response_structure(self):
+        """Test rotate_bot_token response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -1242,25 +1242,25 @@ class TestBotsContracts:
             mock_response.content = b"binary_data"
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.bots.models import UpdateBotRequest
+            from xdk.bots.models import RotateBotTokenRequest
             try:
-                UpdateBotRequest.model_rebuild()
+                RotateBotTokenRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"display_name":"test_value","dm_permission":"everyone","handle":"test_value"}'
+            req_json_str = '{"scopes":["test_value"]}'
             try:
-                kwargs["body"] = UpdateBotRequest.model_validate_json(req_json_str)
+                kwargs["body"] = RotateBotTokenRequest.model_validate_json(req_json_str)
             except Exception:
-                kwargs["body"] = UpdateBotRequest.model_construct(
+                kwargs["body"] = RotateBotTokenRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.bots_client, "update_bot")
+            method = getattr(self.bots_client, "rotate_bot_token")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -1294,13 +1294,13 @@ class TestBotsContracts:
                 )
 
 
-    def test_update_bot_loopback_http_roundtrip(self):
-        """Execute update_bot end-to-end over real TCP loopback HTTP."""
+    def test_rotate_bot_token_loopback_http_roundtrip(self):
+        """Execute rotate_bot_token end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"updated":true}}'
+        full_mock_json = '{"data":{"id":"1234567890","name":"test_value","scopes":["test_value"],"token":"test_value","token_expires_at_ms":5000000000,"username":"XDevelopers"}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -1309,19 +1309,19 @@ class TestBotsContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.bots.models import UpdateBotRequest
+        from xdk.bots.models import RotateBotTokenRequest
         try:
-            UpdateBotRequest.model_rebuild()
+            RotateBotTokenRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"display_name":"test_value","dm_permission":"everyone","handle":"test_value"}'
+        req_json_str = '{"scopes":["test_value"]}'
         try:
-            kwargs["body"] = UpdateBotRequest.model_validate_json(req_json_str)
+            kwargs["body"] = RotateBotTokenRequest.model_validate_json(req_json_str)
         except Exception:
-            kwargs["body"] = UpdateBotRequest.model_construct(
+            kwargs["body"] = RotateBotTokenRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_bots_client, "update_bot")
+        method = getattr(self.loopback_bots_client, "rotate_bot_token")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -1336,12 +1336,12 @@ class TestBotsContracts:
                 assert isinstance(dumped, (dict, list))
         recorded = self.loopback_server.last_request()
         assert recorded is not None
-        assert recorded.method == "PUT"
+        assert recorded.method == "POST"
         assert recorded.first_header("authorization") is not None
 
 
-    def test_delete_bot_request_structure(self):
-        """Test delete_bot request structure."""
+    def test_revoke_bot_token_request_structure(self):
+        """Test revoke_bot_token request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -1358,7 +1358,7 @@ class TestBotsContracts:
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.bots_client, "delete_bot")
+                method = getattr(self.bots_client, "revoke_bot_token")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -1439,7 +1439,7 @@ class TestBotsContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/bots/{id}"
+                expected_path = "/2/bots/{id}/token"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -1467,12 +1467,12 @@ class TestBotsContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.delete.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for delete_bot: {e}")
+                    pytest.fail(f"Contract test failed for revoke_bot_token: {e}")
 
 
-    def test_delete_bot_required_parameters(self):
-        """Test that delete_bot handles parameters correctly."""
-        method = getattr(self.bots_client, "delete_bot")
+    def test_revoke_bot_token_required_parameters(self):
+        """Test that revoke_bot_token handles parameters correctly."""
+        method = getattr(self.bots_client, "revoke_bot_token")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -1492,8 +1492,8 @@ class TestBotsContracts:
                     next(result)
 
 
-    def test_delete_bot_response_structure(self):
-        """Test delete_bot response structure validation."""
+    def test_revoke_bot_token_response_structure(self):
+        """Test revoke_bot_token response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -1509,7 +1509,7 @@ class TestBotsContracts:
             kwargs["id"] = "test_value"
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.bots_client, "delete_bot")
+            method = getattr(self.bots_client, "revoke_bot_token")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -1543,13 +1543,13 @@ class TestBotsContracts:
                 )
 
 
-    def test_delete_bot_loopback_http_roundtrip(self):
-        """Execute delete_bot end-to-end over real TCP loopback HTTP."""
+    def test_revoke_bot_token_loopback_http_roundtrip(self):
+        """Execute revoke_bot_token end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"deleted":true}}'
+        full_mock_json = '{"data":{"revoked":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -1558,7 +1558,7 @@ class TestBotsContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        method = getattr(self.loopback_bots_client, "delete_bot")
+        method = getattr(self.loopback_bots_client, "revoke_bot_token")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
