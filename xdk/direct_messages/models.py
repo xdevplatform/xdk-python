@@ -17,6 +17,10 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
+# Response model for get_events
+GetEventsResponse = schemas.GetDirectMessagesEventsResponse
+
+
 # Request model for create_conversation
 CreateConversationRequest = schemas.CreateDirectMessagesConversationRequest
 
@@ -25,26 +29,10 @@ CreateConversationRequest = schemas.CreateDirectMessagesConversationRequest
 CreateConversationResponse = schemas.CreateDirectMessagesConversationResponse
 
 
-# Response model for get_events_by_conversation_id
-GetEventsByConversationIdResponse = (
-    schemas.GetDirectMessagesEventsByConversationIdResponse
+# Response model for get_events_by_participant_id
+GetEventsByParticipantIdResponse = (
+    schemas.GetDirectMessagesEventsByParticipantIdResponse
 )
-
-
-# Response model for get_events_by_id
-GetEventsByIdResponse = schemas.GetDirectMessagesEventsByIdResponse
-
-
-# Response model for delete_events
-DeleteEventsResponse = schemas.DeleteDirectMessagesEventsResponse
-
-
-# Request model for create_by_conversation_id
-CreateByConversationIdRequest = schemas.CreateDirectMessagesByConversationIdRequest
-
-
-# Response model for create_by_conversation_id
-CreateByConversationIdResponse = schemas.CreateDirectMessagesByConversationIdResponse
 
 
 # Request model for create_by_participant_id
@@ -55,11 +43,23 @@ CreateByParticipantIdRequest = schemas.CreateDirectMessagesByParticipantIdReques
 CreateByParticipantIdResponse = schemas.CreateDirectMessagesByParticipantIdResponse
 
 
-# Response model for get_events
-GetEventsResponse = schemas.GetDirectMessagesEventsResponse
+# Request model for create_by_conversation_id
+CreateByConversationIdRequest = schemas.CreateDirectMessagesByConversationIdRequest
 
 
-# Response model for get_events_by_participant_id
-GetEventsByParticipantIdResponse = (
-    schemas.GetDirectMessagesEventsByParticipantIdResponse
+# Response model for create_by_conversation_id
+CreateByConversationIdResponse = schemas.CreateDirectMessagesByConversationIdResponse
+
+
+# Response model for get_events_by_id
+GetEventsByIdResponse = schemas.GetDirectMessagesEventsByIdResponse
+
+
+# Response model for delete_events
+DeleteEventsResponse = schemas.DeleteDirectMessagesEventsResponse
+
+
+# Response model for get_events_by_conversation_id
+GetEventsByConversationIdResponse = (
+    schemas.GetDirectMessagesEventsByConversationIdResponse
 )

@@ -7728,11 +7728,25 @@ class GetUsersBlockingResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class GetUsersBookmarkFoldersResponseMeta(BaseModel):
+    """Nested model for GetUsersBookmarkFoldersResponseMeta"""
+
+    next_token: Optional[str] = Field(
+        default=None, description="Pagination token for the next page of results."
+    )
+    result_count: Optional[int] = Field(
+        default=None, description="Number of items in the data array."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class GetUsersBookmarkFoldersResponse(BaseModel):
     """Model for GetUsersBookmarkFoldersResponse"""
 
     data: Optional[List["GetUsersBookmarkFoldersResponseData"]] = Field(default=None)
     errors: Optional[List["Problem"]] = Field(default=None)
+    meta: Optional["GetUsersBookmarkFoldersResponseMeta"] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -7742,6 +7756,19 @@ class GetUsersBookmarkFoldersResponseData(BaseModel):
 
     id: str = Field(description="Unique identifier of the bookmark folder.")
     name: str = Field(description="Display name of the bookmark folder.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class GetUsersBookmarksByFolderIdResponseMeta(BaseModel):
+    """Nested model for GetUsersBookmarksByFolderIdResponseMeta"""
+
+    next_token: Optional[str] = Field(
+        default=None, description="Pagination token for the next page of results."
+    )
+    result_count: Optional[int] = Field(
+        default=None, description="Number of items in the data array."
+    )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -7761,6 +7788,7 @@ class GetUsersBookmarksByFolderIdResponse(BaseModel):
         default=None, description="The Posts in this bookmark folder, by ID."
     )
     errors: Optional[List["Problem"]] = Field(default=None)
+    meta: Optional["GetUsersBookmarksByFolderIdResponseMeta"] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 

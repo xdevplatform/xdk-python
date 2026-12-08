@@ -17,8 +17,40 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for unmute_broadcast_chat_user
-UnmuteBroadcastChatUserResponse = schemas.UnmuteBroadcastChatUserResponse
+# Response model for unmute_chat_user
+UnmuteChatUserResponse = schemas.UnmuteChatUserResponse
+
+
+# Request model for mute_broadcast_chat_user
+MuteBroadcastChatUserRequest = schemas.MuteBroadcastChatUserRequest
+
+
+# Response model for mute_broadcast_chat_user
+MuteBroadcastChatUserResponse = schemas.MuteBroadcastChatUserResponse
+
+
+# Response model for list_live_categories
+ListLiveCategoriesResponse = schemas.ListLiveCategoriesResponse
+
+
+# Response model for delete_broadcast_chat_message
+DeleteBroadcastChatMessageResponse = schemas.DeleteBroadcastChatMessageResponse
+
+
+# Response model for get_region
+GetRegionResponse = schemas.GetRegionResponse
+
+
+# Response model for list_sources
+ListSourcesResponse = schemas.ListSourcesResponse
+
+
+# Request model for create_source
+CreateSourceRequest = schemas.CreateSourceRequest
+
+
+# Response model for create_source
+CreateSourceResponse = schemas.CreateSourceResponse
 
 
 # Response model for get_broadcast
@@ -37,108 +69,32 @@ UpdateBroadcastResponse = schemas.UpdateBroadcastResponse
 DeleteBroadcastResponse = schemas.DeleteBroadcastResponse
 
 
-# Response model for get_region
-GetRegionResponse = schemas.GetRegionResponse
+# Response model for get_chat_muted_users
+GetChatMutedUsersResponse = schemas.GetChatMutedUsersResponse
 
 
-# Response model for list_live_categories
-ListLiveCategoriesResponse = schemas.ListLiveCategoriesResponse
+# Request model for mute_chat_user
+MuteChatUserRequest = schemas.MuteChatUserRequest
 
 
-# Response model for get_scheduled_broadcast
-GetScheduledBroadcastResponse = schemas.GetScheduledBroadcastResponse
+# Response model for mute_chat_user
+MuteChatUserResponse = schemas.MuteChatUserResponse
 
 
-# Request model for update_scheduled_broadcast
-UpdateScheduledBroadcastRequest = schemas.UpdateScheduledBroadcastRequest
+# Response model for unmute_broadcast_chat_user
+UnmuteBroadcastChatUserResponse = schemas.UnmuteBroadcastChatUserResponse
 
 
-# Response model for update_scheduled_broadcast
-UpdateScheduledBroadcastResponse = schemas.UpdateScheduledBroadcastResponse
+# Response model for get_broadcast_chat
+GetBroadcastChatResponse = schemas.GetBroadcastChatResponse
 
 
-# Response model for delete_scheduled_broadcast
-DeleteScheduledBroadcastResponse = schemas.DeleteScheduledBroadcastResponse
+# Request model for send_broadcast_chat
+SendBroadcastChatRequest = schemas.SendBroadcastChatRequest
 
 
-# Response model for list_sources
-ListSourcesResponse = schemas.ListSourcesResponse
-
-
-# Request model for create_source
-CreateSourceRequest = schemas.CreateSourceRequest
-
-
-# Response model for create_source
-CreateSourceResponse = schemas.CreateSourceResponse
-
-
-# Response model for go_live_scheduled_broadcast
-GoLiveScheduledBroadcastResponse = schemas.GoLiveScheduledBroadcastResponse
-
-
-# Response model for list_scheduled
-ListScheduledResponse = schemas.ListScheduledBroadcastsResponse
-
-
-# Request model for create_scheduled_broadcast
-CreateScheduledBroadcastRequest = schemas.CreateScheduledBroadcastRequest
-
-
-# Response model for create_scheduled_broadcast
-CreateScheduledBroadcastResponse = schemas.CreateScheduledBroadcastResponse
-
-
-# Response model for delete_broadcast_chat_message
-DeleteBroadcastChatMessageResponse = schemas.DeleteBroadcastChatMessageResponse
-
-
-# Response model for get_source
-GetSourceResponse = schemas.GetSourceResponse
-
-
-# Request model for update_source
-UpdateSourceRequest = schemas.UpdateSourceRequest
-
-
-# Response model for update_source
-UpdateSourceResponse = schemas.UpdateSourceResponse
-
-
-# Response model for delete_source
-DeleteSourceResponse = schemas.DeleteSourceResponse
-
-
-# Request model for update_user_broadcast_state
-UpdateUserBroadcastStateRequest = schemas.UpdateUserBroadcastStateRequest
-
-
-# Response model for update_user_broadcast_state
-UpdateUserBroadcastStateResponse = schemas.UpdateUserBroadcastStateResponse
-
-
-# Response model for list_user
-ListUserResponse = schemas.ListUserBroadcastsResponse
-
-
-# Request model for create_user_broadcast
-CreateUserBroadcastRequest = schemas.CreateUserBroadcastRequest
-
-
-# Response model for create_user_broadcast
-CreateUserBroadcastResponse = schemas.CreateUserBroadcastResponse
-
-
-# Response model for get_chat_moderators
-GetChatModeratorsResponse = schemas.GetChatModeratorsResponse
-
-
-# Request model for add_chat_moderator
-AddChatModeratorRequest = schemas.AddChatModeratorRequest
-
-
-# Response model for add_chat_moderator
-AddChatModeratorResponse = schemas.AddChatModeratorResponse
+# Response model for send_broadcast_chat
+SendBroadcastChatResponse = schemas.SendBroadcastChatResponse
 
 
 # Response model for get_user_source
@@ -157,20 +113,12 @@ UpdateUserSourceResponse = schemas.UpdateUserSourceResponse
 DeleteUserSourceResponse = schemas.DeleteUserSourceResponse
 
 
-# Response model for get_source_stream_key
-GetSourceStreamKeyResponse = schemas.GetSourceStreamKeyResponse
+# Request model for update_user_broadcast_state
+UpdateUserBroadcastStateRequest = schemas.UpdateUserBroadcastStateRequest
 
 
-# Response model for list
-ListResponse = schemas.ListBroadcastsResponse
-
-
-# Request model for create_broadcast
-CreateBroadcastRequest = schemas.CreateBroadcastRequest
-
-
-# Response model for create_broadcast
-CreateBroadcastResponse = schemas.CreateBroadcastResponse
+# Response model for update_user_broadcast_state
+UpdateUserBroadcastStateResponse = schemas.UpdateUserBroadcastStateResponse
 
 
 # Response model for list_user_sources
@@ -185,44 +133,72 @@ CreateUserSourceRequest = schemas.CreateUserSourceRequest
 CreateUserSourceResponse = schemas.CreateUserSourceResponse
 
 
-# Response model for get_chat_muted_users
-GetChatMutedUsersResponse = schemas.GetChatMutedUsersResponse
+# Response model for list
+ListResponse = schemas.ListBroadcastsResponse
 
 
-# Request model for mute_chat_user
-MuteChatUserRequest = schemas.MuteChatUserRequest
+# Request model for create_broadcast
+CreateBroadcastRequest = schemas.CreateBroadcastRequest
 
 
-# Response model for mute_chat_user
-MuteChatUserResponse = schemas.MuteChatUserResponse
-
-
-# Request model for mute_broadcast_chat_user
-MuteBroadcastChatUserRequest = schemas.MuteBroadcastChatUserRequest
-
-
-# Response model for mute_broadcast_chat_user
-MuteBroadcastChatUserResponse = schemas.MuteBroadcastChatUserResponse
-
-
-# Response model for get_broadcast_chat
-GetBroadcastChatResponse = schemas.GetBroadcastChatResponse
-
-
-# Request model for send_broadcast_chat
-SendBroadcastChatRequest = schemas.SendBroadcastChatRequest
-
-
-# Response model for send_broadcast_chat
-SendBroadcastChatResponse = schemas.SendBroadcastChatResponse
-
-
-# Response model for unmute_chat_user
-UnmuteChatUserResponse = schemas.UnmuteChatUserResponse
+# Response model for create_broadcast
+CreateBroadcastResponse = schemas.CreateBroadcastResponse
 
 
 # Response model for remove_chat_moderator
 RemoveChatModeratorResponse = schemas.RemoveChatModeratorResponse
+
+
+# Response model for go_live_scheduled_broadcast
+GoLiveScheduledBroadcastResponse = schemas.GoLiveScheduledBroadcastResponse
+
+
+# Response model for list_scheduled
+ListScheduledResponse = schemas.ListScheduledBroadcastsResponse
+
+
+# Request model for create_scheduled_broadcast
+CreateScheduledBroadcastRequest = schemas.CreateScheduledBroadcastRequest
+
+
+# Response model for create_scheduled_broadcast
+CreateScheduledBroadcastResponse = schemas.CreateScheduledBroadcastResponse
+
+
+# Response model for get_user_broadcast
+GetUserBroadcastResponse = schemas.GetUserBroadcastResponse
+
+
+# Response model for delete_user_broadcast
+DeleteUserBroadcastResponse = schemas.DeleteUserBroadcastResponse
+
+
+# Response model for list_user
+ListUserResponse = schemas.ListUserBroadcastsResponse
+
+
+# Request model for create_user_broadcast
+CreateUserBroadcastRequest = schemas.CreateUserBroadcastRequest
+
+
+# Response model for create_user_broadcast
+CreateUserBroadcastResponse = schemas.CreateUserBroadcastResponse
+
+
+# Response model for get_source_stream_key
+GetSourceStreamKeyResponse = schemas.GetSourceStreamKeyResponse
+
+
+# Response model for get_chat_moderators
+GetChatModeratorsResponse = schemas.GetChatModeratorsResponse
+
+
+# Request model for add_chat_moderator
+AddChatModeratorRequest = schemas.AddChatModeratorRequest
+
+
+# Response model for add_chat_moderator
+AddChatModeratorResponse = schemas.AddChatModeratorResponse
 
 
 # Request model for update_broadcast_state
@@ -233,9 +209,33 @@ UpdateBroadcastStateRequest = schemas.UpdateBroadcastStateRequest
 UpdateBroadcastStateResponse = schemas.UpdateBroadcastStateResponse
 
 
-# Response model for get_user_broadcast
-GetUserBroadcastResponse = schemas.GetUserBroadcastResponse
+# Response model for get_source
+GetSourceResponse = schemas.GetSourceResponse
 
 
-# Response model for delete_user_broadcast
-DeleteUserBroadcastResponse = schemas.DeleteUserBroadcastResponse
+# Request model for update_source
+UpdateSourceRequest = schemas.UpdateSourceRequest
+
+
+# Response model for update_source
+UpdateSourceResponse = schemas.UpdateSourceResponse
+
+
+# Response model for delete_source
+DeleteSourceResponse = schemas.DeleteSourceResponse
+
+
+# Response model for get_scheduled_broadcast
+GetScheduledBroadcastResponse = schemas.GetScheduledBroadcastResponse
+
+
+# Request model for update_scheduled_broadcast
+UpdateScheduledBroadcastRequest = schemas.UpdateScheduledBroadcastRequest
+
+
+# Response model for update_scheduled_broadcast
+UpdateScheduledBroadcastResponse = schemas.UpdateScheduledBroadcastResponse
+
+
+# Response model for delete_scheduled_broadcast
+DeleteScheduledBroadcastResponse = schemas.DeleteScheduledBroadcastResponse

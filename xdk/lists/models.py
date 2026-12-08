@@ -17,8 +17,12 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for get_posts
-GetPostsResponse = schemas.GetListsPostsResponse
+# Request model for create
+CreateRequest = schemas.CreateListsRequest
+
+
+# Response model for create
+CreateResponse = schemas.CreateListsResponse
 
 
 # Response model for get_by_id
@@ -41,12 +45,8 @@ DeleteResponse = schemas.DeleteListsResponse
 GetFollowersResponse = schemas.GetListsFollowersResponse
 
 
-# Request model for create
-CreateRequest = schemas.CreateListsRequest
-
-
-# Response model for create
-CreateResponse = schemas.CreateListsResponse
+# Response model for get_posts
+GetPostsResponse = schemas.GetListsPostsResponse
 
 
 # Response model for get_members

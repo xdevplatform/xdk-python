@@ -25,6 +25,10 @@ GetJobsByIdResponse = schemas.GetComplianceJobsByIdResponse
 DeleteJobsByIdResponse = schemas.DeleteComplianceJobsByIdResponse
 
 
+# Response model for upload_job_submission
+UploadJobSubmissionResponse = schemas.UploadComplianceJobSubmissionResponse
+
+
 # Response model for get_jobs
 GetJobsResponse = schemas.GetComplianceJobsResponse
 
@@ -35,7 +39,3 @@ CreateJobsRequest = schemas.CreateComplianceJobsRequest
 
 # Response model for create_jobs
 CreateJobsResponse = schemas.CreateComplianceJobsResponse
-
-
-# Response model for upload_job_submission
-UploadJobSubmissionResponse = schemas.UploadComplianceJobSubmissionResponse

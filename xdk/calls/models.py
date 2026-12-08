@@ -17,12 +17,12 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Request model for respond_to_scheduled_call
-RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
+# Request model for join_call
+JoinCallRequest = schemas.JoinCallRequest
 
 
-# Response model for respond_to_scheduled_call
-RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
+# Response model for join_call
+JoinCallResponse = schemas.JoinCallResponse
 
 
 # Response model for leave_call
@@ -33,12 +33,28 @@ LeaveCallResponse = schemas.LeaveCallResponse
 GetCallResponse = schemas.GetCallResponse
 
 
-# Request model for join_call
-JoinCallRequest = schemas.JoinCallRequest
+# Request model for respond_to_scheduled_call
+RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
 
 
-# Response model for join_call
-JoinCallResponse = schemas.JoinCallResponse
+# Response model for respond_to_scheduled_call
+RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
+
+
+# Response model for get_scheduled_call
+GetScheduledCallResponse = schemas.GetScheduledCallResponse
+
+
+# Request model for update_scheduled_call
+UpdateScheduledCallRequest = schemas.UpdateScheduledCallRequest
+
+
+# Response model for update_scheduled_call
+UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
+
+
+# Response model for cancel_scheduled_call
+CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
 
 
 # Response model for list_scheduled
@@ -59,19 +75,3 @@ CreateCallRequest = schemas.CreateCallRequest
 
 # Response model for create_call
 CreateCallResponse = schemas.CreateCallResponse
-
-
-# Response model for get_scheduled_call
-GetScheduledCallResponse = schemas.GetScheduledCallResponse
-
-
-# Request model for update_scheduled_call
-UpdateScheduledCallRequest = schemas.UpdateScheduledCallRequest
-
-
-# Response model for update_scheduled_call
-UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
-
-
-# Response model for cancel_scheduled_call
-CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
