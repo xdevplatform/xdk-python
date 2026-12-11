@@ -17,8 +17,8 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for get_by_creator_ids
-GetByCreatorIdsResponse = schemas.GetSpacesByCreatorIdsResponse
+# Response model for get_buyers
+GetBuyersResponse = schemas.GetSpacesBuyersResponse
 
 
 # Response model for get_by_id
@@ -29,13 +29,13 @@ GetByIdResponse = schemas.GetSpacesByIdResponse
 GetPostsResponse = schemas.GetSpacesPostsResponse
 
 
-# Response model for get_buyers
-GetBuyersResponse = schemas.GetSpacesBuyersResponse
-
-
 # Response model for get_by_ids
 GetByIdsResponse = schemas.GetSpacesByIdsResponse
 
 
 # Response model for search
 SearchResponse = schemas.SearchSpacesResponse
+
+
+# Response model for get_by_creator_ids
+GetByCreatorIdsResponse = schemas.GetSpacesByCreatorIdsResponse
