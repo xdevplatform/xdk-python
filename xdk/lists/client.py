@@ -24,16 +24,16 @@ from .. import schemas
 if TYPE_CHECKING:
     from ..client import Client
 from .models import (
-    GetMembersResponse,
-    AddMemberRequest,
-    AddMemberResponse,
+    GetPostsResponse,
     GetByIdResponse,
     UpdateRequest,
     UpdateResponse,
     DeleteResponse,
     GetFollowersResponse,
-    GetPostsResponse,
     RemoveMemberByUserIdResponse,
+    GetMembersResponse,
+    AddMemberRequest,
+    AddMemberResponse,
     CreateRequest,
     CreateResponse,
 )
@@ -47,48 +47,11 @@ class ListsClient:
         self.client = client
 
 
-    def get_members(
+    def get_posts(
         self,
         id: schemas.ListId,
         max_results: Optional[int] = None,
         pagination_token: Optional[str] = None,
-        user_fields: Optional[
-            List[
-                Literal[
-                    "active_follower_count",
-                    "confirmed_email",
-                    "connection_status",
-                    "created_at",
-                    "description",
-                    "entities",
-                    "id",
-                    "is_identity_verified",
-                    "location",
-                    "name",
-                    "org_only",
-                    "parody",
-                    "profile_banner_url",
-                    "profile_image_url",
-                    "protected",
-                    "public_metrics",
-                    "receives_your_chat",
-                    "receives_your_dm",
-                    "subscriber_count",
-                    "subscribes_to_you",
-                    "subscription",
-                    "subscription_type",
-                    "url",
-                    "username",
-                    "verified",
-                    "verified_followers_count",
-                    "verified_type",
-                    "withheld",
-                ]
-            ]
-        ] = None,
-        expansions: Optional[
-            List[Literal["affiliation", "most_recent_post_id", "pinned_post_id"]]
-        ] = None,
         post_fields: Optional[
             List[
                 Literal[
@@ -126,24 +89,120 @@ class ListsClient:
                 ]
             ]
         ] = None,
-    ) -> Iterator[GetMembersResponse]:
+        expansions: Optional[
+            List[
+                Literal[
+                    "article.cover_media",
+                    "article.media_entities",
+                    "attachments.media_keys",
+                    "attachments.media_source_tweet",
+                    "attachments.poll_ids",
+                    "author_id",
+                    "edit_history_post_ids",
+                    "entities.mentions.username",
+                    "geo.place_id",
+                    "in_reply_to_user_id",
+                    "referenced_posts",
+                    "username",
+                ]
+            ]
+        ] = None,
+        user_fields: Optional[
+            List[
+                Literal[
+                    "active_follower_count",
+                    "confirmed_email",
+                    "connection_status",
+                    "created_at",
+                    "description",
+                    "entities",
+                    "id",
+                    "is_identity_verified",
+                    "location",
+                    "name",
+                    "org_only",
+                    "parody",
+                    "profile_banner_url",
+                    "profile_image_url",
+                    "protected",
+                    "public_metrics",
+                    "receives_your_chat",
+                    "receives_your_dm",
+                    "subscriber_count",
+                    "subscribes_to_you",
+                    "subscription",
+                    "subscription_type",
+                    "url",
+                    "username",
+                    "verified",
+                    "verified_followers_count",
+                    "verified_type",
+                    "withheld",
+                ]
+            ]
+        ] = None,
+        media_fields: Optional[
+            List[
+                Literal[
+                    "alt_text",
+                    "duration_ms",
+                    "height",
+                    "media_key",
+                    "non_public_metrics",
+                    "organic_metrics",
+                    "preview_image_url",
+                    "promoted_metrics",
+                    "public_metrics",
+                    "revenue",
+                    "type",
+                    "url",
+                    "variants",
+                    "width",
+                ]
+            ]
+        ] = None,
+        poll_fields: Optional[
+            List[
+                Literal[
+                    "duration_minutes", "end_datetime", "id", "options", "voting_status"
+                ]
+            ]
+        ] = None,
+        place_fields: Optional[
+            List[
+                Literal[
+                    "contained_within",
+                    "country",
+                    "country_code",
+                    "full_name",
+                    "geo",
+                    "id",
+                    "name",
+                    "place_type",
+                ]
+            ]
+        ] = None,
+    ) -> Iterator[GetPostsResponse]:
         """
-        Get List Members
-        Retrieves a list of Users who are members of a specific List by its ID.
+        Get List Posts
+        Retrieves a list of Posts associated with a specific List by its ID.
         Args:
             id: id
             max_results: max_results
-            pagination_token: A 64-bit signed integer.
-            user_fields: A comma separated list of User fields to display.
-            expansions: A comma separated list of fields to expand.
+            pagination_token: A base32hex-encoded pagination token.
             post_fields: A comma separated list of Post fields to display.
+            expansions: A comma separated list of fields to expand.
+            user_fields: A comma separated list of User fields to display.
+            media_fields: A comma separated list of Media fields to display.
+            poll_fields: A comma separated list of Poll fields to display.
+            place_fields: A comma separated list of Place fields to display.
             Yields:
-            GetMembersResponse: One page of results at a time. Automatically handles pagination using next_token.
+            GetPostsResponse: One page of results at a time. Automatically handles pagination using next_token.
         Note:
             This method automatically paginates through all results. To get just the first page,
             you can call it once and break, or use the pagination_token parameter to start at a specific page.
         """
-        url = self.client.base_url + "/2/lists/{id}/members"
+        url = self.client.base_url + "/2/lists/{id}/tweets"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         headers = {}
@@ -159,12 +218,22 @@ class ListsClient:
             page_params = {}
             if max_results is not None:
                 page_params["max_results"] = max_results
-            if user_fields is not None:
-                page_params["user.fields"] = ",".join(str(item) for item in user_fields)
-            if expansions is not None:
-                page_params["expansions"] = ",".join(str(item) for item in expansions)
             if post_fields is not None:
                 page_params["post.fields"] = ",".join(str(item) for item in post_fields)
+            if expansions is not None:
+                page_params["expansions"] = ",".join(str(item) for item in expansions)
+            if user_fields is not None:
+                page_params["user.fields"] = ",".join(str(item) for item in user_fields)
+            if media_fields is not None:
+                page_params["media.fields"] = ",".join(
+                    str(item) for item in media_fields
+                )
+            if poll_fields is not None:
+                page_params["poll.fields"] = ",".join(str(item) for item in poll_fields)
+            if place_fields is not None:
+                page_params["place.fields"] = ",".join(
+                    str(item) for item in place_fields
+                )
             # Add pagination token for this page
             if current_pagination_token:
                 page_params[pagination_param_name] = current_pagination_token
@@ -289,7 +358,7 @@ class ListsClient:
             # Parse the response data
             response_data = response.json()
             # Convert to Pydantic model if applicable
-            page_response = GetMembersResponse.model_validate(response_data)
+            page_response = GetPostsResponse.model_validate(response_data)
             # Yield this page
             yield page_response
             # Extract next_token / pagination_token from response
@@ -341,133 +410,6 @@ class ListsClient:
 
             # Optional: Add rate limit backoff here if needed
             # time.sleep(0.1)  # Small delay to avoid rate limits
-
-
-    def add_member(
-        self, id: schemas.ListId, body: AddMemberRequest
-    ) -> AddMemberResponse:
-        """
-        Add List Member
-        Adds a User to a specific List by its ID.
-        Args:
-            id: id
-            body: Request body
-        Returns:
-            AddMemberResponse: Response data
-        """
-        url = self.client.base_url + "/2/lists/{id}/members"
-        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
-        # Per-request authentication headers are built dynamically below without mutating session.headers
-        params = {}
-        headers = {}
-        headers["Content-Type"] = "application/json"
-        # Prepare request data
-        json_data = None
-        if body is not None:
-            json_data = (
-                body.model_dump(exclude_none=True)
-                if hasattr(body, "model_dump")
-                else body
-            )
-        # Select authentication method based on endpoint requirements and available credentials
-        # Priority strategy (matches TypeScript):
-        # 1. If endpoint only accepts one method, use that (if available)
-        # 2. If endpoint accepts multiple methods:
-        #    - For write operations (POST/PUT/DELETE/PATCH): Prefer OAuth1 > OAuth2 User Token > Bearer Token
-        #    - For read operations (GET): Prefer Bearer Token > OAuth2 User Token > OAuth1
-        # 3. If no security requirements in OpenAPI spec: omit Authorization header
-        selected_auth = None
-        # Check what auth methods we have available
-        available_bearer = bool(self.client.bearer_token)
-        available_oauth2 = bool(self.client.access_token)
-        available_oauth1 = bool(self.client.auth and self.client.auth.access_token)
-        # Count acceptable schemes
-        acceptable_schemes = []
-        acceptable_schemes.append("OAuth2UserToken")
-        acceptable_schemes.append("UserToken")
-        # If only one scheme is acceptable, use it if available
-        if len(acceptable_schemes) == 1:
-            scheme = acceptable_schemes[0]
-            if scheme == "BearerToken" and available_bearer:
-                selected_auth = "bearer_token"
-            elif scheme == "OAuth2UserToken" and available_oauth2:
-                selected_auth = "oauth2_user_context"
-            elif scheme == "UserToken" and available_oauth1:
-                selected_auth = "oauth1"
-        # Multiple schemes acceptable - use priority based on operation type
-        elif len(acceptable_schemes) > 1:
-            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
-            if is_write_operation:
-                # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
-                if "UserToken" in acceptable_schemes and available_oauth1:
-                    selected_auth = "oauth1"
-                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
-                    selected_auth = "oauth2_user_context"
-                elif "BearerToken" in acceptable_schemes and available_bearer:
-                    selected_auth = "bearer_token"
-            else:
-                # Priority for read operations: Bearer Token > OAuth2 User Token > OAuth1
-                if "BearerToken" in acceptable_schemes and available_bearer:
-                    selected_auth = "bearer_token"
-                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
-                    selected_auth = "oauth2_user_context"
-                elif "UserToken" in acceptable_schemes and available_oauth1:
-                    selected_auth = "oauth1"
-        if not selected_auth and acceptable_schemes:
-            raise ValueError(
-                f"Authentication required for this endpoint. Required schemes: {acceptable_schemes}. "
-                f"Available: {[s for s in acceptable_schemes if (s == 'BearerToken' and available_bearer) or (s == 'OAuth2UserToken' and available_oauth2) or (s == 'UserToken' and available_oauth1)]}"
-            )
-        def _build_request_headers() -> Dict[str, str]:
-            req_headers = headers.copy()
-            if selected_auth == "oauth1":
-                # Build OAuth1 header per attempt so retries generate a fresh nonce and timestamp
-                full_url = url
-                if params:
-                    query_string = urllib.parse.urlencode(params)
-                    full_url = f"{url}?{query_string}" if query_string else url
-                req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="POST",
-                    url=full_url,
-                    body="",
-                )
-            elif selected_auth == "bearer_token":
-                if self.client.bearer_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.bearer_token}"
-                elif self.client.access_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
-            elif selected_auth == "oauth2_user_context":
-                if (
-                    self.client.oauth2_auth
-                    and self.client.token
-                    and self.client.is_token_expired()
-                ):
-                    self.client.refresh_token()
-                if self.client.access_token:
-                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
-            return req_headers
-        # Make the request
-        if self.client.timeout is not None or self.client.max_retries > 0:
-            response = self.client._send_with_retry(
-                "post",
-                url,
-                params=params,
-                headers_factory=_build_request_headers,
-                json=json_data,
-            )
-        else:
-            response = self.client.session.post(
-                url,
-                params=params,
-                headers=_build_request_headers(),
-                json=json_data,
-            )
-        # Check for errors
-        self.client._raise_for_status(response)
-        # Parse the response data
-        response_data = response.json()
-        # Convert to Pydantic model if applicable
-        return AddMemberResponse.model_validate(response_data)
 
 
     def get_by_id(
@@ -1182,11 +1124,167 @@ class ListsClient:
             # time.sleep(0.1)  # Small delay to avoid rate limits
 
 
-    def get_posts(
+    def remove_member_by_user_id(
+        self, id: schemas.ListId, user_id: schemas.UserId
+    ) -> RemoveMemberByUserIdResponse:
+        """
+        Remove List Member
+        Removes a User from a List by their ID.
+        Args:
+            id: id
+            user_id: user_id
+            Returns:
+            RemoveMemberByUserIdResponse: Response data
+        """
+        url = self.client.base_url + "/2/lists/{id}/members/{user_id}"
+        url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
+        url = url.replace("{user_id}", urllib.parse.quote(str(user_id), safe=""))
+        # Per-request authentication headers are built dynamically below without mutating session.headers
+        params = {}
+        headers = {}
+        # Prepare request data
+        json_data = None
+        # Select authentication method based on endpoint requirements and available credentials
+        # Priority strategy (matches TypeScript):
+        # 1. If endpoint only accepts one method, use that (if available)
+        # 2. If endpoint accepts multiple methods:
+        #    - For write operations (POST/PUT/DELETE/PATCH): Prefer OAuth1 > OAuth2 User Token > Bearer Token
+        #    - For read operations (GET): Prefer Bearer Token > OAuth2 User Token > OAuth1
+        # 3. If no security requirements in OpenAPI spec: omit Authorization header
+        selected_auth = None
+        # Check what auth methods we have available
+        available_bearer = bool(self.client.bearer_token)
+        available_oauth2 = bool(self.client.access_token)
+        available_oauth1 = bool(self.client.auth and self.client.auth.access_token)
+        # Count acceptable schemes
+        acceptable_schemes = []
+        acceptable_schemes.append("OAuth2UserToken")
+        acceptable_schemes.append("UserToken")
+        # If only one scheme is acceptable, use it if available
+        if len(acceptable_schemes) == 1:
+            scheme = acceptable_schemes[0]
+            if scheme == "BearerToken" and available_bearer:
+                selected_auth = "bearer_token"
+            elif scheme == "OAuth2UserToken" and available_oauth2:
+                selected_auth = "oauth2_user_context"
+            elif scheme == "UserToken" and available_oauth1:
+                selected_auth = "oauth1"
+        # Multiple schemes acceptable - use priority based on operation type
+        elif len(acceptable_schemes) > 1:
+            is_write_operation = "DELETE" in ["POST", "PUT", "DELETE", "PATCH"]
+            if is_write_operation:
+                # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
+                if "UserToken" in acceptable_schemes and available_oauth1:
+                    selected_auth = "oauth1"
+                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
+                    selected_auth = "oauth2_user_context"
+                elif "BearerToken" in acceptable_schemes and available_bearer:
+                    selected_auth = "bearer_token"
+            else:
+                # Priority for read operations: Bearer Token > OAuth2 User Token > OAuth1
+                if "BearerToken" in acceptable_schemes and available_bearer:
+                    selected_auth = "bearer_token"
+                elif "OAuth2UserToken" in acceptable_schemes and available_oauth2:
+                    selected_auth = "oauth2_user_context"
+                elif "UserToken" in acceptable_schemes and available_oauth1:
+                    selected_auth = "oauth1"
+        if not selected_auth and acceptable_schemes:
+            raise ValueError(
+                f"Authentication required for this endpoint. Required schemes: {acceptable_schemes}. "
+                f"Available: {[s for s in acceptable_schemes if (s == 'BearerToken' and available_bearer) or (s == 'OAuth2UserToken' and available_oauth2) or (s == 'UserToken' and available_oauth1)]}"
+            )
+        def _build_request_headers() -> Dict[str, str]:
+            req_headers = headers.copy()
+            if selected_auth == "oauth1":
+                # Build OAuth1 header per attempt so retries generate a fresh nonce and timestamp
+                full_url = url
+                if params:
+                    query_string = urllib.parse.urlencode(params)
+                    full_url = f"{url}?{query_string}" if query_string else url
+                req_headers["Authorization"] = self.client.auth.build_request_header(
+                    method="DELETE",
+                    url=full_url,
+                    body="",
+                )
+            elif selected_auth == "bearer_token":
+                if self.client.bearer_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.bearer_token}"
+                elif self.client.access_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
+            elif selected_auth == "oauth2_user_context":
+                if (
+                    self.client.oauth2_auth
+                    and self.client.token
+                    and self.client.is_token_expired()
+                ):
+                    self.client.refresh_token()
+                if self.client.access_token:
+                    req_headers["Authorization"] = f"Bearer {self.client.access_token}"
+            return req_headers
+        # Make the request
+        if self.client.timeout is not None or self.client.max_retries > 0:
+            response = self.client._send_with_retry(
+                "delete",
+                url,
+                params=params,
+                headers_factory=_build_request_headers,
+            )
+        else:
+            response = self.client.session.delete(
+                url,
+                params=params,
+                headers=_build_request_headers(),
+            )
+        # Check for errors
+        self.client._raise_for_status(response)
+        # Parse the response data
+        response_data = response.json()
+        # Convert to Pydantic model if applicable
+        return RemoveMemberByUserIdResponse.model_validate(response_data)
+
+
+    def get_members(
         self,
         id: schemas.ListId,
         max_results: Optional[int] = None,
         pagination_token: Optional[str] = None,
+        user_fields: Optional[
+            List[
+                Literal[
+                    "active_follower_count",
+                    "confirmed_email",
+                    "connection_status",
+                    "created_at",
+                    "description",
+                    "entities",
+                    "id",
+                    "is_identity_verified",
+                    "location",
+                    "name",
+                    "org_only",
+                    "parody",
+                    "profile_banner_url",
+                    "profile_image_url",
+                    "protected",
+                    "public_metrics",
+                    "receives_your_chat",
+                    "receives_your_dm",
+                    "subscriber_count",
+                    "subscribes_to_you",
+                    "subscription",
+                    "subscription_type",
+                    "url",
+                    "username",
+                    "verified",
+                    "verified_followers_count",
+                    "verified_type",
+                    "withheld",
+                ]
+            ]
+        ] = None,
+        expansions: Optional[
+            List[Literal["affiliation", "most_recent_post_id", "pinned_post_id"]]
+        ] = None,
         post_fields: Optional[
             List[
                 Literal[
@@ -1224,120 +1322,24 @@ class ListsClient:
                 ]
             ]
         ] = None,
-        expansions: Optional[
-            List[
-                Literal[
-                    "article.cover_media",
-                    "article.media_entities",
-                    "attachments.media_keys",
-                    "attachments.media_source_tweet",
-                    "attachments.poll_ids",
-                    "author_id",
-                    "edit_history_post_ids",
-                    "entities.mentions.username",
-                    "geo.place_id",
-                    "in_reply_to_user_id",
-                    "referenced_posts",
-                    "username",
-                ]
-            ]
-        ] = None,
-        user_fields: Optional[
-            List[
-                Literal[
-                    "active_follower_count",
-                    "confirmed_email",
-                    "connection_status",
-                    "created_at",
-                    "description",
-                    "entities",
-                    "id",
-                    "is_identity_verified",
-                    "location",
-                    "name",
-                    "org_only",
-                    "parody",
-                    "profile_banner_url",
-                    "profile_image_url",
-                    "protected",
-                    "public_metrics",
-                    "receives_your_chat",
-                    "receives_your_dm",
-                    "subscriber_count",
-                    "subscribes_to_you",
-                    "subscription",
-                    "subscription_type",
-                    "url",
-                    "username",
-                    "verified",
-                    "verified_followers_count",
-                    "verified_type",
-                    "withheld",
-                ]
-            ]
-        ] = None,
-        media_fields: Optional[
-            List[
-                Literal[
-                    "alt_text",
-                    "duration_ms",
-                    "height",
-                    "media_key",
-                    "non_public_metrics",
-                    "organic_metrics",
-                    "preview_image_url",
-                    "promoted_metrics",
-                    "public_metrics",
-                    "revenue",
-                    "type",
-                    "url",
-                    "variants",
-                    "width",
-                ]
-            ]
-        ] = None,
-        poll_fields: Optional[
-            List[
-                Literal[
-                    "duration_minutes", "end_datetime", "id", "options", "voting_status"
-                ]
-            ]
-        ] = None,
-        place_fields: Optional[
-            List[
-                Literal[
-                    "contained_within",
-                    "country",
-                    "country_code",
-                    "full_name",
-                    "geo",
-                    "id",
-                    "name",
-                    "place_type",
-                ]
-            ]
-        ] = None,
-    ) -> Iterator[GetPostsResponse]:
+    ) -> Iterator[GetMembersResponse]:
         """
-        Get List Posts
-        Retrieves a list of Posts associated with a specific List by its ID.
+        Get List Members
+        Retrieves a list of Users who are members of a specific List by its ID.
         Args:
             id: id
             max_results: max_results
-            pagination_token: A base32hex-encoded pagination token.
-            post_fields: A comma separated list of Post fields to display.
-            expansions: A comma separated list of fields to expand.
+            pagination_token: A 64-bit signed integer.
             user_fields: A comma separated list of User fields to display.
-            media_fields: A comma separated list of Media fields to display.
-            poll_fields: A comma separated list of Poll fields to display.
-            place_fields: A comma separated list of Place fields to display.
+            expansions: A comma separated list of fields to expand.
+            post_fields: A comma separated list of Post fields to display.
             Yields:
-            GetPostsResponse: One page of results at a time. Automatically handles pagination using next_token.
+            GetMembersResponse: One page of results at a time. Automatically handles pagination using next_token.
         Note:
             This method automatically paginates through all results. To get just the first page,
             you can call it once and break, or use the pagination_token parameter to start at a specific page.
         """
-        url = self.client.base_url + "/2/lists/{id}/tweets"
+        url = self.client.base_url + "/2/lists/{id}/members"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         headers = {}
@@ -1353,22 +1355,12 @@ class ListsClient:
             page_params = {}
             if max_results is not None:
                 page_params["max_results"] = max_results
-            if post_fields is not None:
-                page_params["post.fields"] = ",".join(str(item) for item in post_fields)
-            if expansions is not None:
-                page_params["expansions"] = ",".join(str(item) for item in expansions)
             if user_fields is not None:
                 page_params["user.fields"] = ",".join(str(item) for item in user_fields)
-            if media_fields is not None:
-                page_params["media.fields"] = ",".join(
-                    str(item) for item in media_fields
-                )
-            if poll_fields is not None:
-                page_params["poll.fields"] = ",".join(str(item) for item in poll_fields)
-            if place_fields is not None:
-                page_params["place.fields"] = ",".join(
-                    str(item) for item in place_fields
-                )
+            if expansions is not None:
+                page_params["expansions"] = ",".join(str(item) for item in expansions)
+            if post_fields is not None:
+                page_params["post.fields"] = ",".join(str(item) for item in post_fields)
             # Add pagination token for this page
             if current_pagination_token:
                 page_params[pagination_param_name] = current_pagination_token
@@ -1493,7 +1485,7 @@ class ListsClient:
             # Parse the response data
             response_data = response.json()
             # Convert to Pydantic model if applicable
-            page_response = GetPostsResponse.model_validate(response_data)
+            page_response = GetMembersResponse.model_validate(response_data)
             # Yield this page
             yield page_response
             # Extract next_token / pagination_token from response
@@ -1547,26 +1539,32 @@ class ListsClient:
             # time.sleep(0.1)  # Small delay to avoid rate limits
 
 
-    def remove_member_by_user_id(
-        self, id: schemas.ListId, user_id: schemas.UserId
-    ) -> RemoveMemberByUserIdResponse:
+    def add_member(
+        self, id: schemas.ListId, body: AddMemberRequest
+    ) -> AddMemberResponse:
         """
-        Remove List Member
-        Removes a User from a List by their ID.
+        Add List Member
+        Adds a User to a specific List by its ID.
         Args:
             id: id
-            user_id: user_id
-            Returns:
-            RemoveMemberByUserIdResponse: Response data
+            body: Request body
+        Returns:
+            AddMemberResponse: Response data
         """
-        url = self.client.base_url + "/2/lists/{id}/members/{user_id}"
+        url = self.client.base_url + "/2/lists/{id}/members"
         url = url.replace("{id}", urllib.parse.quote(str(id), safe=""))
-        url = url.replace("{user_id}", urllib.parse.quote(str(user_id), safe=""))
         # Per-request authentication headers are built dynamically below without mutating session.headers
         params = {}
         headers = {}
+        headers["Content-Type"] = "application/json"
         # Prepare request data
         json_data = None
+        if body is not None:
+            json_data = (
+                body.model_dump(exclude_none=True)
+                if hasattr(body, "model_dump")
+                else body
+            )
         # Select authentication method based on endpoint requirements and available credentials
         # Priority strategy (matches TypeScript):
         # 1. If endpoint only accepts one method, use that (if available)
@@ -1594,7 +1592,7 @@ class ListsClient:
                 selected_auth = "oauth1"
         # Multiple schemes acceptable - use priority based on operation type
         elif len(acceptable_schemes) > 1:
-            is_write_operation = "DELETE" in ["POST", "PUT", "DELETE", "PATCH"]
+            is_write_operation = "POST" in ["POST", "PUT", "DELETE", "PATCH"]
             if is_write_operation:
                 # Priority for write operations: OAuth1 > OAuth2 User Token > Bearer Token
                 if "UserToken" in acceptable_schemes and available_oauth1:
@@ -1625,7 +1623,7 @@ class ListsClient:
                     query_string = urllib.parse.urlencode(params)
                     full_url = f"{url}?{query_string}" if query_string else url
                 req_headers["Authorization"] = self.client.auth.build_request_header(
-                    method="DELETE",
+                    method="POST",
                     url=full_url,
                     body="",
                 )
@@ -1647,23 +1645,25 @@ class ListsClient:
         # Make the request
         if self.client.timeout is not None or self.client.max_retries > 0:
             response = self.client._send_with_retry(
-                "delete",
+                "post",
                 url,
                 params=params,
                 headers_factory=_build_request_headers,
+                json=json_data,
             )
         else:
-            response = self.client.session.delete(
+            response = self.client.session.post(
                 url,
                 params=params,
                 headers=_build_request_headers(),
+                json=json_data,
             )
         # Check for errors
         self.client._raise_for_status(response)
         # Parse the response data
         response_data = response.json()
         # Convert to Pydantic model if applicable
-        return RemoveMemberByUserIdResponse.model_validate(response_data)
+        return AddMemberResponse.model_validate(response_data)
 
 
     def create(self, body: CreateRequest) -> CreateResponse:

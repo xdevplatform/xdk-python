@@ -2026,6 +2026,7 @@ class CreateActivitySubscriptionRequest(BaseModel):
         "broadcast.end",
         "broadcast.chat",
         "broadcast.chat.remove",
+        "broadcast.edit",
         "chat.received",
         "chat.sent",
         "chat.conversation.join",

@@ -156,6 +156,49 @@ class TestCommunityNotesStructure:
         ), f"Paginated method search_written should have pagination parameters"
 
 
+    def test_evaluate_exists(self):
+        """Test that evaluate method exists with correct signature."""
+        # Check method exists
+        method = getattr(CommunityNotesClient, "evaluate", None)
+        assert (
+            method is not None
+        ), f"Method evaluate does not exist on CommunityNotesClient"
+        # Check method is callable
+        assert callable(method), f"evaluate is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"evaluate should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from evaluate"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_evaluate_return_annotation(self):
+        """Test that evaluate has proper return type annotation."""
+        method = getattr(CommunityNotesClient, "evaluate")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method evaluate should have return type annotation"
+
+
     def test_search_eligible_posts_exists(self):
         """Test that search_eligible_posts method exists with correct signature."""
         # Check method exists
@@ -232,49 +275,6 @@ class TestCommunityNotesStructure:
         ), f"Paginated method search_eligible_posts should have pagination parameters"
 
 
-    def test_get_quota_exists(self):
-        """Test that get_quota method exists with correct signature."""
-        # Check method exists
-        method = getattr(CommunityNotesClient, "get_quota", None)
-        assert (
-            method is not None
-        ), f"Method get_quota does not exist on CommunityNotesClient"
-        # Check method is callable
-        assert callable(method), f"get_quota is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_quota should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_quota"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_quota_return_annotation(self):
-        """Test that get_quota has proper return type annotation."""
-        method = getattr(CommunityNotesClient, "get_quota")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_quota should have return type annotation"
-
-
     def test_create_exists(self):
         """Test that create method exists with correct signature."""
         # Check method exists
@@ -318,20 +318,20 @@ class TestCommunityNotesStructure:
         ), f"Method create should have return type annotation"
 
 
-    def test_evaluate_exists(self):
-        """Test that evaluate method exists with correct signature."""
+    def test_get_quota_exists(self):
+        """Test that get_quota method exists with correct signature."""
         # Check method exists
-        method = getattr(CommunityNotesClient, "evaluate", None)
+        method = getattr(CommunityNotesClient, "get_quota", None)
         assert (
             method is not None
-        ), f"Method evaluate does not exist on CommunityNotesClient"
+        ), f"Method get_quota does not exist on CommunityNotesClient"
         # Check method is callable
-        assert callable(method), f"evaluate is not callable"
+        assert callable(method), f"get_quota is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"evaluate should have at least 'self' parameter"
+        assert len(params) >= 1, f"get_quota should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -340,7 +340,7 @@ class TestCommunityNotesStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from evaluate"
+            ), f"Required parameter '{required_param}' missing from get_quota"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -351,14 +351,14 @@ class TestCommunityNotesStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_evaluate_return_annotation(self):
-        """Test that evaluate has proper return type annotation."""
-        method = getattr(CommunityNotesClient, "evaluate")
+    def test_get_quota_return_annotation(self):
+        """Test that get_quota has proper return type annotation."""
+        method = getattr(CommunityNotesClient, "get_quota")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method evaluate should have return type annotation"
+        ), f"Method get_quota should have return type annotation"
 
 
     def test_all_expected_methods_exist(self):
@@ -366,10 +366,10 @@ class TestCommunityNotesStructure:
         expected_methods = [
             "delete",
             "search_written",
-            "search_eligible_posts",
-            "get_quota",
-            "create",
             "evaluate",
+            "search_eligible_posts",
+            "create",
+            "get_quota",
         ]
         for expected_method in expected_methods:
             assert hasattr(

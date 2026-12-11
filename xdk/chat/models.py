@@ -17,32 +17,16 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for get_message_requests
-GetMessageRequestsResponse = schemas.GetChatMessageRequestsResponse
+# Response model for get_message_request
+GetMessageRequestResponse = schemas.GetChatMessageRequestResponse
 
 
-# Request model for create_group_join_request
-CreateGroupJoinRequestRequest = schemas.CreateChatGroupJoinRequestRequest
+# Request model for add_group_admins
+AddGroupAdminsRequest = schemas.AddChatGroupAdminsRequest
 
 
-# Response model for create_group_join_request
-CreateGroupJoinRequestResponse = schemas.CreateChatGroupJoinRequestResponse
-
-
-# Request model for unmute_conversation
-UnmuteConversationRequest = schemas.UnmuteChatConversationRequest
-
-
-# Response model for unmute_conversation
-UnmuteConversationResponse = schemas.UnmuteChatConversationResponse
-
-
-# Request model for delete_conversation
-DeleteConversationRequest = schemas.DeleteChatConversationRequest
-
-
-# Response model for delete_conversation
-DeleteConversationResponse = schemas.DeleteChatConversationResponse
+# Response model for add_group_admins
+AddGroupAdminsResponse = schemas.AddChatGroupAdminsResponse
 
 
 # Request model for approve_group_admin_request
@@ -53,146 +37,80 @@ ApproveGroupAdminRequestRequest = schemas.ApproveChatGroupAdminRequestRequest
 ApproveGroupAdminRequestResponse = schemas.ApproveChatGroupAdminRequestResponse
 
 
-# Request model for delete_messages
-DeleteMessagesRequest = schemas.DeleteChatMessagesRequest
+# Response model for get_message_requests
+GetMessageRequestsResponse = schemas.GetChatMessageRequestsResponse
 
 
-# Response model for delete_messages
-DeleteMessagesResponse = schemas.DeleteChatMessagesResponse
+# Request model for remove_group_members
+RemoveGroupMembersRequest = schemas.RemoveChatGroupMembersRequest
 
 
-# Response model for send_typing_indicator
-SendTypingIndicatorResponse = schemas.SendChatTypingIndicatorResponse
+# Response model for remove_group_members
+RemoveGroupMembersResponse = schemas.RemoveChatGroupMembersResponse
 
 
-# Request model for remove_group_admins
-RemoveGroupAdminsRequest = schemas.RemoveChatGroupAdminsRequest
+# Request model for delete_conversation
+DeleteConversationRequest = schemas.DeleteChatConversationRequest
 
 
-# Response model for remove_group_admins
-RemoveGroupAdminsResponse = schemas.RemoveChatGroupAdminsResponse
+# Response model for delete_conversation
+DeleteConversationResponse = schemas.DeleteChatConversationResponse
 
 
-# Response model for get_message_request
-GetMessageRequestResponse = schemas.GetChatMessageRequestResponse
+# Request model for reject_group_join_requests
+RejectGroupJoinRequestsRequest = schemas.RejectChatGroupJoinRequestsRequest
 
 
-# Request model for archive_conversation
-ArchiveConversationRequest = schemas.ArchiveChatConversationRequest
+# Response model for reject_group_join_requests
+RejectGroupJoinRequestsResponse = schemas.RejectChatGroupJoinRequestsResponse
 
 
-# Response model for archive_conversation
-ArchiveConversationResponse = schemas.ArchiveChatConversationResponse
+# Request model for enable_group_invite
+EnableGroupInviteRequest = schemas.EnableChatGroupInviteRequest
 
 
-# Request model for unarchive_conversation_legacy
-UnarchiveConversationLegacyRequest = schemas.UnarchiveChatConversationLegacyRequest
+# Response model for enable_group_invite
+EnableGroupInviteResponse = schemas.EnableChatGroupInviteResponse
 
 
-# Response model for unarchive_conversation_legacy
-UnarchiveConversationLegacyResponse = schemas.UnarchiveChatConversationLegacyResponse
+# Request model for send_message
+SendMessageRequest = schemas.SendChatMessageRequest
 
 
-# Response model for get_conversation_keys
-GetConversationKeysResponse = schemas.GetChatConversationKeysResponse
-
-
-# Request model for add_conversation_keys
-AddConversationKeysRequest = schemas.AddConversationKeysRequest
-
-
-# Response model for add_conversation_keys
-AddConversationKeysResponse = schemas.AddConversationKeysResponse
-
-
-# Request model for update_conversation_screen_capture
-UpdateConversationScreenCaptureRequest = (
-    schemas.UpdateChatConversationScreenCaptureRequest
-)
-
-
-# Response model for update_conversation_screen_capture
-UpdateConversationScreenCaptureResponse = (
-    schemas.UpdateChatConversationScreenCaptureResponse
-)
-
-
-# Request model for unarchive_conversation
-UnarchiveConversationRequest = schemas.UnarchiveChatConversationRequest
-
-
-# Response model for unarchive_conversation
-UnarchiveConversationResponse = schemas.UnarchiveChatConversationResponse
-
-
-# Response model for mark_conversation_unread
-MarkConversationUnreadResponse = schemas.MarkChatConversationUnreadResponse
-
-
-# Request model for media_upload_finalize
-MediaUploadFinalizeRequest = schemas.ChatMediaUploadFinalizeRequest
-
-
-# Response model for media_upload_finalize
-MediaUploadFinalizeResponse = schemas.ChatMediaUploadFinalizeResponse
-
-
-# Request model for reject_group_admin_request
-RejectGroupAdminRequestRequest = schemas.RejectChatGroupAdminRequestRequest
-
-
-# Response model for reject_group_admin_request
-RejectGroupAdminRequestResponse = schemas.RejectChatGroupAdminRequestResponse
+# Response model for send_message
+SendMessageResponse = schemas.SendChatMessageResponse
 
 
 # Response model for get_conversations
 GetConversationsResponse = schemas.GetChatConversationsResponse
 
 
-# Request model for update_conversation_message_ttl
-UpdateConversationMessageTtlRequest = schemas.UpdateChatConversationMessageTtlRequest
+# Request model for add_group_members
+AddGroupMembersRequest = schemas.AddChatGroupMembersRequest
 
 
-# Response model for update_conversation_message_ttl
-UpdateConversationMessageTtlResponse = schemas.UpdateChatConversationMessageTtlResponse
+# Response model for add_group_members
+AddGroupMembersResponse = schemas.AddChatGroupMembersResponse
 
 
-# Request model for create_conversation
-CreateConversationRequest = schemas.CreateChatConversationRequest
+# Response model for get_group_admin_requests
+GetGroupAdminRequestsResponse = schemas.GetChatGroupAdminRequestsResponse
 
 
-# Response model for create_conversation
-CreateConversationResponse = schemas.CreateChatConversationResponse
+# Request model for create_group_admin_request
+CreateGroupAdminRequestRequest = schemas.CreateChatGroupAdminRequestRequest
 
 
-# Request model for disable_group_invite
-DisableGroupInviteRequest = schemas.DisableChatGroupInviteRequest
+# Response model for create_group_admin_request
+CreateGroupAdminRequestResponse = schemas.CreateChatGroupAdminRequestResponse
 
 
-# Response model for disable_group_invite
-DisableGroupInviteResponse = schemas.DisableChatGroupInviteResponse
+# Request model for add_user_public_key
+AddUserPublicKeyRequest = schemas.AddUserPublicKeyRequest
 
 
-# Request model for media_upload_append
-MediaUploadAppendRequest = schemas.ChatMediaUploadAppendRequest
-
-
-# Response model for media_upload_append
-MediaUploadAppendResponse = schemas.ChatMediaUploadAppendResponse
-
-
-# Request model for delete_conversation_message_ttl
-DeleteConversationMessageTtlRequest = schemas.DeleteChatConversationMessageTtlRequest
-
-
-# Response model for delete_conversation_message_ttl
-DeleteConversationMessageTtlResponse = schemas.DeleteChatConversationMessageTtlResponse
-
-
-# Response model for get_conversation_pinned_messages
-GetConversationPinnedMessagesResponse = (
-    schemas.GetChatConversationPinnedMessagesResponse
-)
+# Response model for add_user_public_key
+AddUserPublicKeyResponse = schemas.AddUserPublicKeyResponse
 
 
 # Response model for get_conversation
@@ -223,92 +141,48 @@ MarkConversationReadRequest = schemas.MarkChatConversationReadRequest
 MarkConversationReadResponse = schemas.MarkChatConversationReadResponse
 
 
-# Request model for reject_group_join_requests
-RejectGroupJoinRequestsRequest = schemas.RejectChatGroupJoinRequestsRequest
+# Request model for disable_group_invite
+DisableGroupInviteRequest = schemas.DisableChatGroupInviteRequest
 
 
-# Response model for reject_group_join_requests
-RejectGroupJoinRequestsResponse = schemas.RejectChatGroupJoinRequestsResponse
-
-
-# Response model for accept_message_request
-AcceptMessageRequestResponse = schemas.AcceptChatMessageRequestResponse
-
-
-# Request model for add_group_members
-AddGroupMembersRequest = schemas.AddChatGroupMembersRequest
-
-
-# Response model for add_group_members
-AddGroupMembersResponse = schemas.AddChatGroupMembersResponse
+# Response model for disable_group_invite
+DisableGroupInviteResponse = schemas.DisableChatGroupInviteResponse
 
 
 # Response model for get_conversation_events
 GetConversationEventsResponse = schemas.GetChatConversationEventsResponse
 
 
-# Request model for add_user_public_key
-AddUserPublicKeyRequest = schemas.AddUserPublicKeyRequest
+# Request model for create_group_join_request
+CreateGroupJoinRequestRequest = schemas.CreateChatGroupJoinRequestRequest
 
 
-# Response model for add_user_public_key
-AddUserPublicKeyResponse = schemas.AddUserPublicKeyResponse
+# Response model for create_group_join_request
+CreateGroupJoinRequestResponse = schemas.CreateChatGroupJoinRequestResponse
 
 
-# Request model for mute_conversation
-MuteConversationRequest = schemas.MuteChatConversationRequest
+# Request model for media_upload_finalize
+MediaUploadFinalizeRequest = schemas.ChatMediaUploadFinalizeRequest
 
 
-# Response model for mute_conversation
-MuteConversationResponse = schemas.MuteChatConversationResponse
+# Response model for media_upload_finalize
+MediaUploadFinalizeResponse = schemas.ChatMediaUploadFinalizeResponse
 
 
-# Response model for get_group_admin_requests
-GetGroupAdminRequestsResponse = schemas.GetChatGroupAdminRequestsResponse
+# Request model for unarchive_conversation
+UnarchiveConversationRequest = schemas.UnarchiveChatConversationRequest
 
 
-# Request model for create_group_admin_request
-CreateGroupAdminRequestRequest = schemas.CreateChatGroupAdminRequestRequest
-
-
-# Response model for create_group_admin_request
-CreateGroupAdminRequestResponse = schemas.CreateChatGroupAdminRequestResponse
-
-
-# Request model for add_group_admins
-AddGroupAdminsRequest = schemas.AddChatGroupAdminsRequest
-
-
-# Response model for add_group_admins
-AddGroupAdminsResponse = schemas.AddChatGroupAdminsResponse
+# Response model for unarchive_conversation
+UnarchiveConversationResponse = schemas.UnarchiveChatConversationResponse
 
 
 # Response model for get_group_invite
 GetGroupInviteResponse = schemas.GetChatGroupInviteResponse
 
 
-# Request model for remove_group_members
-RemoveGroupMembersRequest = schemas.RemoveChatGroupMembersRequest
-
-
-# Response model for remove_group_members
-RemoveGroupMembersResponse = schemas.RemoveChatGroupMembersResponse
-
-
-# Request model for send_message
-SendMessageRequest = schemas.SendChatMessageRequest
-
-
-# Response model for send_message
-SendMessageResponse = schemas.SendChatMessageResponse
-
-
-# Request model for enable_group_invite
-EnableGroupInviteRequest = schemas.EnableChatGroupInviteRequest
-
-
-# Response model for enable_group_invite
-EnableGroupInviteResponse = schemas.EnableChatGroupInviteResponse
+# Response model for initialize_group
+InitializeGroupResponse = schemas.InitializeChatGroupResponse
 
 
 # Request model for media_upload_initialize
@@ -319,16 +193,32 @@ MediaUploadInitializeRequest = schemas.ChatMediaUploadInitializeRequest
 MediaUploadInitializeResponse = schemas.ChatMediaUploadInitializeResponse
 
 
-# Request model for update_group_admin_settings
-UpdateGroupAdminSettingsRequest = schemas.UpdateChatGroupAdminSettingsRequest
+# Response model for accept_message_request
+AcceptMessageRequestResponse = schemas.AcceptChatMessageRequestResponse
 
 
-# Response model for update_group_admin_settings
-UpdateGroupAdminSettingsResponse = schemas.UpdateChatGroupAdminSettingsResponse
+# Request model for update_conversation_message_ttl
+UpdateConversationMessageTtlRequest = schemas.UpdateChatConversationMessageTtlRequest
 
 
-# Response model for initialize_group
-InitializeGroupResponse = schemas.InitializeChatGroupResponse
+# Response model for update_conversation_message_ttl
+UpdateConversationMessageTtlResponse = schemas.UpdateChatConversationMessageTtlResponse
+
+
+# Request model for archive_conversation
+ArchiveConversationRequest = schemas.ArchiveChatConversationRequest
+
+
+# Response model for archive_conversation
+ArchiveConversationResponse = schemas.ArchiveChatConversationResponse
+
+
+# Request model for unarchive_conversation_legacy
+UnarchiveConversationLegacyRequest = schemas.UnarchiveChatConversationLegacyRequest
+
+
+# Response model for unarchive_conversation_legacy
+UnarchiveConversationLegacyResponse = schemas.UnarchiveChatConversationLegacyResponse
 
 
 # Response model for get_settings
@@ -341,3 +231,113 @@ UpdateSettingsRequest = schemas.UpdateChatSettingsRequest
 
 # Response model for update_settings
 UpdateSettingsResponse = schemas.UpdateChatSettingsResponse
+
+
+# Request model for media_upload_append
+MediaUploadAppendRequest = schemas.ChatMediaUploadAppendRequest
+
+
+# Response model for media_upload_append
+MediaUploadAppendResponse = schemas.ChatMediaUploadAppendResponse
+
+
+# Request model for delete_conversation_message_ttl
+DeleteConversationMessageTtlRequest = schemas.DeleteChatConversationMessageTtlRequest
+
+
+# Response model for delete_conversation_message_ttl
+DeleteConversationMessageTtlResponse = schemas.DeleteChatConversationMessageTtlResponse
+
+
+# Request model for remove_group_admins
+RemoveGroupAdminsRequest = schemas.RemoveChatGroupAdminsRequest
+
+
+# Response model for remove_group_admins
+RemoveGroupAdminsResponse = schemas.RemoveChatGroupAdminsResponse
+
+
+# Response model for mark_conversation_unread
+MarkConversationUnreadResponse = schemas.MarkChatConversationUnreadResponse
+
+
+# Request model for unmute_conversation
+UnmuteConversationRequest = schemas.UnmuteChatConversationRequest
+
+
+# Response model for unmute_conversation
+UnmuteConversationResponse = schemas.UnmuteChatConversationResponse
+
+
+# Request model for create_conversation
+CreateConversationRequest = schemas.CreateChatConversationRequest
+
+
+# Response model for create_conversation
+CreateConversationResponse = schemas.CreateChatConversationResponse
+
+
+# Request model for delete_messages
+DeleteMessagesRequest = schemas.DeleteChatMessagesRequest
+
+
+# Response model for delete_messages
+DeleteMessagesResponse = schemas.DeleteChatMessagesResponse
+
+
+# Request model for update_conversation_screen_capture
+UpdateConversationScreenCaptureRequest = (
+    schemas.UpdateChatConversationScreenCaptureRequest
+)
+
+
+# Response model for update_conversation_screen_capture
+UpdateConversationScreenCaptureResponse = (
+    schemas.UpdateChatConversationScreenCaptureResponse
+)
+
+
+# Request model for reject_group_admin_request
+RejectGroupAdminRequestRequest = schemas.RejectChatGroupAdminRequestRequest
+
+
+# Response model for reject_group_admin_request
+RejectGroupAdminRequestResponse = schemas.RejectChatGroupAdminRequestResponse
+
+
+# Response model for get_conversation_keys
+GetConversationKeysResponse = schemas.GetChatConversationKeysResponse
+
+
+# Request model for add_conversation_keys
+AddConversationKeysRequest = schemas.AddConversationKeysRequest
+
+
+# Response model for add_conversation_keys
+AddConversationKeysResponse = schemas.AddConversationKeysResponse
+
+
+# Response model for send_typing_indicator
+SendTypingIndicatorResponse = schemas.SendChatTypingIndicatorResponse
+
+
+# Response model for get_conversation_pinned_messages
+GetConversationPinnedMessagesResponse = (
+    schemas.GetChatConversationPinnedMessagesResponse
+)
+
+
+# Request model for update_group_admin_settings
+UpdateGroupAdminSettingsRequest = schemas.UpdateChatGroupAdminSettingsRequest
+
+
+# Response model for update_group_admin_settings
+UpdateGroupAdminSettingsResponse = schemas.UpdateChatGroupAdminSettingsResponse
+
+
+# Request model for mute_conversation
+MuteConversationRequest = schemas.MuteChatConversationRequest
+
+
+# Response model for mute_conversation
+MuteConversationResponse = schemas.MuteChatConversationResponse

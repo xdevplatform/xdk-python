@@ -25,12 +25,16 @@ DeleteResponse = schemas.DeleteCommunityNotesResponse
 SearchWrittenResponse = schemas.SearchCommunityNotesWrittenResponse
 
 
+# Request model for evaluate
+EvaluateRequest = schemas.EvaluateCommunityNotesRequest
+
+
+# Response model for evaluate
+EvaluateResponse = schemas.EvaluateCommunityNotesResponse
+
+
 # Response model for search_eligible_posts
 SearchEligiblePostsResponse = schemas.SearchEligiblePostsResponse
-
-
-# Response model for get_quota
-GetQuotaResponse = schemas.GetCommunityNotesQuotaResponse
 
 
 # Request model for create
@@ -41,9 +45,5 @@ CreateRequest = schemas.CreateCommunityNotesRequest
 CreateResponse = schemas.CreateCommunityNotesResponse
 
 
-# Request model for evaluate
-EvaluateRequest = schemas.EvaluateCommunityNotesRequest
-
-
-# Response model for evaluate
-EvaluateResponse = schemas.EvaluateCommunityNotesResponse
+# Response model for get_quota
+GetQuotaResponse = schemas.GetCommunityNotesQuotaResponse

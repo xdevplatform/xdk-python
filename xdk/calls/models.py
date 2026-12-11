@@ -17,28 +17,8 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Request model for join_call
-JoinCallRequest = schemas.JoinCallRequest
-
-
-# Response model for join_call
-JoinCallResponse = schemas.JoinCallResponse
-
-
 # Response model for get_call
 GetCallResponse = schemas.GetCallResponse
-
-
-# Response model for leave_call
-LeaveCallResponse = schemas.LeaveCallResponse
-
-
-# Request model for respond_to_scheduled_call
-RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
-
-
-# Response model for respond_to_scheduled_call
-RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
 
 
 # Response model for list_scheduled
@@ -69,9 +49,29 @@ UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
 CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
 
 
+# Request model for join_call
+JoinCallRequest = schemas.JoinCallRequest
+
+
+# Response model for join_call
+JoinCallResponse = schemas.JoinCallResponse
+
+
 # Request model for create_call
 CreateCallRequest = schemas.CreateCallRequest
 
 
 # Response model for create_call
 CreateCallResponse = schemas.CreateCallResponse
+
+
+# Response model for leave_call
+LeaveCallResponse = schemas.LeaveCallResponse
+
+
+# Request model for respond_to_scheduled_call
+RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
+
+
+# Response model for respond_to_scheduled_call
+RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
