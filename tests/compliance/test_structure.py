@@ -134,6 +134,56 @@ class TestComplianceStructure:
         ), f"Method create_jobs should have return type annotation"
 
 
+    def test_upload_job_submission_exists(self):
+        """Test that upload_job_submission method exists with correct signature."""
+        # Check method exists
+        method = getattr(ComplianceClient, "upload_job_submission", None)
+        assert (
+            method is not None
+        ), f"Method upload_job_submission does not exist on ComplianceClient"
+        # Check method is callable
+        assert callable(method), f"upload_job_submission is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"upload_job_submission should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "token",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from upload_job_submission"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "compliance_job_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_upload_job_submission_return_annotation(self):
+        """Test that upload_job_submission has proper return type annotation."""
+        method = getattr(ComplianceClient, "upload_job_submission")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method upload_job_submission should have return type annotation"
+
+
     def test_download_job_results_exists(self):
         """Test that download_job_results method exists with correct signature."""
         # Check method exists
@@ -280,65 +330,15 @@ class TestComplianceStructure:
         ), f"Method delete_jobs_by_id should have return type annotation"
 
 
-    def test_upload_job_submission_exists(self):
-        """Test that upload_job_submission method exists with correct signature."""
-        # Check method exists
-        method = getattr(ComplianceClient, "upload_job_submission", None)
-        assert (
-            method is not None
-        ), f"Method upload_job_submission does not exist on ComplianceClient"
-        # Check method is callable
-        assert callable(method), f"upload_job_submission is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"upload_job_submission should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "token",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from upload_job_submission"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "compliance_job_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_upload_job_submission_return_annotation(self):
-        """Test that upload_job_submission has proper return type annotation."""
-        method = getattr(ComplianceClient, "upload_job_submission")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method upload_job_submission should have return type annotation"
-
-
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
             "get_jobs",
             "create_jobs",
+            "upload_job_submission",
             "download_job_results",
             "get_jobs_by_id",
             "delete_jobs_by_id",
-            "upload_job_submission",
         ]
         for expected_method in expected_methods:
             assert hasattr(

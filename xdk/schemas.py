@@ -3634,6 +3634,10 @@ class CreateScheduledBroadcastRequest(BaseModel):
     )
     description: Optional[str] = Field(default=None, description="Description.")
     is_locked: Optional[bool] = Field(default=None, description="Lock the broadcast.")
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="The live category the host picked, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400.",
+    )
     locale: Optional[str] = Field(default=None, description="Locale.")
     manual_publish: Optional[bool] = Field(
         default=None,
@@ -3681,6 +3685,10 @@ class CreateScheduledBroadcastResponseData(BaseModel):
     )
     description: Optional[str] = Field(
         default=None, description="Optional description."
+    )
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.",
     )
     locale: Optional[str] = Field(default=None, description="Optional locale.")
     manual_publish: Optional[bool] = Field(
@@ -7649,6 +7657,10 @@ class GetScheduledBroadcastResponseData(BaseModel):
     description: Optional[str] = Field(
         default=None, description="Optional description."
     )
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.",
+    )
     locale: Optional[str] = Field(default=None, description="Optional locale.")
     manual_publish: Optional[bool] = Field(
         default=None,
@@ -8792,6 +8804,10 @@ class GoLiveScheduledBroadcastResponseData(BaseModel):
     description: Optional[str] = Field(
         default=None, description="Optional description."
     )
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.",
+    )
     locale: Optional[str] = Field(default=None, description="Optional locale.")
     manual_publish: Optional[bool] = Field(
         default=None,
@@ -9255,6 +9271,10 @@ class ListScheduledBroadcastsResponseData(BaseModel):
     )
     description: Optional[str] = Field(
         default=None, description="Optional description."
+    )
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.",
     )
     locale: Optional[str] = Field(default=None, description="Optional locale.")
     manual_publish: Optional[bool] = Field(
@@ -14608,6 +14628,10 @@ class UpdateScheduledBroadcastRequest(BaseModel):
     )
     description: Optional[str] = Field(default=None, description="Description.")
     is_locked: Optional[bool] = Field(default=None, description="Lock the broadcast.")
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="New live category, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400. An empty string removes the broadcast's category.",
+    )
     locale: Optional[str] = Field(default=None, description="Locale.")
     manual_publish: Optional[bool] = Field(
         default=None,
@@ -14654,6 +14678,10 @@ class UpdateScheduledBroadcastResponseData(BaseModel):
     )
     description: Optional[str] = Field(
         default=None, description="Optional description."
+    )
+    live_category_id: Optional[str] = Field(
+        default=None,
+        description="Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.",
     )
     locale: Optional[str] = Field(default=None, description="Optional locale.")
     manual_publish: Optional[bool] = Field(

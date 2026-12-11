@@ -29,6 +29,18 @@ JoinCallResponse = schemas.JoinCallResponse
 GetCallResponse = schemas.GetCallResponse
 
 
+# Response model for leave_call
+LeaveCallResponse = schemas.LeaveCallResponse
+
+
+# Request model for respond_to_scheduled_call
+RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
+
+
+# Response model for respond_to_scheduled_call
+RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
+
+
 # Response model for list_scheduled
 ListScheduledResponse = schemas.ListScheduledCallsResponse
 
@@ -55,18 +67,6 @@ UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
 
 # Response model for cancel_scheduled_call
 CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
-
-
-# Request model for respond_to_scheduled_call
-RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
-
-
-# Response model for respond_to_scheduled_call
-RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
-
-
-# Response model for leave_call
-LeaveCallResponse = schemas.LeaveCallResponse
 
 
 # Request model for create_call

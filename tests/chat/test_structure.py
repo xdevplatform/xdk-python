@@ -43,22 +43,91 @@ class TestChatStructure:
         self.chat_client = getattr(self.client, "chat")
 
 
-    def test_enable_group_invite_exists(self):
-        """Test that enable_group_invite method exists with correct signature."""
+    def test_get_message_requests_exists(self):
+        """Test that get_message_requests method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "enable_group_invite", None)
+        method = getattr(ChatClient, "get_message_requests", None)
         assert (
             method is not None
-        ), f"Method enable_group_invite does not exist on ChatClient"
+        ), f"Method get_message_requests does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"enable_group_invite is not callable"
+        assert callable(method), f"get_message_requests is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"enable_group_invite should have at least 'self' parameter"
+        ), f"get_message_requests should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_message_requests"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "inbox_type",
+            "max_results",
+            "pagination_token",
+            "chat_message_request_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_message_requests_return_annotation(self):
+        """Test that get_message_requests has proper return type annotation."""
+        method = getattr(ChatClient, "get_message_requests")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_message_requests should have return type annotation"
+
+
+    def test_get_message_requests_pagination_params(self):
+        """Test that get_message_requests has pagination parameters."""
+        method = getattr(ChatClient, "get_message_requests")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_message_requests should have pagination parameters"
+
+
+    def test_create_group_join_request_exists(self):
+        """Test that create_group_join_request method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "create_group_join_request", None)
+        assert (
+            method is not None
+        ), f"Method create_group_join_request does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"create_group_join_request is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"create_group_join_request should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -69,7 +138,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from enable_group_invite"
+            ), f"Required parameter '{required_param}' missing from create_group_join_request"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -80,14 +149,341 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_enable_group_invite_return_annotation(self):
-        """Test that enable_group_invite has proper return type annotation."""
-        method = getattr(ChatClient, "enable_group_invite")
+    def test_create_group_join_request_return_annotation(self):
+        """Test that create_group_join_request has proper return type annotation."""
+        method = getattr(ChatClient, "create_group_join_request")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method enable_group_invite should have return type annotation"
+        ), f"Method create_group_join_request should have return type annotation"
+
+
+    def test_unmute_conversation_exists(self):
+        """Test that unmute_conversation method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "unmute_conversation", None)
+        assert (
+            method is not None
+        ), f"Method unmute_conversation does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"unmute_conversation is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"unmute_conversation should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unmute_conversation"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unmute_conversation_return_annotation(self):
+        """Test that unmute_conversation has proper return type annotation."""
+        method = getattr(ChatClient, "unmute_conversation")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unmute_conversation should have return type annotation"
+
+
+    def test_media_download_exists(self):
+        """Test that media_download method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "media_download", None)
+        assert method is not None, f"Method media_download does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"media_download is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"media_download should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "media_hash_key",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from media_download"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_media_download_return_annotation(self):
+        """Test that media_download has proper return type annotation."""
+        method = getattr(ChatClient, "media_download")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method media_download should have return type annotation"
+
+
+    def test_delete_conversation_exists(self):
+        """Test that delete_conversation method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "delete_conversation", None)
+        assert (
+            method is not None
+        ), f"Method delete_conversation does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"delete_conversation is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"delete_conversation should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_conversation"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_conversation_return_annotation(self):
+        """Test that delete_conversation has proper return type annotation."""
+        method = getattr(ChatClient, "delete_conversation")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_conversation should have return type annotation"
+
+
+    def test_approve_group_admin_request_exists(self):
+        """Test that approve_group_admin_request method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "approve_group_admin_request", None)
+        assert (
+            method is not None
+        ), f"Method approve_group_admin_request does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"approve_group_admin_request is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"approve_group_admin_request should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "user_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from approve_group_admin_request"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_approve_group_admin_request_return_annotation(self):
+        """Test that approve_group_admin_request has proper return type annotation."""
+        method = getattr(ChatClient, "approve_group_admin_request")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method approve_group_admin_request should have return type annotation"
+
+
+    def test_delete_messages_exists(self):
+        """Test that delete_messages method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "delete_messages", None)
+        assert (
+            method is not None
+        ), f"Method delete_messages does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"delete_messages is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"delete_messages should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_messages"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_messages_return_annotation(self):
+        """Test that delete_messages has proper return type annotation."""
+        method = getattr(ChatClient, "delete_messages")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_messages should have return type annotation"
+
+
+    def test_send_typing_indicator_exists(self):
+        """Test that send_typing_indicator method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "send_typing_indicator", None)
+        assert (
+            method is not None
+        ), f"Method send_typing_indicator does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"send_typing_indicator is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"send_typing_indicator should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from send_typing_indicator"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_send_typing_indicator_return_annotation(self):
+        """Test that send_typing_indicator has proper return type annotation."""
+        method = getattr(ChatClient, "send_typing_indicator")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method send_typing_indicator should have return type annotation"
+
+
+    def test_remove_group_admins_exists(self):
+        """Test that remove_group_admins method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "remove_group_admins", None)
+        assert (
+            method is not None
+        ), f"Method remove_group_admins does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"remove_group_admins is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"remove_group_admins should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from remove_group_admins"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_remove_group_admins_return_annotation(self):
+        """Test that remove_group_admins has proper return type annotation."""
+        method = getattr(ChatClient, "remove_group_admins")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method remove_group_admins should have return type annotation"
 
 
     def test_get_message_request_exists(self):
@@ -137,6 +533,100 @@ class TestChatStructure:
         assert (
             sig.return_annotation is not inspect.Signature.empty
         ), f"Method get_message_request should have return type annotation"
+
+
+    def test_archive_conversation_exists(self):
+        """Test that archive_conversation method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "archive_conversation", None)
+        assert (
+            method is not None
+        ), f"Method archive_conversation does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"archive_conversation is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"archive_conversation should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from archive_conversation"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_archive_conversation_return_annotation(self):
+        """Test that archive_conversation has proper return type annotation."""
+        method = getattr(ChatClient, "archive_conversation")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method archive_conversation should have return type annotation"
+
+
+    def test_unarchive_conversation_legacy_exists(self):
+        """Test that unarchive_conversation_legacy method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "unarchive_conversation_legacy", None)
+        assert (
+            method is not None
+        ), f"Method unarchive_conversation_legacy does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"unarchive_conversation_legacy is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"unarchive_conversation_legacy should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unarchive_conversation_legacy"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unarchive_conversation_legacy_return_annotation(self):
+        """Test that unarchive_conversation_legacy has proper return type annotation."""
+        method = getattr(ChatClient, "unarchive_conversation_legacy")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unarchive_conversation_legacy should have return type annotation"
 
 
     def test_get_conversation_keys_exists(self):
@@ -236,22 +726,22 @@ class TestChatStructure:
         ), f"Method add_conversation_keys should have return type annotation"
 
 
-    def test_mute_conversation_exists(self):
-        """Test that mute_conversation method exists with correct signature."""
+    def test_update_conversation_screen_capture_exists(self):
+        """Test that update_conversation_screen_capture method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "mute_conversation", None)
+        method = getattr(ChatClient, "update_conversation_screen_capture", None)
         assert (
             method is not None
-        ), f"Method mute_conversation does not exist on ChatClient"
+        ), f"Method update_conversation_screen_capture does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"mute_conversation is not callable"
+        assert callable(method), f"update_conversation_screen_capture is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"mute_conversation should have at least 'self' parameter"
+        ), f"update_conversation_screen_capture should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -262,7 +752,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from mute_conversation"
+            ), f"Required parameter '{required_param}' missing from update_conversation_screen_capture"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -273,14 +763,564 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_mute_conversation_return_annotation(self):
-        """Test that mute_conversation has proper return type annotation."""
-        method = getattr(ChatClient, "mute_conversation")
+    def test_update_conversation_screen_capture_return_annotation(self):
+        """Test that update_conversation_screen_capture has proper return type annotation."""
+        method = getattr(ChatClient, "update_conversation_screen_capture")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method mute_conversation should have return type annotation"
+        ), f"Method update_conversation_screen_capture should have return type annotation"
+
+
+    def test_unarchive_conversation_exists(self):
+        """Test that unarchive_conversation method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "unarchive_conversation", None)
+        assert (
+            method is not None
+        ), f"Method unarchive_conversation does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"unarchive_conversation is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"unarchive_conversation should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unarchive_conversation"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unarchive_conversation_return_annotation(self):
+        """Test that unarchive_conversation has proper return type annotation."""
+        method = getattr(ChatClient, "unarchive_conversation")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unarchive_conversation should have return type annotation"
+
+
+    def test_mark_conversation_unread_exists(self):
+        """Test that mark_conversation_unread method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "mark_conversation_unread", None)
+        assert (
+            method is not None
+        ), f"Method mark_conversation_unread does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"mark_conversation_unread is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"mark_conversation_unread should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from mark_conversation_unread"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_mark_conversation_unread_return_annotation(self):
+        """Test that mark_conversation_unread has proper return type annotation."""
+        method = getattr(ChatClient, "mark_conversation_unread")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method mark_conversation_unread should have return type annotation"
+
+
+    def test_media_upload_finalize_exists(self):
+        """Test that media_upload_finalize method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "media_upload_finalize", None)
+        assert (
+            method is not None
+        ), f"Method media_upload_finalize does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"media_upload_finalize is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"media_upload_finalize should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from media_upload_finalize"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_media_upload_finalize_return_annotation(self):
+        """Test that media_upload_finalize has proper return type annotation."""
+        method = getattr(ChatClient, "media_upload_finalize")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method media_upload_finalize should have return type annotation"
+
+
+    def test_reject_group_admin_request_exists(self):
+        """Test that reject_group_admin_request method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "reject_group_admin_request", None)
+        assert (
+            method is not None
+        ), f"Method reject_group_admin_request does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"reject_group_admin_request is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"reject_group_admin_request should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "user_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from reject_group_admin_request"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_reject_group_admin_request_return_annotation(self):
+        """Test that reject_group_admin_request has proper return type annotation."""
+        method = getattr(ChatClient, "reject_group_admin_request")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method reject_group_admin_request should have return type annotation"
+
+
+    def test_get_conversations_exists(self):
+        """Test that get_conversations method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "get_conversations", None)
+        assert (
+            method is not None
+        ), f"Method get_conversations does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"get_conversations is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_conversations should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_conversations"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "unread_only",
+            "type",
+            "is_archived",
+            "is_muted",
+            "participant_ids",
+            "participant_query",
+            "start_time",
+            "end_time",
+            "chat_conversation_fields",
+            "expansions",
+            "user_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_conversations_return_annotation(self):
+        """Test that get_conversations has proper return type annotation."""
+        method = getattr(ChatClient, "get_conversations")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_conversations should have return type annotation"
+
+
+    def test_get_conversations_pagination_params(self):
+        """Test that get_conversations has pagination parameters."""
+        method = getattr(ChatClient, "get_conversations")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_conversations should have pagination parameters"
+
+
+    def test_update_conversation_message_ttl_exists(self):
+        """Test that update_conversation_message_ttl method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "update_conversation_message_ttl", None)
+        assert (
+            method is not None
+        ), f"Method update_conversation_message_ttl does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"update_conversation_message_ttl is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"update_conversation_message_ttl should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from update_conversation_message_ttl"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_update_conversation_message_ttl_return_annotation(self):
+        """Test that update_conversation_message_ttl has proper return type annotation."""
+        method = getattr(ChatClient, "update_conversation_message_ttl")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method update_conversation_message_ttl should have return type annotation"
+
+
+    def test_create_conversation_exists(self):
+        """Test that create_conversation method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "create_conversation", None)
+        assert (
+            method is not None
+        ), f"Method create_conversation does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"create_conversation is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"create_conversation should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from create_conversation"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_create_conversation_return_annotation(self):
+        """Test that create_conversation has proper return type annotation."""
+        method = getattr(ChatClient, "create_conversation")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method create_conversation should have return type annotation"
+
+
+    def test_disable_group_invite_exists(self):
+        """Test that disable_group_invite method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "disable_group_invite", None)
+        assert (
+            method is not None
+        ), f"Method disable_group_invite does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"disable_group_invite is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"disable_group_invite should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from disable_group_invite"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_disable_group_invite_return_annotation(self):
+        """Test that disable_group_invite has proper return type annotation."""
+        method = getattr(ChatClient, "disable_group_invite")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method disable_group_invite should have return type annotation"
+
+
+    def test_media_upload_append_exists(self):
+        """Test that media_upload_append method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "media_upload_append", None)
+        assert (
+            method is not None
+        ), f"Method media_upload_append does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"media_upload_append is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"media_upload_append should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from media_upload_append"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_media_upload_append_return_annotation(self):
+        """Test that media_upload_append has proper return type annotation."""
+        method = getattr(ChatClient, "media_upload_append")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method media_upload_append should have return type annotation"
+
+
+    def test_delete_conversation_message_ttl_exists(self):
+        """Test that delete_conversation_message_ttl method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "delete_conversation_message_ttl", None)
+        assert (
+            method is not None
+        ), f"Method delete_conversation_message_ttl does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"delete_conversation_message_ttl is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"delete_conversation_message_ttl should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_conversation_message_ttl"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_conversation_message_ttl_return_annotation(self):
+        """Test that delete_conversation_message_ttl has proper return type annotation."""
+        method = getattr(ChatClient, "delete_conversation_message_ttl")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_conversation_message_ttl should have return type annotation"
+
+
+    def test_get_conversation_pinned_messages_exists(self):
+        """Test that get_conversation_pinned_messages method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "get_conversation_pinned_messages", None)
+        assert (
+            method is not None
+        ), f"Method get_conversation_pinned_messages does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"get_conversation_pinned_messages is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_conversation_pinned_messages should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_conversation_pinned_messages"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "pagination_token",
+            "chat_pinned_message_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_conversation_pinned_messages_return_annotation(self):
+        """Test that get_conversation_pinned_messages has proper return type annotation."""
+        method = getattr(ChatClient, "get_conversation_pinned_messages")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_conversation_pinned_messages should have return type annotation"
 
 
     def test_get_conversation_exists(self):
@@ -471,593 +1511,6 @@ class TestChatStructure:
         ), f"Method mark_conversation_read should have return type annotation"
 
 
-    def test_media_upload_finalize_exists(self):
-        """Test that media_upload_finalize method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "media_upload_finalize", None)
-        assert (
-            method is not None
-        ), f"Method media_upload_finalize does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"media_upload_finalize is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"media_upload_finalize should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from media_upload_finalize"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_media_upload_finalize_return_annotation(self):
-        """Test that media_upload_finalize has proper return type annotation."""
-        method = getattr(ChatClient, "media_upload_finalize")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method media_upload_finalize should have return type annotation"
-
-
-    def test_add_group_admins_exists(self):
-        """Test that add_group_admins method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "add_group_admins", None)
-        assert (
-            method is not None
-        ), f"Method add_group_admins does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"add_group_admins is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"add_group_admins should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from add_group_admins"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_add_group_admins_return_annotation(self):
-        """Test that add_group_admins has proper return type annotation."""
-        method = getattr(ChatClient, "add_group_admins")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method add_group_admins should have return type annotation"
-
-
-    def test_send_message_exists(self):
-        """Test that send_message method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "send_message", None)
-        assert method is not None, f"Method send_message does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"send_message is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"send_message should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from send_message"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_send_message_return_annotation(self):
-        """Test that send_message has proper return type annotation."""
-        method = getattr(ChatClient, "send_message")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method send_message should have return type annotation"
-
-
-    def test_get_conversation_pinned_messages_exists(self):
-        """Test that get_conversation_pinned_messages method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "get_conversation_pinned_messages", None)
-        assert (
-            method is not None
-        ), f"Method get_conversation_pinned_messages does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"get_conversation_pinned_messages is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_conversation_pinned_messages should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_conversation_pinned_messages"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "pagination_token",
-            "chat_pinned_message_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_conversation_pinned_messages_return_annotation(self):
-        """Test that get_conversation_pinned_messages has proper return type annotation."""
-        method = getattr(ChatClient, "get_conversation_pinned_messages")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_conversation_pinned_messages should have return type annotation"
-
-
-    def test_send_typing_indicator_exists(self):
-        """Test that send_typing_indicator method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "send_typing_indicator", None)
-        assert (
-            method is not None
-        ), f"Method send_typing_indicator does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"send_typing_indicator is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"send_typing_indicator should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from send_typing_indicator"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_send_typing_indicator_return_annotation(self):
-        """Test that send_typing_indicator has proper return type annotation."""
-        method = getattr(ChatClient, "send_typing_indicator")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method send_typing_indicator should have return type annotation"
-
-
-    def test_initialize_group_exists(self):
-        """Test that initialize_group method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "initialize_group", None)
-        assert (
-            method is not None
-        ), f"Method initialize_group does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"initialize_group is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"initialize_group should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from initialize_group"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_initialize_group_return_annotation(self):
-        """Test that initialize_group has proper return type annotation."""
-        method = getattr(ChatClient, "initialize_group")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method initialize_group should have return type annotation"
-
-
-    def test_mark_conversation_unread_exists(self):
-        """Test that mark_conversation_unread method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "mark_conversation_unread", None)
-        assert (
-            method is not None
-        ), f"Method mark_conversation_unread does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"mark_conversation_unread is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"mark_conversation_unread should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from mark_conversation_unread"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_mark_conversation_unread_return_annotation(self):
-        """Test that mark_conversation_unread has proper return type annotation."""
-        method = getattr(ChatClient, "mark_conversation_unread")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method mark_conversation_unread should have return type annotation"
-
-
-    def test_get_conversations_exists(self):
-        """Test that get_conversations method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "get_conversations", None)
-        assert (
-            method is not None
-        ), f"Method get_conversations does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"get_conversations is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_conversations should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_conversations"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "unread_only",
-            "type",
-            "is_archived",
-            "is_muted",
-            "participant_ids",
-            "participant_query",
-            "start_time",
-            "end_time",
-            "chat_conversation_fields",
-            "expansions",
-            "user_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_conversations_return_annotation(self):
-        """Test that get_conversations has proper return type annotation."""
-        method = getattr(ChatClient, "get_conversations")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_conversations should have return type annotation"
-
-
-    def test_get_conversations_pagination_params(self):
-        """Test that get_conversations has pagination parameters."""
-        method = getattr(ChatClient, "get_conversations")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_conversations should have pagination parameters"
-
-
-    def test_delete_conversation_exists(self):
-        """Test that delete_conversation method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "delete_conversation", None)
-        assert (
-            method is not None
-        ), f"Method delete_conversation does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"delete_conversation is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"delete_conversation should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_conversation"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_delete_conversation_return_annotation(self):
-        """Test that delete_conversation has proper return type annotation."""
-        method = getattr(ChatClient, "delete_conversation")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_conversation should have return type annotation"
-
-
-    def test_create_conversation_exists(self):
-        """Test that create_conversation method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "create_conversation", None)
-        assert (
-            method is not None
-        ), f"Method create_conversation does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"create_conversation is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"create_conversation should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from create_conversation"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_create_conversation_return_annotation(self):
-        """Test that create_conversation has proper return type annotation."""
-        method = getattr(ChatClient, "create_conversation")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_conversation should have return type annotation"
-
-
-    def test_media_download_exists(self):
-        """Test that media_download method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "media_download", None)
-        assert method is not None, f"Method media_download does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"media_download is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"media_download should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "media_hash_key",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from media_download"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_media_download_return_annotation(self):
-        """Test that media_download has proper return type annotation."""
-        method = getattr(ChatClient, "media_download")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method media_download should have return type annotation"
-
-
-    def test_update_group_admin_settings_exists(self):
-        """Test that update_group_admin_settings method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "update_group_admin_settings", None)
-        assert (
-            method is not None
-        ), f"Method update_group_admin_settings does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"update_group_admin_settings is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"update_group_admin_settings should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from update_group_admin_settings"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_update_group_admin_settings_return_annotation(self):
-        """Test that update_group_admin_settings has proper return type annotation."""
-        method = getattr(ChatClient, "update_group_admin_settings")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_group_admin_settings should have return type annotation"
-
-
     def test_reject_group_join_requests_exists(self):
         """Test that reject_group_join_requests method exists with correct signature."""
         # Check method exists
@@ -1105,22 +1558,22 @@ class TestChatStructure:
         ), f"Method reject_group_join_requests should have return type annotation"
 
 
-    def test_unmute_conversation_exists(self):
-        """Test that unmute_conversation method exists with correct signature."""
+    def test_accept_message_request_exists(self):
+        """Test that accept_message_request method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "unmute_conversation", None)
+        method = getattr(ChatClient, "accept_message_request", None)
         assert (
             method is not None
-        ), f"Method unmute_conversation does not exist on ChatClient"
+        ), f"Method accept_message_request does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"unmute_conversation is not callable"
+        assert callable(method), f"accept_message_request is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"unmute_conversation should have at least 'self' parameter"
+        ), f"accept_message_request should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1131,7 +1584,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from unmute_conversation"
+            ), f"Required parameter '{required_param}' missing from accept_message_request"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1142,32 +1595,32 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_unmute_conversation_return_annotation(self):
-        """Test that unmute_conversation has proper return type annotation."""
-        method = getattr(ChatClient, "unmute_conversation")
+    def test_accept_message_request_return_annotation(self):
+        """Test that accept_message_request has proper return type annotation."""
+        method = getattr(ChatClient, "accept_message_request")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unmute_conversation should have return type annotation"
+        ), f"Method accept_message_request should have return type annotation"
 
 
-    def test_remove_group_admins_exists(self):
-        """Test that remove_group_admins method exists with correct signature."""
+    def test_add_group_members_exists(self):
+        """Test that add_group_members method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "remove_group_admins", None)
+        method = getattr(ChatClient, "add_group_members", None)
         assert (
             method is not None
-        ), f"Method remove_group_admins does not exist on ChatClient"
+        ), f"Method add_group_members does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"remove_group_admins is not callable"
+        assert callable(method), f"add_group_members is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"remove_group_admins should have at least 'self' parameter"
+        ), f"add_group_members should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1178,7 +1631,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from remove_group_admins"
+            ), f"Required parameter '{required_param}' missing from add_group_members"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1189,32 +1642,32 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_remove_group_admins_return_annotation(self):
-        """Test that remove_group_admins has proper return type annotation."""
-        method = getattr(ChatClient, "remove_group_admins")
+    def test_add_group_members_return_annotation(self):
+        """Test that add_group_members has proper return type annotation."""
+        method = getattr(ChatClient, "add_group_members")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method remove_group_admins should have return type annotation"
+        ), f"Method add_group_members should have return type annotation"
 
 
-    def test_create_group_join_request_exists(self):
-        """Test that create_group_join_request method exists with correct signature."""
+    def test_get_conversation_events_exists(self):
+        """Test that get_conversation_events method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "create_group_join_request", None)
+        method = getattr(ChatClient, "get_conversation_events", None)
         assert (
             method is not None
-        ), f"Method create_group_join_request does not exist on ChatClient"
+        ), f"Method get_conversation_events does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"create_group_join_request is not callable"
+        assert callable(method), f"get_conversation_events is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"create_group_join_request should have at least 'self' parameter"
+        ), f"get_conversation_events should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1225,9 +1678,13 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from create_group_join_request"
+            ), f"Required parameter '{required_param}' missing from get_conversation_events"
         # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "chat_message_event_fields",
+        ]
         for optional_param in optional_params:
             if optional_param in params:
                 param_obj = sig.parameters[optional_param]
@@ -1236,32 +1693,51 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_create_group_join_request_return_annotation(self):
-        """Test that create_group_join_request has proper return type annotation."""
-        method = getattr(ChatClient, "create_group_join_request")
+    def test_get_conversation_events_return_annotation(self):
+        """Test that get_conversation_events has proper return type annotation."""
+        method = getattr(ChatClient, "get_conversation_events")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_group_join_request should have return type annotation"
+        ), f"Method get_conversation_events should have return type annotation"
 
 
-    def test_update_conversation_screen_capture_exists(self):
-        """Test that update_conversation_screen_capture method exists with correct signature."""
+    def test_get_conversation_events_pagination_params(self):
+        """Test that get_conversation_events has pagination parameters."""
+        method = getattr(ChatClient, "get_conversation_events")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_conversation_events should have pagination parameters"
+
+
+    def test_add_user_public_key_exists(self):
+        """Test that add_user_public_key method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "update_conversation_screen_capture", None)
+        method = getattr(ChatClient, "add_user_public_key", None)
         assert (
             method is not None
-        ), f"Method update_conversation_screen_capture does not exist on ChatClient"
+        ), f"Method add_user_public_key does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"update_conversation_screen_capture is not callable"
+        assert callable(method), f"add_user_public_key is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"update_conversation_screen_capture should have at least 'self' parameter"
+        ), f"add_user_public_key should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1272,7 +1748,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from update_conversation_screen_capture"
+            ), f"Required parameter '{required_param}' missing from add_user_public_key"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1283,44 +1759,43 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_update_conversation_screen_capture_return_annotation(self):
-        """Test that update_conversation_screen_capture has proper return type annotation."""
-        method = getattr(ChatClient, "update_conversation_screen_capture")
+    def test_add_user_public_key_return_annotation(self):
+        """Test that add_user_public_key has proper return type annotation."""
+        method = getattr(ChatClient, "add_user_public_key")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_conversation_screen_capture should have return type annotation"
+        ), f"Method add_user_public_key should have return type annotation"
 
 
-    def test_approve_group_admin_request_exists(self):
-        """Test that approve_group_admin_request method exists with correct signature."""
+    def test_mute_conversation_exists(self):
+        """Test that mute_conversation method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "approve_group_admin_request", None)
+        method = getattr(ChatClient, "mute_conversation", None)
         assert (
             method is not None
-        ), f"Method approve_group_admin_request does not exist on ChatClient"
+        ), f"Method mute_conversation does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"approve_group_admin_request is not callable"
+        assert callable(method), f"mute_conversation is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"approve_group_admin_request should have at least 'self' parameter"
+        ), f"mute_conversation should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
             "id",
-            "user_id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from approve_group_admin_request"
+            ), f"Required parameter '{required_param}' missing from mute_conversation"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1331,14 +1806,14 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_approve_group_admin_request_return_annotation(self):
-        """Test that approve_group_admin_request has proper return type annotation."""
-        method = getattr(ChatClient, "approve_group_admin_request")
+    def test_mute_conversation_return_annotation(self):
+        """Test that mute_conversation has proper return type annotation."""
+        method = getattr(ChatClient, "mute_conversation")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method approve_group_admin_request should have return type annotation"
+        ), f"Method mute_conversation should have return type annotation"
 
 
     def test_get_group_admin_requests_exists(self):
@@ -1440,22 +1915,22 @@ class TestChatStructure:
         ), f"Method create_group_admin_request should have return type annotation"
 
 
-    def test_update_conversation_message_ttl_exists(self):
-        """Test that update_conversation_message_ttl method exists with correct signature."""
+    def test_add_group_admins_exists(self):
+        """Test that add_group_admins method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "update_conversation_message_ttl", None)
+        method = getattr(ChatClient, "add_group_admins", None)
         assert (
             method is not None
-        ), f"Method update_conversation_message_ttl does not exist on ChatClient"
+        ), f"Method add_group_admins does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"update_conversation_message_ttl is not callable"
+        assert callable(method), f"add_group_admins is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"update_conversation_message_ttl should have at least 'self' parameter"
+        ), f"add_group_admins should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1466,7 +1941,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from update_conversation_message_ttl"
+            ), f"Required parameter '{required_param}' missing from add_group_admins"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1477,95 +1952,47 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_update_conversation_message_ttl_return_annotation(self):
-        """Test that update_conversation_message_ttl has proper return type annotation."""
-        method = getattr(ChatClient, "update_conversation_message_ttl")
+    def test_add_group_admins_return_annotation(self):
+        """Test that add_group_admins has proper return type annotation."""
+        method = getattr(ChatClient, "add_group_admins")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_conversation_message_ttl should have return type annotation"
+        ), f"Method add_group_admins should have return type annotation"
 
 
-    def test_disable_group_invite_exists(self):
-        """Test that disable_group_invite method exists with correct signature."""
+    def test_get_group_invite_exists(self):
+        """Test that get_group_invite method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "disable_group_invite", None)
+        method = getattr(ChatClient, "get_group_invite", None)
         assert (
             method is not None
-        ), f"Method disable_group_invite does not exist on ChatClient"
+        ), f"Method get_group_invite does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"disable_group_invite is not callable"
+        assert callable(method), f"get_group_invite is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"disable_group_invite should have at least 'self' parameter"
+        ), f"get_group_invite should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
             "id",
+            "token",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from disable_group_invite"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_disable_group_invite_return_annotation(self):
-        """Test that disable_group_invite has proper return type annotation."""
-        method = getattr(ChatClient, "disable_group_invite")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method disable_group_invite should have return type annotation"
-
-
-    def test_get_conversation_events_exists(self):
-        """Test that get_conversation_events method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "get_conversation_events", None)
-        assert (
-            method is not None
-        ), f"Method get_conversation_events does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"get_conversation_events is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_conversation_events should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_conversation_events"
+            ), f"Required parameter '{required_param}' missing from get_group_invite"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
-            "max_results",
-            "pagination_token",
-            "chat_message_event_fields",
+            "chat_group_invite_fields",
         ]
         for optional_param in optional_params:
             if optional_param in params:
@@ -1575,33 +2002,151 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_conversation_events_return_annotation(self):
-        """Test that get_conversation_events has proper return type annotation."""
-        method = getattr(ChatClient, "get_conversation_events")
+    def test_get_group_invite_return_annotation(self):
+        """Test that get_group_invite has proper return type annotation."""
+        method = getattr(ChatClient, "get_group_invite")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_conversation_events should have return type annotation"
+        ), f"Method get_group_invite should have return type annotation"
 
 
-    def test_get_conversation_events_pagination_params(self):
-        """Test that get_conversation_events has pagination parameters."""
-        method = getattr(ChatClient, "get_conversation_events")
+    def test_remove_group_members_exists(self):
+        """Test that remove_group_members method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "remove_group_members", None)
+        assert (
+            method is not None
+        ), f"Method remove_group_members does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"remove_group_members is not callable"
+        # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
+        # Should have 'self' as first parameter
         assert (
-            has_pagination_param
-        ), f"Paginated method get_conversation_events should have pagination parameters"
+            len(params) >= 1
+        ), f"remove_group_members should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from remove_group_members"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_remove_group_members_return_annotation(self):
+        """Test that remove_group_members has proper return type annotation."""
+        method = getattr(ChatClient, "remove_group_members")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method remove_group_members should have return type annotation"
+
+
+    def test_send_message_exists(self):
+        """Test that send_message method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "send_message", None)
+        assert method is not None, f"Method send_message does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"send_message is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"send_message should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from send_message"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_send_message_return_annotation(self):
+        """Test that send_message has proper return type annotation."""
+        method = getattr(ChatClient, "send_message")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method send_message should have return type annotation"
+
+
+    def test_enable_group_invite_exists(self):
+        """Test that enable_group_invite method exists with correct signature."""
+        # Check method exists
+        method = getattr(ChatClient, "enable_group_invite", None)
+        assert (
+            method is not None
+        ), f"Method enable_group_invite does not exist on ChatClient"
+        # Check method is callable
+        assert callable(method), f"enable_group_invite is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"enable_group_invite should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from enable_group_invite"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_enable_group_invite_return_annotation(self):
+        """Test that enable_group_invite has proper return type annotation."""
+        method = getattr(ChatClient, "enable_group_invite")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method enable_group_invite should have return type annotation"
 
 
     def test_media_upload_initialize_exists(self):
@@ -1649,22 +2194,22 @@ class TestChatStructure:
         ), f"Method media_upload_initialize should have return type annotation"
 
 
-    def test_add_group_members_exists(self):
-        """Test that add_group_members method exists with correct signature."""
+    def test_update_group_admin_settings_exists(self):
+        """Test that update_group_admin_settings method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "add_group_members", None)
+        method = getattr(ChatClient, "update_group_admin_settings", None)
         assert (
             method is not None
-        ), f"Method add_group_members does not exist on ChatClient"
+        ), f"Method update_group_admin_settings does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"add_group_members is not callable"
+        assert callable(method), f"update_group_admin_settings is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"add_group_members should have at least 'self' parameter"
+        ), f"update_group_admin_settings should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1675,7 +2220,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from add_group_members"
+            ), f"Required parameter '{required_param}' missing from update_group_admin_settings"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1686,32 +2231,32 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_add_group_members_return_annotation(self):
-        """Test that add_group_members has proper return type annotation."""
-        method = getattr(ChatClient, "add_group_members")
+    def test_update_group_admin_settings_return_annotation(self):
+        """Test that update_group_admin_settings has proper return type annotation."""
+        method = getattr(ChatClient, "update_group_admin_settings")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method add_group_members should have return type annotation"
+        ), f"Method update_group_admin_settings should have return type annotation"
 
 
-    def test_get_message_requests_exists(self):
-        """Test that get_message_requests method exists with correct signature."""
+    def test_initialize_group_exists(self):
+        """Test that initialize_group method exists with correct signature."""
         # Check method exists
-        method = getattr(ChatClient, "get_message_requests", None)
+        method = getattr(ChatClient, "initialize_group", None)
         assert (
             method is not None
-        ), f"Method get_message_requests does not exist on ChatClient"
+        ), f"Method initialize_group does not exist on ChatClient"
         # Check method is callable
-        assert callable(method), f"get_message_requests is not callable"
+        assert callable(method), f"initialize_group is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_message_requests should have at least 'self' parameter"
+        ), f"initialize_group should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1720,78 +2265,7 @@ class TestChatStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_message_requests"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "inbox_type",
-            "max_results",
-            "pagination_token",
-            "chat_message_request_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_message_requests_return_annotation(self):
-        """Test that get_message_requests has proper return type annotation."""
-        method = getattr(ChatClient, "get_message_requests")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_message_requests should have return type annotation"
-
-
-    def test_get_message_requests_pagination_params(self):
-        """Test that get_message_requests has pagination parameters."""
-        method = getattr(ChatClient, "get_message_requests")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_message_requests should have pagination parameters"
-
-
-    def test_archive_conversation_exists(self):
-        """Test that archive_conversation method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "archive_conversation", None)
-        assert (
-            method is not None
-        ), f"Method archive_conversation does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"archive_conversation is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"archive_conversation should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from archive_conversation"
+            ), f"Required parameter '{required_param}' missing from initialize_group"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1802,203 +2276,14 @@ class TestChatStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_archive_conversation_return_annotation(self):
-        """Test that archive_conversation has proper return type annotation."""
-        method = getattr(ChatClient, "archive_conversation")
+    def test_initialize_group_return_annotation(self):
+        """Test that initialize_group has proper return type annotation."""
+        method = getattr(ChatClient, "initialize_group")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method archive_conversation should have return type annotation"
-
-
-    def test_unarchive_conversation_legacy_exists(self):
-        """Test that unarchive_conversation_legacy method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "unarchive_conversation_legacy", None)
-        assert (
-            method is not None
-        ), f"Method unarchive_conversation_legacy does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"unarchive_conversation_legacy is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"unarchive_conversation_legacy should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from unarchive_conversation_legacy"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_unarchive_conversation_legacy_return_annotation(self):
-        """Test that unarchive_conversation_legacy has proper return type annotation."""
-        method = getattr(ChatClient, "unarchive_conversation_legacy")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unarchive_conversation_legacy should have return type annotation"
-
-
-    def test_reject_group_admin_request_exists(self):
-        """Test that reject_group_admin_request method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "reject_group_admin_request", None)
-        assert (
-            method is not None
-        ), f"Method reject_group_admin_request does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"reject_group_admin_request is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"reject_group_admin_request should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "user_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from reject_group_admin_request"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_reject_group_admin_request_return_annotation(self):
-        """Test that reject_group_admin_request has proper return type annotation."""
-        method = getattr(ChatClient, "reject_group_admin_request")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method reject_group_admin_request should have return type annotation"
-
-
-    def test_unarchive_conversation_exists(self):
-        """Test that unarchive_conversation method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "unarchive_conversation", None)
-        assert (
-            method is not None
-        ), f"Method unarchive_conversation does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"unarchive_conversation is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"unarchive_conversation should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from unarchive_conversation"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_unarchive_conversation_return_annotation(self):
-        """Test that unarchive_conversation has proper return type annotation."""
-        method = getattr(ChatClient, "unarchive_conversation")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unarchive_conversation should have return type annotation"
-
-
-    def test_media_upload_append_exists(self):
-        """Test that media_upload_append method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "media_upload_append", None)
-        assert (
-            method is not None
-        ), f"Method media_upload_append does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"media_upload_append is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"media_upload_append should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from media_upload_append"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_media_upload_append_return_annotation(self):
-        """Test that media_upload_append has proper return type annotation."""
-        method = getattr(ChatClient, "media_upload_append")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method media_upload_append should have return type annotation"
+        ), f"Method initialize_group should have return type annotation"
 
 
     def test_get_settings_exists(self):
@@ -2089,342 +2374,57 @@ class TestChatStructure:
         ), f"Method update_settings should have return type annotation"
 
 
-    def test_get_group_invite_exists(self):
-        """Test that get_group_invite method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "get_group_invite", None)
-        assert (
-            method is not None
-        ), f"Method get_group_invite does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"get_group_invite is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_group_invite should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "token",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_group_invite"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "chat_group_invite_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_group_invite_return_annotation(self):
-        """Test that get_group_invite has proper return type annotation."""
-        method = getattr(ChatClient, "get_group_invite")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_group_invite should have return type annotation"
-
-
-    def test_delete_conversation_message_ttl_exists(self):
-        """Test that delete_conversation_message_ttl method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "delete_conversation_message_ttl", None)
-        assert (
-            method is not None
-        ), f"Method delete_conversation_message_ttl does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"delete_conversation_message_ttl is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"delete_conversation_message_ttl should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_conversation_message_ttl"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_delete_conversation_message_ttl_return_annotation(self):
-        """Test that delete_conversation_message_ttl has proper return type annotation."""
-        method = getattr(ChatClient, "delete_conversation_message_ttl")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_conversation_message_ttl should have return type annotation"
-
-
-    def test_add_user_public_key_exists(self):
-        """Test that add_user_public_key method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "add_user_public_key", None)
-        assert (
-            method is not None
-        ), f"Method add_user_public_key does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"add_user_public_key is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"add_user_public_key should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from add_user_public_key"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_add_user_public_key_return_annotation(self):
-        """Test that add_user_public_key has proper return type annotation."""
-        method = getattr(ChatClient, "add_user_public_key")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method add_user_public_key should have return type annotation"
-
-
-    def test_accept_message_request_exists(self):
-        """Test that accept_message_request method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "accept_message_request", None)
-        assert (
-            method is not None
-        ), f"Method accept_message_request does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"accept_message_request is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"accept_message_request should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from accept_message_request"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_accept_message_request_return_annotation(self):
-        """Test that accept_message_request has proper return type annotation."""
-        method = getattr(ChatClient, "accept_message_request")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method accept_message_request should have return type annotation"
-
-
-    def test_remove_group_members_exists(self):
-        """Test that remove_group_members method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "remove_group_members", None)
-        assert (
-            method is not None
-        ), f"Method remove_group_members does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"remove_group_members is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"remove_group_members should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from remove_group_members"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_remove_group_members_return_annotation(self):
-        """Test that remove_group_members has proper return type annotation."""
-        method = getattr(ChatClient, "remove_group_members")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method remove_group_members should have return type annotation"
-
-
-    def test_delete_messages_exists(self):
-        """Test that delete_messages method exists with correct signature."""
-        # Check method exists
-        method = getattr(ChatClient, "delete_messages", None)
-        assert (
-            method is not None
-        ), f"Method delete_messages does not exist on ChatClient"
-        # Check method is callable
-        assert callable(method), f"delete_messages is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"delete_messages should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_messages"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_delete_messages_return_annotation(self):
-        """Test that delete_messages has proper return type annotation."""
-        method = getattr(ChatClient, "delete_messages")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_messages should have return type annotation"
-
-
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
-            "enable_group_invite",
+            "get_message_requests",
+            "create_group_join_request",
+            "unmute_conversation",
+            "media_download",
+            "delete_conversation",
+            "approve_group_admin_request",
+            "delete_messages",
+            "send_typing_indicator",
+            "remove_group_admins",
             "get_message_request",
+            "archive_conversation",
+            "unarchive_conversation_legacy",
             "get_conversation_keys",
             "add_conversation_keys",
-            "mute_conversation",
+            "update_conversation_screen_capture",
+            "unarchive_conversation",
+            "mark_conversation_unread",
+            "media_upload_finalize",
+            "reject_group_admin_request",
+            "get_conversations",
+            "update_conversation_message_ttl",
+            "create_conversation",
+            "disable_group_invite",
+            "media_upload_append",
+            "delete_conversation_message_ttl",
+            "get_conversation_pinned_messages",
             "get_conversation",
             "update_group",
             "delete_conversation_legacy",
             "mark_conversation_read",
-            "media_upload_finalize",
-            "add_group_admins",
-            "send_message",
-            "get_conversation_pinned_messages",
-            "send_typing_indicator",
-            "initialize_group",
-            "mark_conversation_unread",
-            "get_conversations",
-            "delete_conversation",
-            "create_conversation",
-            "media_download",
-            "update_group_admin_settings",
             "reject_group_join_requests",
-            "unmute_conversation",
-            "remove_group_admins",
-            "create_group_join_request",
-            "update_conversation_screen_capture",
-            "approve_group_admin_request",
+            "accept_message_request",
+            "add_group_members",
+            "get_conversation_events",
+            "add_user_public_key",
+            "mute_conversation",
             "get_group_admin_requests",
             "create_group_admin_request",
-            "update_conversation_message_ttl",
-            "disable_group_invite",
-            "get_conversation_events",
+            "add_group_admins",
+            "get_group_invite",
+            "remove_group_members",
+            "send_message",
+            "enable_group_invite",
             "media_upload_initialize",
-            "add_group_members",
-            "get_message_requests",
-            "archive_conversation",
-            "unarchive_conversation_legacy",
-            "reject_group_admin_request",
-            "unarchive_conversation",
-            "media_upload_append",
+            "update_group_admin_settings",
+            "initialize_group",
             "get_settings",
             "update_settings",
-            "get_group_invite",
-            "delete_conversation_message_ttl",
-            "add_user_public_key",
-            "accept_message_request",
-            "remove_group_members",
-            "delete_messages",
         ]
         for expected_method in expected_methods:
             assert hasattr(

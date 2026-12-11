@@ -21,6 +21,18 @@ from .. import schemas
 DeleteResponse = schemas.DeleteCommunityNotesResponse
 
 
+# Response model for search_written
+SearchWrittenResponse = schemas.SearchCommunityNotesWrittenResponse
+
+
+# Response model for search_eligible_posts
+SearchEligiblePostsResponse = schemas.SearchEligiblePostsResponse
+
+
+# Response model for get_quota
+GetQuotaResponse = schemas.GetCommunityNotesQuotaResponse
+
+
 # Request model for create
 CreateRequest = schemas.CreateCommunityNotesRequest
 
@@ -29,21 +41,9 @@ CreateRequest = schemas.CreateCommunityNotesRequest
 CreateResponse = schemas.CreateCommunityNotesResponse
 
 
-# Response model for get_quota
-GetQuotaResponse = schemas.GetCommunityNotesQuotaResponse
-
-
 # Request model for evaluate
 EvaluateRequest = schemas.EvaluateCommunityNotesRequest
 
 
 # Response model for evaluate
 EvaluateResponse = schemas.EvaluateCommunityNotesResponse
-
-
-# Response model for search_written
-SearchWrittenResponse = schemas.SearchCommunityNotesWrittenResponse
-
-
-# Response model for search_eligible_posts
-SearchEligiblePostsResponse = schemas.SearchEligiblePostsResponse
