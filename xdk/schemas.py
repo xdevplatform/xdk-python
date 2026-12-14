@@ -2139,7 +2139,7 @@ class CreateBotRequest(BaseModel):
     """Model for CreateBotRequest"""
 
     handle: str = Field(
-        description="The bot's handle (X screen name): 5-15 characters, letters, numbers, or underscores."
+        description="The bot's handle (X screen name): 5-20 characters, letters, numbers, or underscores."
     )
     display_name: Optional[str] = Field(
         default=None, description="The bot's display name; defaults to the handle."
@@ -13485,7 +13485,7 @@ class UpdateBotRequest(BaseModel):
     )
     handle: Optional[str] = Field(
         default=None,
-        description="New handle (X screen name): 5-15 characters, letters, numbers, or underscores.",
+        description="New handle (X screen name): 5-20 characters, letters, numbers, or underscores.",
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
