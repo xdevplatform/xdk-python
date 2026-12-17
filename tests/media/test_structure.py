@@ -43,6 +43,49 @@ class TestMediaStructure:
         self.media_client = getattr(self.client, "media")
 
 
+    def test_add_to_library_exists(self):
+        """Test that add_to_library method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "add_to_library", None)
+        assert (
+            method is not None
+        ), f"Method add_to_library does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"add_to_library is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"add_to_library should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from add_to_library"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_add_to_library_return_annotation(self):
+        """Test that add_to_library has proper return type annotation."""
+        method = getattr(MediaClient, "add_to_library")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method add_to_library should have return type annotation"
+
+
     def test_finalize_upload_exists(self):
         """Test that finalize_upload method exists with correct signature."""
         # Check method exists
@@ -90,22 +133,67 @@ class TestMediaStructure:
         ), f"Method finalize_upload should have return type annotation"
 
 
-    def test_add_post_to_amplify_programs_exists(self):
-        """Test that add_post_to_amplify_programs method exists with correct signature."""
+    def test_get_by_keys_exists(self):
+        """Test that get_by_keys method exists with correct signature."""
         # Check method exists
-        method = getattr(MediaClient, "add_post_to_amplify_programs", None)
+        method = getattr(MediaClient, "get_by_keys", None)
+        assert method is not None, f"Method get_by_keys does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"get_by_keys is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_by_keys should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "media_keys",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_by_keys"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "media_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_by_keys_return_annotation(self):
+        """Test that get_by_keys has proper return type annotation."""
+        method = getattr(MediaClient, "get_by_keys")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_by_keys should have return type annotation"
+
+
+    def test_initialize_upload_exists(self):
+        """Test that initialize_upload method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "initialize_upload", None)
         assert (
             method is not None
-        ), f"Method add_post_to_amplify_programs does not exist on MediaClient"
+        ), f"Method initialize_upload does not exist on MediaClient"
         # Check method is callable
-        assert callable(method), f"add_post_to_amplify_programs is not callable"
+        assert callable(method), f"initialize_upload is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"add_post_to_amplify_programs should have at least 'self' parameter"
+        ), f"initialize_upload should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -114,7 +202,7 @@ class TestMediaStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from add_post_to_amplify_programs"
+            ), f"Required parameter '{required_param}' missing from initialize_upload"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -125,14 +213,198 @@ class TestMediaStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_add_post_to_amplify_programs_return_annotation(self):
-        """Test that add_post_to_amplify_programs has proper return type annotation."""
-        method = getattr(MediaClient, "add_post_to_amplify_programs")
+    def test_initialize_upload_return_annotation(self):
+        """Test that initialize_upload has proper return type annotation."""
+        method = getattr(MediaClient, "initialize_upload")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method add_post_to_amplify_programs should have return type annotation"
+        ), f"Method initialize_upload should have return type annotation"
+
+
+    def test_get_amplify_programs_exists(self):
+        """Test that get_amplify_programs method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "get_amplify_programs", None)
+        assert (
+            method is not None
+        ), f"Method get_amplify_programs does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"get_amplify_programs is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_amplify_programs should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_amplify_programs"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_amplify_programs_return_annotation(self):
+        """Test that get_amplify_programs has proper return type annotation."""
+        method = getattr(MediaClient, "get_amplify_programs")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_amplify_programs should have return type annotation"
+
+
+    def test_get_by_key_exists(self):
+        """Test that get_by_key method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "get_by_key", None)
+        assert method is not None, f"Method get_by_key does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"get_by_key is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_by_key should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "media_key",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_by_key"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "media_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_by_key_return_annotation(self):
+        """Test that get_by_key has proper return type annotation."""
+        method = getattr(MediaClient, "get_by_key")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_by_key should have return type annotation"
+
+
+    def test_update_in_library_exists(self):
+        """Test that update_in_library method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "update_in_library", None)
+        assert (
+            method is not None
+        ), f"Method update_in_library does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"update_in_library is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"update_in_library should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "media_key",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from update_in_library"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_update_in_library_return_annotation(self):
+        """Test that update_in_library has proper return type annotation."""
+        method = getattr(MediaClient, "update_in_library")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method update_in_library should have return type annotation"
+
+
+    def test_remove_from_library_exists(self):
+        """Test that remove_from_library method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "remove_from_library", None)
+        assert (
+            method is not None
+        ), f"Method remove_from_library does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"remove_from_library is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"remove_from_library should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "media_key",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from remove_from_library"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_remove_from_library_return_annotation(self):
+        """Test that remove_from_library has proper return type annotation."""
+        method = getattr(MediaClient, "remove_from_library")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method remove_from_library should have return type annotation"
 
 
     def test_get_analytics_exists(self):
@@ -273,163 +545,22 @@ class TestMediaStructure:
         ), f"Method upload should have return type annotation"
 
 
-    def test_get_amplify_program_posts_exists(self):
-        """Test that get_amplify_program_posts method exists with correct signature."""
+    def test_add_post_to_amplify_programs_exists(self):
+        """Test that add_post_to_amplify_programs method exists with correct signature."""
         # Check method exists
-        method = getattr(MediaClient, "get_amplify_program_posts", None)
+        method = getattr(MediaClient, "add_post_to_amplify_programs", None)
         assert (
             method is not None
-        ), f"Method get_amplify_program_posts does not exist on MediaClient"
+        ), f"Method add_post_to_amplify_programs does not exist on MediaClient"
         # Check method is callable
-        assert callable(method), f"get_amplify_program_posts is not callable"
+        assert callable(method), f"add_post_to_amplify_programs is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_amplify_program_posts should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "program_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_amplify_program_posts"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_amplify_program_posts_return_annotation(self):
-        """Test that get_amplify_program_posts has proper return type annotation."""
-        method = getattr(MediaClient, "get_amplify_program_posts")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_amplify_program_posts should have return type annotation"
-
-
-    def test_update_in_library_exists(self):
-        """Test that update_in_library method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "update_in_library", None)
-        assert (
-            method is not None
-        ), f"Method update_in_library does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"update_in_library is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"update_in_library should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "media_key",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from update_in_library"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_update_in_library_return_annotation(self):
-        """Test that update_in_library has proper return type annotation."""
-        method = getattr(MediaClient, "update_in_library")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_in_library should have return type annotation"
-
-
-    def test_remove_from_library_exists(self):
-        """Test that remove_from_library method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "remove_from_library", None)
-        assert (
-            method is not None
-        ), f"Method remove_from_library does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"remove_from_library is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"remove_from_library should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "media_key",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from remove_from_library"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_remove_from_library_return_annotation(self):
-        """Test that remove_from_library has proper return type annotation."""
-        method = getattr(MediaClient, "remove_from_library")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method remove_from_library should have return type annotation"
-
-
-    def test_get_library_categories_exists(self):
-        """Test that get_library_categories method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "get_library_categories", None)
-        assert (
-            method is not None
-        ), f"Method get_library_categories does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"get_library_categories is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_library_categories should have at least 'self' parameter"
+        ), f"add_post_to_amplify_programs should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -438,54 +569,7 @@ class TestMediaStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_library_categories"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "lang",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_library_categories_return_annotation(self):
-        """Test that get_library_categories has proper return type annotation."""
-        method = getattr(MediaClient, "get_library_categories")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_library_categories should have return type annotation"
-
-
-    def test_get_amplify_programs_exists(self):
-        """Test that get_amplify_programs method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "get_amplify_programs", None)
-        assert (
-            method is not None
-        ), f"Method get_amplify_programs does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"get_amplify_programs is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_amplify_programs should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_amplify_programs"
+            ), f"Required parameter '{required_param}' missing from add_post_to_amplify_programs"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -496,59 +580,14 @@ class TestMediaStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_amplify_programs_return_annotation(self):
-        """Test that get_amplify_programs has proper return type annotation."""
-        method = getattr(MediaClient, "get_amplify_programs")
+    def test_add_post_to_amplify_programs_return_annotation(self):
+        """Test that add_post_to_amplify_programs has proper return type annotation."""
+        method = getattr(MediaClient, "add_post_to_amplify_programs")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_amplify_programs should have return type annotation"
-
-
-    def test_get_by_key_exists(self):
-        """Test that get_by_key method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "get_by_key", None)
-        assert method is not None, f"Method get_by_key does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"get_by_key is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_by_key should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "media_key",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_by_key"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "media_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_by_key_return_annotation(self):
-        """Test that get_by_key has proper return type annotation."""
-        method = getattr(MediaClient, "get_by_key")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_by_key should have return type annotation"
+        ), f"Method add_post_to_amplify_programs should have return type annotation"
 
 
     def test_append_upload_exists(self):
@@ -594,22 +633,22 @@ class TestMediaStructure:
         ), f"Method append_upload should have return type annotation"
 
 
-    def test_get_amplify_program_exists(self):
-        """Test that get_amplify_program method exists with correct signature."""
+    def test_get_amplify_program_posts_exists(self):
+        """Test that get_amplify_program_posts method exists with correct signature."""
         # Check method exists
-        method = getattr(MediaClient, "get_amplify_program", None)
+        method = getattr(MediaClient, "get_amplify_program_posts", None)
         assert (
             method is not None
-        ), f"Method get_amplify_program does not exist on MediaClient"
+        ), f"Method get_amplify_program_posts does not exist on MediaClient"
         # Check method is callable
-        assert callable(method), f"get_amplify_program is not callable"
+        assert callable(method), f"get_amplify_program_posts is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_amplify_program should have at least 'self' parameter"
+        ), f"get_amplify_program_posts should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -620,7 +659,7 @@ class TestMediaStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_amplify_program"
+            ), f"Required parameter '{required_param}' missing from get_amplify_program_posts"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -631,147 +670,14 @@ class TestMediaStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_amplify_program_return_annotation(self):
-        """Test that get_amplify_program has proper return type annotation."""
-        method = getattr(MediaClient, "get_amplify_program")
+    def test_get_amplify_program_posts_return_annotation(self):
+        """Test that get_amplify_program_posts has proper return type annotation."""
+        method = getattr(MediaClient, "get_amplify_program_posts")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_amplify_program should have return type annotation"
-
-
-    def test_get_by_keys_exists(self):
-        """Test that get_by_keys method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "get_by_keys", None)
-        assert method is not None, f"Method get_by_keys does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"get_by_keys is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_by_keys should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "media_keys",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_by_keys"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "media_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_by_keys_return_annotation(self):
-        """Test that get_by_keys has proper return type annotation."""
-        method = getattr(MediaClient, "get_by_keys")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_by_keys should have return type annotation"
-
-
-    def test_initialize_upload_exists(self):
-        """Test that initialize_upload method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "initialize_upload", None)
-        assert (
-            method is not None
-        ), f"Method initialize_upload does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"initialize_upload is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"initialize_upload should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from initialize_upload"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_initialize_upload_return_annotation(self):
-        """Test that initialize_upload has proper return type annotation."""
-        method = getattr(MediaClient, "initialize_upload")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method initialize_upload should have return type annotation"
-
-
-    def test_add_to_library_exists(self):
-        """Test that add_to_library method exists with correct signature."""
-        # Check method exists
-        method = getattr(MediaClient, "add_to_library", None)
-        assert (
-            method is not None
-        ), f"Method add_to_library does not exist on MediaClient"
-        # Check method is callable
-        assert callable(method), f"add_to_library is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"add_to_library should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from add_to_library"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_add_to_library_return_annotation(self):
-        """Test that add_to_library has proper return type annotation."""
-        method = getattr(MediaClient, "add_to_library")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method add_to_library should have return type annotation"
+        ), f"Method get_amplify_program_posts should have return type annotation"
 
 
     def test_create_subtitles_exists(self):
@@ -864,6 +770,53 @@ class TestMediaStructure:
         ), f"Method delete_subtitles should have return type annotation"
 
 
+    def test_get_library_categories_exists(self):
+        """Test that get_library_categories method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "get_library_categories", None)
+        assert (
+            method is not None
+        ), f"Method get_library_categories does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"get_library_categories is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_library_categories should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_library_categories"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "lang",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_library_categories_return_annotation(self):
+        """Test that get_library_categories has proper return type annotation."""
+        method = getattr(MediaClient, "get_library_categories")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_library_categories should have return type annotation"
+
+
     def test_create_metadata_exists(self):
         """Test that create_metadata method exists with correct signature."""
         # Check method exists
@@ -909,28 +862,75 @@ class TestMediaStructure:
         ), f"Method create_metadata should have return type annotation"
 
 
+    def test_get_amplify_program_exists(self):
+        """Test that get_amplify_program method exists with correct signature."""
+        # Check method exists
+        method = getattr(MediaClient, "get_amplify_program", None)
+        assert (
+            method is not None
+        ), f"Method get_amplify_program does not exist on MediaClient"
+        # Check method is callable
+        assert callable(method), f"get_amplify_program is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_amplify_program should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "program_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_amplify_program"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_amplify_program_return_annotation(self):
+        """Test that get_amplify_program has proper return type annotation."""
+        method = getattr(MediaClient, "get_amplify_program")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_amplify_program should have return type annotation"
+
+
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
+            "add_to_library",
             "finalize_upload",
-            "add_post_to_amplify_programs",
+            "get_by_keys",
+            "initialize_upload",
+            "get_amplify_programs",
+            "get_by_key",
+            "update_in_library",
+            "remove_from_library",
             "get_analytics",
             "get_upload_status",
             "upload",
-            "get_amplify_program_posts",
-            "update_in_library",
-            "remove_from_library",
-            "get_library_categories",
-            "get_amplify_programs",
-            "get_by_key",
+            "add_post_to_amplify_programs",
             "append_upload",
-            "get_amplify_program",
-            "get_by_keys",
-            "initialize_upload",
-            "add_to_library",
+            "get_amplify_program_posts",
             "create_subtitles",
             "delete_subtitles",
+            "get_library_categories",
             "create_metadata",
+            "get_amplify_program",
         ]
         for expected_method in expected_methods:
             assert hasattr(

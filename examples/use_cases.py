@@ -355,7 +355,7 @@ def run_communities_spaces_lists_examples(client: Client) -> None:
     )
     client.calls.get_call("call_1")
     _first_if_generator(client.calls.list_scheduled())
-    client.calls.leave_call("call_1")
+    client.calls.leave_call("call_1", body=schemas.LeaveCallRequest())
 
 
 def run_discovery_and_notes_examples(client: Client) -> None:

@@ -21,6 +21,14 @@ from .. import schemas
 UploadJobSubmissionResponse = schemas.UploadComplianceJobSubmissionResponse
 
 
+# Response model for get_jobs_by_id
+GetJobsByIdResponse = schemas.GetComplianceJobsByIdResponse
+
+
+# Response model for delete_jobs_by_id
+DeleteJobsByIdResponse = schemas.DeleteComplianceJobsByIdResponse
+
+
 # Response model for get_jobs
 GetJobsResponse = schemas.GetComplianceJobsResponse
 
@@ -31,11 +39,3 @@ CreateJobsRequest = schemas.CreateComplianceJobsRequest
 
 # Response model for create_jobs
 CreateJobsResponse = schemas.CreateComplianceJobsResponse
-
-
-# Response model for get_jobs_by_id
-GetJobsByIdResponse = schemas.GetComplianceJobsByIdResponse
-
-
-# Response model for delete_jobs_by_id
-DeleteJobsByIdResponse = schemas.DeleteComplianceJobsByIdResponse

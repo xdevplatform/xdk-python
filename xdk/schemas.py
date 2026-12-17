@@ -1908,6 +1908,25 @@ class ChatSettingsAvSettings(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class ClientForbiddenProblem(BaseModel):
+    """Model for ClientForbiddenProblem"""
+
+    detail: str
+    reason: Union[
+        Literal["client-not-enrolled", "user-not-enrolled", "billing-scope-missing"],
+        str,
+    ]
+    title: str
+    type: Literal["https://api.x.com/2/problems/client-forbidden"]
+    client_id: Optional[str] = Field(default=None)
+    registration_url: Optional[str] = Field(default=None)
+    required_enrollment: Optional[str] = Field(default=None)
+    required_scope: Optional[str] = Field(default=None)
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class Community(BaseModel):
     """Model for Community"""
 
@@ -4113,6 +4132,20 @@ class CreateWebhooksStreamLinkResponseData(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class CreditsDepletedProblem(BaseModel):
+    """Model for CreditsDepletedProblem"""
+
+    billing_url: str = Field(
+        description="Developer Console URL where the account owner can add credits."
+    )
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/credits-depleted"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class DeleteAccountActivitySubscriptionResponse(BaseModel):
     """Model for DeleteAccountActivitySubscriptionResponse"""
 
@@ -6251,6 +6284,40 @@ class FollowUserResponseData(BaseModel):
     pending_follow: bool = Field(
         description="Whether the follow request is pending the target User's approval."
     )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class GenericProblem(BaseModel):
+    """Model for GenericProblem"""
+
+    detail: str
+    title: str
+    type: Literal["about:blank"]
+    limit: Optional[int] = Field(
+        default=None,
+        description="Maximum requests allowed in the tripped rate-limit window.",
+    )
+    limit_scope: Optional[Union[Literal["app", "user"], str]] = Field(
+        default=None,
+        description="Scope of the tripped rate-limit bucket on 429 Too Many Requests responses.",
+    )
+    limit_window: Optional[str] = Field(
+        default=None,
+        description="Duration window of the tripped rate limit (for example, 1s, 15m, or 24h).",
+    )
+    remaining: Optional[int] = Field(
+        default=None, description="Remaining requests in the tripped rate-limit window."
+    )
+    reset: Optional[int] = Field(
+        default=None,
+        description="Unix epoch timestamp in seconds when the tripped rate-limit window resets.",
+    )
+    retry_after: Optional[int] = Field(
+        default=None,
+        description="Whole seconds to wait before retrying, matching the Retry-After header.",
+    )
+    status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -8877,6 +8944,39 @@ class HidePostsReplyResponseData(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class IdempotencyConflictProblem(BaseModel):
+    """Model for IdempotencyConflictProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/idempotency-conflict"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class IdempotencyKeyMismatchProblem(BaseModel):
+    """Model for IdempotencyKeyMismatchProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/idempotency-key-mismatch"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class IdempotencyResponseUnavailableProblem(BaseModel):
+    """Model for IdempotencyResponseUnavailableProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/idempotency-response-unavailable"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class InitializeChatGroupResponse(BaseModel):
     """Model for InitializeChatGroupResponse"""
 
@@ -8977,12 +9077,22 @@ class InternalErrorProblem(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class InvalidRequestProblemErrorsItem(BaseModel):
+    """Nested model for InvalidRequestProblemErrorsItem"""
+
+    message: str
+    parameters: Optional[Dict[str, List[str]]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class InvalidRequestProblem(BaseModel):
     """Model for InvalidRequestProblem"""
 
     detail: str
     title: str
     type: Literal["https://api.x.com/2/problems/invalid-request"]
+    errors: Optional[List["InvalidRequestProblemErrorsItem"]] = Field(default=None)
     parameter: Optional[str] = Field(default=None)
     status: Optional[int] = Field(default=None)
     value: Optional[str] = Field(default=None)
@@ -9002,14 +9112,31 @@ class InvalidRuleProblem(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class JoinCallGuest(BaseModel):
+    """Model for JoinCallGuest"""
+
+    display_name: str = Field(
+        description="Display name shown for the guest in the call (1 to 50 characters)."
+    )
+    avatar_url: Optional[str] = Field(
+        default=None,
+        description="Picture shown on the guest's tile: an https://pbs.twimg.com/ URL. Only for apps enabled for guest avatars; others get 403.",
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class JoinCallMedia(BaseModel):
     """Model for JoinCallMedia"""
 
     audio: Optional["JoinCallMediaAudio"] = Field(default=None)
+    camera_downlink: Optional["JoinCallMediaCameraDownlink"] = Field(default=None)
+    screen_share: Optional["JoinCallMediaScreenShare"] = Field(default=None)
     type: Optional[Literal["websocket"]] = Field(
         default=None,
         description="websocket (default): your agent over the media WebSocket.",
     )
+    video: Optional["JoinCallMediaVideo"] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -9024,6 +9151,43 @@ class JoinCallMediaAudio(BaseModel):
     sample_rate: Optional[int] = Field(
         default=None, description="8000, 16000, 24000 (default) or 48000."
     )
+    streams: Optional[Literal["mixed", "per_speaker", "both"]] = Field(
+        default=None,
+        description="Downlink audio streams on the media WebSocket: mixed (default: one bare binary PCM16 mix of everyone else), per_speaker (each active speaker as an audio.frame event followed by a binary PCM16 frame), or both.",
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class JoinCallMediaCameraDownlink(BaseModel):
+    """Model for JoinCallMediaCameraDownlink"""
+
+    encoding: Optional[Literal["h264"]] = Field(
+        default=None,
+        description="Remote participant camera video encoding: H.264 Annex B access units (downlink).",
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class JoinCallMediaScreenShare(BaseModel):
+    """Model for JoinCallMediaScreenShare"""
+
+    encoding: Optional[Literal["h264"]] = Field(
+        default=None,
+        description="Screen share video encoding: H.264 Annex B access units (both directions).",
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class JoinCallMediaVideo(BaseModel):
+    """Model for JoinCallMediaVideo"""
+
+    encoding: Optional[Literal["h264"]] = Field(
+        default=None,
+        description="Video encoding your agent sends: H.264 Annex B access units.",
+    )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -9031,6 +9195,7 @@ class JoinCallMediaAudio(BaseModel):
 class JoinCallRequest(BaseModel):
     """Model for JoinCallRequest"""
 
+    guest: Optional["JoinCallGuest"] = Field(default=None)
     media: Optional["JoinCallMedia"] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -9100,6 +9265,17 @@ class JoinCallResponseDataCall(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class LeaveCallRequest(BaseModel):
+    """Model for LeaveCallRequest"""
+
+    session_id: Optional[str] = Field(
+        default=None,
+        description="Media session id returned by join. Required for OAuth 2.0 Application-Only tokens; optional for user-context tokens.",
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class LeaveCallResponse(BaseModel):
     """Model for LeaveCallResponse"""
 
@@ -9113,7 +9289,7 @@ class LeaveCallResponseData(BaseModel):
     """Model for LeaveCallResponseData"""
 
     left: Optional[bool] = Field(
-        default=None, description="Whether the user left the call."
+        default=None, description="Whether the participant left the call."
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -9996,6 +10172,20 @@ class MessageRequestNotSupportedProblem(BaseModel):
     detail: str
     title: str
     type: Literal["https://api.x.com/2/problems/message-request-not-supported"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class MissingScopesProblem(BaseModel):
+    """Model for MissingScopesProblem"""
+
+    detail: str
+    missing_scopes: List[str] = Field(
+        description="OAuth 2.0 scopes required by this endpoint that are absent from the caller's token."
+    )
+    title: str
+    type: Literal["https://api.x.com/2/problems/missing-scopes"]
     status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -12000,6 +12190,17 @@ class RespondToScheduledCallResponseData(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class ResponseTooLargeProblem(BaseModel):
+    """Model for ResponseTooLargeProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/response-too-large"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class RevokeBotTokenResponse(BaseModel):
     """Model for RevokeBotTokenResponse"""
 
@@ -12568,6 +12769,10 @@ class SendChatMessageResponseData(BaseModel):
     is_message_request: bool = Field(
         description="Whether the message was delivered as a message request rather than directly to the recipient's inbox."
     )
+    id: Optional[str] = Field(
+        default=None,
+        description="Unique identifier (sequence ID) of the created message event.",
+    )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -12621,6 +12826,17 @@ class Space(BaseModel):
         description="A list of unique identifiers of the Topics associated with this Space.",
     )
     updated_at: Optional[str] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class SpendCapReachedProblem(BaseModel):
+    """Model for SpendCapReachedProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/spend-cap-reached"]
+    status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -13390,6 +13606,23 @@ class UnrepostPostResponseData(BaseModel):
     """Model for UnrepostPostResponseData"""
 
     retweeted: bool = Field(description="Whether the Post is reposted.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UnsupportedAuthenticationProblem(BaseModel):
+    """Model for UnsupportedAuthenticationProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/unsupported-authentication"]
+    provided_auth_type: Optional[str] = Field(
+        default=None, description="Authentication type presented by the caller."
+    )
+    status: Optional[int] = Field(default=None)
+    supported_auth_types: Optional[List[str]] = Field(
+        default=None, description="Authentication types accepted by this endpoint."
+    )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -15079,6 +15312,21 @@ class Usage(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class UsageCappedProblem(BaseModel):
+    """Model for UsageCappedProblem"""
+
+    cap: int = Field(description="Monthly usage cap for the current plan.")
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/usage-capped"]
+    used: int = Field(
+        description="Billable units consumed in the current billing period."
+    )
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class UsageDailyProjectUsageUsageItem(BaseModel):
     """Nested model for UsageDailyProjectUsageUsageItem"""
 
@@ -15251,6 +15499,17 @@ class UserComplianceSchema(BaseModel):
 
     event_at: str = Field(description="Event time.")
     user: "UserComplianceSchemaUser"
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UserDeactivatedProblem(BaseModel):
+    """Model for UserDeactivatedProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/user-deactivated"]
+    status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -15512,6 +15771,17 @@ class UserSuspendComplianceSchema(BaseModel):
     """Model for UserSuspendComplianceSchema"""
 
     user_suspend: "UserComplianceSchema"
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UserSuspendedProblem(BaseModel):
+    """Model for UserSuspendedProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/user-suspended"]
+    status: Optional[int] = Field(default=None)
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -16152,6 +16422,19 @@ Problem = Union[
     DisallowedResourceProblem,
     RecipientNotMessageableProblem,
     InternalErrorProblem,
+    MissingScopesProblem,
+    UnsupportedAuthenticationProblem,
+    ClientForbiddenProblem,
+    CreditsDepletedProblem,
+    SpendCapReachedProblem,
+    UsageCappedProblem,
+    UserSuspendedProblem,
+    UserDeactivatedProblem,
+    ResponseTooLargeProblem,
+    IdempotencyKeyMismatchProblem,
+    IdempotencyConflictProblem,
+    IdempotencyResponseUnavailableProblem,
+    GenericProblem,
     TooManyRequestsProblem,
     ChatPermissionsUnavailableProblem,
     ConversationKeyOutOfDateProblem,
