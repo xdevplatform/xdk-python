@@ -1398,6 +1398,22 @@ class BroadcastChatMute(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class BroadcastCohost(BaseModel):
+    """Model for BroadcastCohost"""
+
+    on_air: Optional[bool] = Field(
+        default=None,
+        description="Whether the co-host is on air. Before the broadcast starts, whether they go on air when it starts.",
+    )
+    state: Optional[str] = Field(
+        default=None,
+        description="`invited` until the user accepts the invite, then `accepted`. Only an accepted co-host can go on air.",
+    )
+    user_id: Optional[str] = Field(default=None, description="The co-host's user ID.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class Call(BaseModel):
     """Model for Call"""
 
@@ -6568,6 +6584,26 @@ class GetBroadcastChatResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class GetBroadcastCohostsResponseMeta(BaseModel):
+    """Nested model for GetBroadcastCohostsResponseMeta"""
+
+    result_count: Optional[int] = Field(
+        default=None, description="Number of items in the data array."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class GetBroadcastCohostsResponse(BaseModel):
+    """Model for GetBroadcastCohostsResponse"""
+
+    data: Optional[List["BroadcastCohost"]] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+    meta: Optional["GetBroadcastCohostsResponseMeta"] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class GetBroadcastResponse(BaseModel):
     """Model for GetBroadcastResponse"""
 
@@ -9112,6 +9148,31 @@ class InvalidRuleProblem(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class InviteBroadcastCohostRequest(BaseModel):
+    """Model for InviteBroadcastCohostRequest"""
+
+    user_id: str = Field(description="The user to invite.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class InviteBroadcastCohostResponse(BaseModel):
+    """Model for InviteBroadcastCohostResponse"""
+
+    data: Optional["InviteBroadcastCohostResponseData"] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class InviteBroadcastCohostResponseData(BaseModel):
+    """Model for InviteBroadcastCohostResponseData"""
+
+    invited: bool = Field(description="Whether the user is invited.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class JoinCallGuest(BaseModel):
     """Model for JoinCallGuest"""
 
@@ -9345,6 +9406,52 @@ class LikeWithPostAuthor(BaseModel):
     )
     tweet_author_id: Optional["UserId"] = Field(
         default=None, description="Unique identifier of a User"
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class LinkCallCalendarRequest(BaseModel):
+    """Model for LinkCallCalendarRequest"""
+
+    provider: Literal["google", "outlook"] = Field(
+        description="Calendar provider already connected in Grok: google or outlook."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class LinkCallCalendarResponse(BaseModel):
+    """Model for LinkCallCalendarResponse"""
+
+    data: Optional["LinkCallCalendarResponseData"] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class LinkCallCalendarResponseData(BaseModel):
+    """Model for LinkCallCalendarResponseData"""
+
+    provider: str = Field(
+        description="Calendar provider that was linked: google or outlook."
+    )
+    source: str = Field(description="How the calendar was linked: grok or direct.")
+    status: str = Field(description="State of the link: linked or revoked.")
+    account_email: Optional[str] = Field(
+        default=None,
+        description="Email address of the linked calendar account, when reported.",
+    )
+    link_id: Optional[str] = Field(
+        default=None,
+        description="Opaque identifier for this linked calendar row, when reported.",
+    )
+    linked_at: Optional[str] = Field(
+        default=None, description="When the calendar was linked (RFC 3339)."
+    )
+    read_only: Optional[bool] = Field(
+        default=None,
+        description="Whether the linked calendar is read-only, when reported.",
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -11718,6 +11825,23 @@ class RejectChatGroupJoinRequestsResponseData(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class RemoveBroadcastCohostResponse(BaseModel):
+    """Model for RemoveBroadcastCohostResponse"""
+
+    data: Optional["RemoveBroadcastCohostResponseData"] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class RemoveBroadcastCohostResponseData(BaseModel):
+    """Model for RemoveBroadcastCohostResponseData"""
+
+    deleted: bool = Field(description="Whether the user is no longer a co-host.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class RemoveChatGroupAdminsActionSignatures(BaseModel):
     """Model for RemoveChatGroupAdminsActionSignatures"""
 
@@ -13737,6 +13861,33 @@ class UpdateBotResponseData(BaseModel):
     """Model for UpdateBotResponseData"""
 
     updated: bool = Field(description="Whether the bot was updated.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UpdateBroadcastCohostRequest(BaseModel):
+    """Model for UpdateBroadcastCohostRequest"""
+
+    on_air: bool = Field(
+        description="`true` to put the co-host on air, `false` to take them off."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UpdateBroadcastCohostResponse(BaseModel):
+    """Model for UpdateBroadcastCohostResponse"""
+
+    data: Optional["UpdateBroadcastCohostResponseData"] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UpdateBroadcastCohostResponseData(BaseModel):
+    """Model for UpdateBroadcastCohostResponseData"""
+
+    on_air: bool = Field(description="Whether the co-host is on air after the change.")
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
