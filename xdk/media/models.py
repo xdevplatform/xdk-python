@@ -17,6 +17,38 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
+# Request model for create_metadata
+CreateMetadataRequest = schemas.CreateMediaMetadataRequest
+
+
+# Response model for create_metadata
+CreateMetadataResponse = schemas.CreateMediaMetadataResponse
+
+
+# Response model for get_by_keys
+GetByKeysResponse = schemas.GetMediaByMediaKeysResponse
+
+
+# Request model for initialize_upload
+InitializeUploadRequest = schemas.InitializeMediaUploadRequest
+
+
+# Response model for initialize_upload
+InitializeUploadResponse = schemas.InitializeMediaUploadResponse
+
+
+# Request model for add_to_library
+AddToLibraryRequest = schemas.AddMediaToLibraryRequest
+
+
+# Response model for add_to_library
+AddToLibraryResponse = schemas.AddMediaToLibraryResponse
+
+
+# Response model for get_by_key
+GetByKeyResponse = schemas.GetMediaByMediaKeyResponse
+
+
 # Response model for get_amplify_program_posts
 GetAmplifyProgramPostsResponse = schemas.GetAmplifyProgramPostsResponse
 
@@ -37,42 +69,6 @@ DeleteSubtitlesRequest = schemas.DeleteMediaSubtitlesRequest
 DeleteSubtitlesResponse = schemas.DeleteMediaSubtitlesResponse
 
 
-# Response model for get_by_key
-GetByKeyResponse = schemas.GetMediaByMediaKeyResponse
-
-
-# Response model for get_by_keys
-GetByKeysResponse = schemas.GetMediaByMediaKeysResponse
-
-
-# Request model for add_to_library
-AddToLibraryRequest = schemas.AddMediaToLibraryRequest
-
-
-# Response model for add_to_library
-AddToLibraryResponse = schemas.AddMediaToLibraryResponse
-
-
-# Response model for get_library_categories
-GetLibraryCategoriesResponse = schemas.GetMediaLibraryCategoriesResponse
-
-
-# Request model for append_upload
-AppendUploadRequest = schemas.AppendMediaUploadRequest
-
-
-# Response model for append_upload
-AppendUploadResponse = schemas.AppendMediaUploadResponse
-
-
-# Request model for create_metadata
-CreateMetadataRequest = schemas.CreateMediaMetadataRequest
-
-
-# Response model for create_metadata
-CreateMetadataResponse = schemas.CreateMediaMetadataResponse
-
-
 # Response model for get_upload_status
 GetUploadStatusResponse = schemas.GetMediaUploadStatusResponse
 
@@ -85,24 +81,12 @@ UploadRequest = schemas.MediaUploadRequest
 UploadResponse = schemas.MediaUploadResponse
 
 
-# Request model for add_post_to_amplify_programs
-AddPostToAmplifyProgramsRequest = schemas.AddPostToAmplifyProgramsRequest
+# Request model for append_upload
+AppendUploadRequest = schemas.AppendMediaUploadRequest
 
 
-# Response model for add_post_to_amplify_programs
-AddPostToAmplifyProgramsResponse = schemas.AddPostToAmplifyProgramsResponse
-
-
-# Request model for initialize_upload
-InitializeUploadRequest = schemas.InitializeMediaUploadRequest
-
-
-# Response model for initialize_upload
-InitializeUploadResponse = schemas.InitializeMediaUploadResponse
-
-
-# Response model for get_amplify_programs
-GetAmplifyProgramsResponse = schemas.GetAmplifyProgramsResponse
+# Response model for append_upload
+AppendUploadResponse = schemas.AppendMediaUploadResponse
 
 
 # Response model for finalize_upload
@@ -115,6 +99,14 @@ GetAmplifyProgramResponse = schemas.GetAmplifyProgramResponse
 
 # Response model for get_analytics
 GetAnalyticsResponse = schemas.GetMediaAnalyticsResponse
+
+
+# Response model for get_amplify_programs
+GetAmplifyProgramsResponse = schemas.GetAmplifyProgramsResponse
+
+
+# Response model for get_library_categories
+GetLibraryCategoriesResponse = schemas.GetMediaLibraryCategoriesResponse
 
 
 # Request model for update_in_library
@@ -153,3 +145,11 @@ class RemoveFromLibraryRequest(RootModel[schemas.RemoveMediaFromLibraryRequest])
 
 # Response model for remove_from_library
 RemoveFromLibraryResponse = schemas.RemoveMediaFromLibraryResponse
+
+
+# Request model for add_post_to_amplify_programs
+AddPostToAmplifyProgramsRequest = schemas.AddPostToAmplifyProgramsRequest
+
+
+# Response model for add_post_to_amplify_programs
+AddPostToAmplifyProgramsResponse = schemas.AddPostToAmplifyProgramsResponse

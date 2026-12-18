@@ -43,22 +43,20 @@ class TestTrendsStructure:
         self.trends_client = getattr(self.client, "trends")
 
 
-    def test_get_personalized_exists(self):
-        """Test that get_personalized method exists with correct signature."""
+    def test_get_locations_exists(self):
+        """Test that get_locations method exists with correct signature."""
         # Check method exists
-        method = getattr(TrendsClient, "get_personalized", None)
+        method = getattr(TrendsClient, "get_locations", None)
         assert (
             method is not None
-        ), f"Method get_personalized does not exist on TrendsClient"
+        ), f"Method get_locations does not exist on TrendsClient"
         # Check method is callable
-        assert callable(method), f"get_personalized is not callable"
+        assert callable(method), f"get_locations is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_personalized should have at least 'self' parameter"
+        assert len(params) >= 1, f"get_locations should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -67,10 +65,10 @@ class TestTrendsStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_personalized"
+            ), f"Required parameter '{required_param}' missing from get_locations"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
-            "personalized_trend_fields",
+            "trend_location_fields",
         ]
         for optional_param in optional_params:
             if optional_param in params:
@@ -80,14 +78,14 @@ class TestTrendsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_personalized_return_annotation(self):
-        """Test that get_personalized has proper return type annotation."""
-        method = getattr(TrendsClient, "get_personalized")
+    def test_get_locations_return_annotation(self):
+        """Test that get_locations has proper return type annotation."""
+        method = getattr(TrendsClient, "get_locations")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_personalized should have return type annotation"
+        ), f"Method get_locations should have return type annotation"
 
 
     def test_get_by_woeid_exists(self):
@@ -136,20 +134,22 @@ class TestTrendsStructure:
         ), f"Method get_by_woeid should have return type annotation"
 
 
-    def test_get_locations_exists(self):
-        """Test that get_locations method exists with correct signature."""
+    def test_get_personalized_exists(self):
+        """Test that get_personalized method exists with correct signature."""
         # Check method exists
-        method = getattr(TrendsClient, "get_locations", None)
+        method = getattr(TrendsClient, "get_personalized", None)
         assert (
             method is not None
-        ), f"Method get_locations does not exist on TrendsClient"
+        ), f"Method get_personalized does not exist on TrendsClient"
         # Check method is callable
-        assert callable(method), f"get_locations is not callable"
+        assert callable(method), f"get_personalized is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_locations should have at least 'self' parameter"
+        assert (
+            len(params) >= 1
+        ), f"get_personalized should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -158,10 +158,10 @@ class TestTrendsStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_locations"
+            ), f"Required parameter '{required_param}' missing from get_personalized"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
-            "trend_location_fields",
+            "personalized_trend_fields",
         ]
         for optional_param in optional_params:
             if optional_param in params:
@@ -171,22 +171,22 @@ class TestTrendsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_locations_return_annotation(self):
-        """Test that get_locations has proper return type annotation."""
-        method = getattr(TrendsClient, "get_locations")
+    def test_get_personalized_return_annotation(self):
+        """Test that get_personalized has proper return type annotation."""
+        method = getattr(TrendsClient, "get_personalized")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_locations should have return type annotation"
+        ), f"Method get_personalized should have return type annotation"
 
 
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
-            "get_personalized",
-            "get_by_woeid",
             "get_locations",
+            "get_by_woeid",
+            "get_personalized",
         ]
         for expected_method in expected_methods:
             assert hasattr(

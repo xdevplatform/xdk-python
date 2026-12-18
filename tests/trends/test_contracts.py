@@ -57,8 +57,8 @@ class TestTrendsContracts:
             self.loopback_server.close()
 
 
-    def test_get_personalized_request_structure(self):
-        """Test get_personalized request structure."""
+    def test_get_locations_request_structure(self):
+        """Test get_locations request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -74,7 +74,7 @@ class TestTrendsContracts:
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.trends_client, "get_personalized")
+                method = getattr(self.trends_client, "get_locations")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -155,7 +155,7 @@ class TestTrendsContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/users/personalized_trends"
+                expected_path = "/2/trends/locations"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -183,12 +183,12 @@ class TestTrendsContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.get.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for get_personalized: {e}")
+                    pytest.fail(f"Contract test failed for get_locations: {e}")
 
 
-    def test_get_personalized_required_parameters(self):
-        """Test that get_personalized handles parameters correctly."""
-        method = getattr(self.trends_client, "get_personalized")
+    def test_get_locations_required_parameters(self):
+        """Test that get_locations handles parameters correctly."""
+        method = getattr(self.trends_client, "get_locations")
         # No required parameters, method should be callable without args
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -204,8 +204,8 @@ class TestTrendsContracts:
                 pytest.fail(f"Method with no required params should be callable: {e}")
 
 
-    def test_get_personalized_response_structure(self):
-        """Test get_personalized response structure validation."""
+    def test_get_locations_response_structure(self):
+        """Test get_locations response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -220,7 +220,7 @@ class TestTrendsContracts:
             kwargs = {}
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.trends_client, "get_personalized")
+            method = getattr(self.trends_client, "get_locations")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -254,13 +254,13 @@ class TestTrendsContracts:
                 )
 
 
-    def test_get_personalized_loopback_http_roundtrip(self):
-        """Execute get_personalized end-to-end over real TCP loopback HTTP."""
+    def test_get_locations_loopback_http_roundtrip(self):
+        """Execute get_locations end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":[{"category":"test_value","post_count":"test_value","trend_name":"test_value","trending_since":"test_value"}]}'
+        full_mock_json = '{"data":[{"country":"test_value","country_code":"test_value","name":"test_value","parent_id":1,"place_type":"test_value","woeid":1}]}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -268,7 +268,7 @@ class TestTrendsContracts:
             )
         )
         kwargs = {}
-        method = getattr(self.loopback_trends_client, "get_personalized")
+        method = getattr(self.loopback_trends_client, "get_locations")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -524,8 +524,8 @@ class TestTrendsContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_get_locations_request_structure(self):
-        """Test get_locations request structure."""
+    def test_get_personalized_request_structure(self):
+        """Test get_personalized request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -541,7 +541,7 @@ class TestTrendsContracts:
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.trends_client, "get_locations")
+                method = getattr(self.trends_client, "get_personalized")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -622,7 +622,7 @@ class TestTrendsContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/trends/locations"
+                expected_path = "/2/users/personalized_trends"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -650,12 +650,12 @@ class TestTrendsContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.get.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for get_locations: {e}")
+                    pytest.fail(f"Contract test failed for get_personalized: {e}")
 
 
-    def test_get_locations_required_parameters(self):
-        """Test that get_locations handles parameters correctly."""
-        method = getattr(self.trends_client, "get_locations")
+    def test_get_personalized_required_parameters(self):
+        """Test that get_personalized handles parameters correctly."""
+        method = getattr(self.trends_client, "get_personalized")
         # No required parameters, method should be callable without args
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -671,8 +671,8 @@ class TestTrendsContracts:
                 pytest.fail(f"Method with no required params should be callable: {e}")
 
 
-    def test_get_locations_response_structure(self):
-        """Test get_locations response structure validation."""
+    def test_get_personalized_response_structure(self):
+        """Test get_personalized response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -687,7 +687,7 @@ class TestTrendsContracts:
             kwargs = {}
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.trends_client, "get_locations")
+            method = getattr(self.trends_client, "get_personalized")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -721,13 +721,13 @@ class TestTrendsContracts:
                 )
 
 
-    def test_get_locations_loopback_http_roundtrip(self):
-        """Execute get_locations end-to-end over real TCP loopback HTTP."""
+    def test_get_personalized_loopback_http_roundtrip(self):
+        """Execute get_personalized end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":[{"country":"test_value","country_code":"test_value","name":"test_value","parent_id":1,"place_type":"test_value","woeid":1}]}'
+        full_mock_json = '{"data":[{"category":"test_value","post_count":"test_value","trend_name":"test_value","trending_since":"test_value"}]}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -735,7 +735,7 @@ class TestTrendsContracts:
             )
         )
         kwargs = {}
-        method = getattr(self.loopback_trends_client, "get_locations")
+        method = getattr(self.loopback_trends_client, "get_personalized")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
