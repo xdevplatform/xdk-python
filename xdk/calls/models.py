@@ -17,20 +17,12 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for list_scheduled
-ListScheduledResponse = schemas.ListScheduledCallsResponse
+# Request model for create_call
+CreateCallRequest = schemas.CreateCallRequest
 
 
-# Request model for schedule_call
-ScheduleCallRequest = schemas.ScheduleCallRequest
-
-
-# Response model for schedule_call
-ScheduleCallResponse = schemas.ScheduleCallResponse
-
-
-# Response model for get_call
-GetCallResponse = schemas.GetCallResponse
+# Response model for create_call
+CreateCallResponse = schemas.CreateCallResponse
 
 
 # Request model for join_call
@@ -49,6 +41,14 @@ RespondToScheduledCallRequest = schemas.RespondToScheduledCallRequest
 RespondToScheduledCallResponse = schemas.RespondToScheduledCallResponse
 
 
+# Request model for leave_call
+LeaveCallRequest = schemas.LeaveCallRequest
+
+
+# Response model for leave_call
+LeaveCallResponse = schemas.LeaveCallResponse
+
+
 # Response model for get_scheduled_call
 GetScheduledCallResponse = schemas.GetScheduledCallResponse
 
@@ -65,20 +65,8 @@ UpdateScheduledCallResponse = schemas.UpdateScheduledCallResponse
 CancelScheduledCallResponse = schemas.CancelScheduledCallResponse
 
 
-# Request model for create_call
-CreateCallRequest = schemas.CreateCallRequest
-
-
-# Response model for create_call
-CreateCallResponse = schemas.CreateCallResponse
-
-
-# Request model for leave_call
-LeaveCallRequest = schemas.LeaveCallRequest
-
-
-# Response model for leave_call
-LeaveCallResponse = schemas.LeaveCallResponse
+# Response model for get_call
+GetCallResponse = schemas.GetCallResponse
 
 
 # Request model for link_call_calendar
@@ -87,3 +75,15 @@ LinkCallCalendarRequest = schemas.LinkCallCalendarRequest
 
 # Response model for link_call_calendar
 LinkCallCalendarResponse = schemas.LinkCallCalendarResponse
+
+
+# Response model for list_scheduled
+ListScheduledResponse = schemas.ListScheduledCallsResponse
+
+
+# Request model for schedule_call
+ScheduleCallRequest = schemas.ScheduleCallRequest
+
+
+# Response model for schedule_call
+ScheduleCallResponse = schemas.ScheduleCallResponse

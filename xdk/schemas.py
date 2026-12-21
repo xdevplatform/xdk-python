@@ -1974,6 +1974,17 @@ class ComplianceJob(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
 
+class ConnectedAppKeysRequiredProblem(BaseModel):
+    """Model for ConnectedAppKeysRequiredProblem"""
+
+    detail: str
+    title: str
+    type: Literal["https://api.x.com/2/problems/connected-app-keys-required"]
+    status: Optional[int] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
 class Connection(BaseModel):
     """Model for Connection"""
 
@@ -16595,6 +16606,7 @@ Problem = Union[
     RecipientXchatSetupRequiredProblem,
     UnencryptedSendNotAllowedProblem,
     XchatSetupRequiredProblem,
+    ConnectedAppKeysRequiredProblem,
     DmBadAttachmentProblem,
     DmBadCtaProblem,
     DmBadCustomProfileProblem,

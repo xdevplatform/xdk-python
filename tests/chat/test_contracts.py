@@ -57,8 +57,8 @@ class TestChatContracts:
             self.loopback_server.close()
 
 
-    def test_remove_group_admins_request_structure(self):
-        """Test remove_group_admins request structure."""
+    def test_media_upload_finalize_request_structure(self):
+        """Test media_upload_finalize request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -73,23 +73,23 @@ class TestChatContracts:
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.chat.models import RemoveGroupAdminsRequest
+            from xdk.chat.models import MediaUploadFinalizeRequest
             try:
-                RemoveGroupAdminsRequest.model_rebuild()
+                MediaUploadFinalizeRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            req_json_str = '{"conversation_id":"test_value","media_hash_key":"test_value","message_id":"test_value","num_parts":"test_value","ttl_msec":"test_value"}'
             try:
-                kwargs["body"] = RemoveGroupAdminsRequest.model_validate_json(
+                kwargs["body"] = MediaUploadFinalizeRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = RemoveGroupAdminsRequest.model_construct(
+                kwargs["body"] = MediaUploadFinalizeRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "remove_group_admins")
+                method = getattr(self.chat_client, "media_upload_finalize")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -170,7 +170,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/admins/remove"
+                expected_path = "/2/chat/media/upload/{id}/finalize"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -198,12 +198,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for remove_group_admins: {e}")
+                    pytest.fail(f"Contract test failed for media_upload_finalize: {e}")
 
 
-    def test_remove_group_admins_required_parameters(self):
-        """Test that remove_group_admins handles parameters correctly."""
-        method = getattr(self.chat_client, "remove_group_admins")
+    def test_media_upload_finalize_required_parameters(self):
+        """Test that media_upload_finalize handles parameters correctly."""
+        method = getattr(self.chat_client, "media_upload_finalize")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -223,8 +223,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_remove_group_admins_response_structure(self):
-        """Test remove_group_admins response structure validation."""
+    def test_media_upload_finalize_response_structure(self):
+        """Test media_upload_finalize response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -239,22 +239,22 @@ class TestChatContracts:
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import RemoveGroupAdminsRequest
+            from xdk.chat.models import MediaUploadFinalizeRequest
             try:
-                RemoveGroupAdminsRequest.model_rebuild()
+                MediaUploadFinalizeRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            req_json_str = '{"conversation_id":"test_value","media_hash_key":"test_value","message_id":"test_value","num_parts":"test_value","ttl_msec":"test_value"}'
             try:
-                kwargs["body"] = RemoveGroupAdminsRequest.model_validate_json(
+                kwargs["body"] = MediaUploadFinalizeRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = RemoveGroupAdminsRequest.model_construct(
+                kwargs["body"] = MediaUploadFinalizeRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "remove_group_admins")
+            method = getattr(self.chat_client, "media_upload_finalize")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -288,1613 +288,8 @@ class TestChatContracts:
                 )
 
 
-    def test_remove_group_admins_loopback_http_roundtrip(self):
-        """Execute remove_group_admins end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"removed":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import RemoveGroupAdminsRequest
-        try:
-            RemoveGroupAdminsRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
-        try:
-            kwargs["body"] = RemoveGroupAdminsRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = RemoveGroupAdminsRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "remove_group_admins")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_remove_group_members_request_structure(self):
-        """Test remove_group_members request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import RemoveGroupMembersRequest
-            try:
-                RemoveGroupMembersRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"group_key_rotation_data":{"base64_encoded_key_rotation":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","rotated_pmk_bundle":[{"message_sequence_id":"test_value"}]},"user_ids":["test_value"]}'
-            try:
-                kwargs["body"] = RemoveGroupMembersRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = RemoveGroupMembersRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "remove_group_members")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/members/remove"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for remove_group_members: {e}")
-
-
-    def test_remove_group_members_required_parameters(self):
-        """Test that remove_group_members handles parameters correctly."""
-        method = getattr(self.chat_client, "remove_group_members")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_remove_group_members_response_structure(self):
-        """Test remove_group_members response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import RemoveGroupMembersRequest
-            try:
-                RemoveGroupMembersRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"group_key_rotation_data":{"base64_encoded_key_rotation":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","rotated_pmk_bundle":[{"message_sequence_id":"test_value"}]},"user_ids":["test_value"]}'
-            try:
-                kwargs["body"] = RemoveGroupMembersRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = RemoveGroupMembersRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "remove_group_members")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_remove_group_members_loopback_http_roundtrip(self):
-        """Execute remove_group_members end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"removed":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import RemoveGroupMembersRequest
-        try:
-            RemoveGroupMembersRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"group_key_rotation_data":{"base64_encoded_key_rotation":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","rotated_pmk_bundle":[{"message_sequence_id":"test_value"}]},"user_ids":["test_value"]}'
-        try:
-            kwargs["body"] = RemoveGroupMembersRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = RemoveGroupMembersRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "remove_group_members")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_get_message_request_request_structure(self):
-        """Test get_message_request request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "get_message_request")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
-                else:
-                    mock_session.get.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.get.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/message_requests/{id}"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for get_message_request: {e}")
-
-
-    def test_get_message_request_required_parameters(self):
-        """Test that get_message_request handles parameters correctly."""
-        method = getattr(self.chat_client, "get_message_request")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_get_message_request_response_structure(self):
-        """Test get_message_request response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "get_message_request")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_get_message_request_loopback_http_roundtrip(self):
-        """Execute get_message_request end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"conversation_id":"test_value","conversation_key_events":["test_value"],"has_more_events":true,"message_events":["test_value"],"message_request_state":"test_value","participant_id":"test_value"}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "get_message_request")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "GET"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_disable_group_invite_request_structure(self):
-        """Test disable_group_invite request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import DisableGroupInviteRequest
-            try:
-                DisableGroupInviteRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = DisableGroupInviteRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = DisableGroupInviteRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "disable_group_invite")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/invite/disable"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for disable_group_invite: {e}")
-
-
-    def test_disable_group_invite_required_parameters(self):
-        """Test that disable_group_invite handles parameters correctly."""
-        method = getattr(self.chat_client, "disable_group_invite")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_disable_group_invite_response_structure(self):
-        """Test disable_group_invite response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import DisableGroupInviteRequest
-            try:
-                DisableGroupInviteRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = DisableGroupInviteRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = DisableGroupInviteRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "disable_group_invite")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_disable_group_invite_loopback_http_roundtrip(self):
-        """Execute disable_group_invite end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"disabled":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import DisableGroupInviteRequest
-        try:
-            DisableGroupInviteRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-        try:
-            kwargs["body"] = DisableGroupInviteRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = DisableGroupInviteRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "disable_group_invite")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_add_user_public_key_request_structure(self):
-        """Test add_user_public_key request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import AddUserPublicKeyRequest
-            try:
-                AddUserPublicKeyRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"public_key":{"identity_public_key_signature":"test_value","public_key":"test_value","public_key_fingerprint":"test_value","registration_method":"test_value","signing_public_key":"test_value","signing_public_key_signature":"test_value"}}'
-            try:
-                kwargs["body"] = AddUserPublicKeyRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = AddUserPublicKeyRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "add_user_public_key")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/users/{id}/public_keys"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for add_user_public_key: {e}")
-
-
-    def test_add_user_public_key_required_parameters(self):
-        """Test that add_user_public_key handles parameters correctly."""
-        method = getattr(self.chat_client, "add_user_public_key")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_add_user_public_key_response_structure(self):
-        """Test add_user_public_key response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test"
-            # Add request body if required
-            from xdk.chat.models import AddUserPublicKeyRequest
-            try:
-                AddUserPublicKeyRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"public_key":{"identity_public_key_signature":"test_value","public_key":"test_value","public_key_fingerprint":"test_value","registration_method":"test_value","signing_public_key":"test_value","signing_public_key_signature":"test_value"}}'
-            try:
-                kwargs["body"] = AddUserPublicKeyRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = AddUserPublicKeyRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "add_user_public_key")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_add_user_public_key_loopback_http_roundtrip(self):
-        """Execute add_user_public_key end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = (
-            '{"data":{"juicebox_config":{},"public_key_version":"test_value"}}'
-        )
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_value"
-        from xdk.chat.models import AddUserPublicKeyRequest
-        try:
-            AddUserPublicKeyRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"public_key":{"identity_public_key_signature":"test_value","public_key":"test_value","public_key_fingerprint":"test_value","registration_method":"test_value","signing_public_key":"test_value","signing_public_key_signature":"test_value"}}'
-        try:
-            kwargs["body"] = AddUserPublicKeyRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = AddUserPublicKeyRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "add_user_public_key")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_approve_group_admin_request_request_structure(self):
-        """Test approve_group_admin_request request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            kwargs["user_id"] = "test_user_id"
-            # Add request body if required
-            from xdk.chat.models import ApproveGroupAdminRequestRequest
-            try:
-                ApproveGroupAdminRequestRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = ApproveGroupAdminRequestRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = ApproveGroupAdminRequestRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "approve_group_admin_request")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = (
-                    "/2/chat/conversations/{id}/admin_requests/{user_id}/approve"
-                )
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for approve_group_admin_request: {e}"
-                    )
-
-
-    def test_approve_group_admin_request_required_parameters(self):
-        """Test that approve_group_admin_request handles parameters correctly."""
-        method = getattr(self.chat_client, "approve_group_admin_request")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_approve_group_admin_request_response_structure(self):
-        """Test approve_group_admin_request response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            kwargs["user_id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import ApproveGroupAdminRequestRequest
-            try:
-                ApproveGroupAdminRequestRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = ApproveGroupAdminRequestRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = ApproveGroupAdminRequestRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "approve_group_admin_request")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_approve_group_admin_request_loopback_http_roundtrip(self):
-        """Execute approve_group_admin_request end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"approved":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        kwargs["user_id"] = "test_user_id"
-        from xdk.chat.models import ApproveGroupAdminRequestRequest
-        try:
-            ApproveGroupAdminRequestRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-        try:
-            kwargs["body"] = ApproveGroupAdminRequestRequest.model_validate_json(
-                req_json_str
-            )
-        except Exception:
-            kwargs["body"] = ApproveGroupAdminRequestRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "approve_group_admin_request")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_send_typing_indicator_request_structure(self):
-        """Test send_typing_indicator request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "send_typing_indicator")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/typing"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for send_typing_indicator: {e}")
-
-
-    def test_send_typing_indicator_required_parameters(self):
-        """Test that send_typing_indicator handles parameters correctly."""
-        method = getattr(self.chat_client, "send_typing_indicator")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_send_typing_indicator_response_structure(self):
-        """Test send_typing_indicator response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "send_typing_indicator")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_send_typing_indicator_loopback_http_roundtrip(self):
-        """Execute send_typing_indicator end-to-end over real TCP loopback HTTP."""
+    def test_media_upload_finalize_loopback_http_roundtrip(self):
+        """Execute media_upload_finalize end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
@@ -1908,7 +303,21 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "send_typing_indicator")
+        from xdk.chat.models import MediaUploadFinalizeRequest
+        try:
+            MediaUploadFinalizeRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"conversation_id":"test_value","media_hash_key":"test_value","message_id":"test_value","num_parts":"test_value","ttl_msec":"test_value"}'
+        try:
+            kwargs["body"] = MediaUploadFinalizeRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = MediaUploadFinalizeRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "media_upload_finalize")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -1927,8 +336,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_add_group_admins_request_structure(self):
-        """Test add_group_admins request structure."""
+    def test_add_group_members_request_structure(self):
+        """Test add_group_members request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -1943,21 +352,23 @@ class TestChatContracts:
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.chat.models import AddGroupAdminsRequest
+            from xdk.chat.models import AddGroupMembersRequest
             try:
-                AddGroupAdminsRequest.model_rebuild()
+                AddGroupMembersRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar_url":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","user_ids":["test_value"]}'
             try:
-                kwargs["body"] = AddGroupAdminsRequest.model_validate_json(req_json_str)
+                kwargs["body"] = AddGroupMembersRequest.model_validate_json(
+                    req_json_str
+                )
             except Exception:
-                kwargs["body"] = AddGroupAdminsRequest.model_construct(
+                kwargs["body"] = AddGroupMembersRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "add_group_admins")
+                method = getattr(self.chat_client, "add_group_members")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -2038,7 +449,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/admins"
+                expected_path = "/2/chat/conversations/{id}/members"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -2066,12 +477,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for add_group_admins: {e}")
+                    pytest.fail(f"Contract test failed for add_group_members: {e}")
 
 
-    def test_add_group_admins_required_parameters(self):
-        """Test that add_group_admins handles parameters correctly."""
-        method = getattr(self.chat_client, "add_group_admins")
+    def test_add_group_members_required_parameters(self):
+        """Test that add_group_members handles parameters correctly."""
+        method = getattr(self.chat_client, "add_group_members")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -2091,8 +502,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_add_group_admins_response_structure(self):
-        """Test add_group_admins response structure validation."""
+    def test_add_group_members_response_structure(self):
+        """Test add_group_members response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -2107,20 +518,22 @@ class TestChatContracts:
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import AddGroupAdminsRequest
+            from xdk.chat.models import AddGroupMembersRequest
             try:
-                AddGroupAdminsRequest.model_rebuild()
+                AddGroupMembersRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar_url":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","user_ids":["test_value"]}'
             try:
-                kwargs["body"] = AddGroupAdminsRequest.model_validate_json(req_json_str)
+                kwargs["body"] = AddGroupMembersRequest.model_validate_json(
+                    req_json_str
+                )
             except Exception:
-                kwargs["body"] = AddGroupAdminsRequest.model_construct(
+                kwargs["body"] = AddGroupMembersRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "add_group_admins")
+            method = getattr(self.chat_client, "add_group_members")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -2154,13 +567,13 @@ class TestChatContracts:
                 )
 
 
-    def test_add_group_admins_loopback_http_roundtrip(self):
-        """Execute add_group_admins end-to-end over real TCP loopback HTTP."""
+    def test_add_group_members_loopback_http_roundtrip(self):
+        """Execute add_group_members end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"added":true}}'
+        full_mock_json = '{"data":{"conversation_key_change_sequence_id":"test_value","current_member_ids":["test_value"]}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -2169,19 +582,19 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.chat.models import AddGroupAdminsRequest
+        from xdk.chat.models import AddGroupMembersRequest
         try:
-            AddGroupAdminsRequest.model_rebuild()
+            AddGroupMembersRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar_url":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","user_ids":["test_value"]}'
         try:
-            kwargs["body"] = AddGroupAdminsRequest.model_validate_json(req_json_str)
+            kwargs["body"] = AddGroupMembersRequest.model_validate_json(req_json_str)
         except Exception:
-            kwargs["body"] = AddGroupAdminsRequest.model_construct(
+            kwargs["body"] = AddGroupMembersRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "add_group_admins")
+        method = getattr(self.loopback_chat_client, "add_group_members")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -2200,8 +613,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_get_group_invite_request_structure(self):
-        """Test get_group_invite request structure."""
+    def test_mute_conversation_request_structure(self):
+        """Test mute_conversation request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -2210,16 +623,29 @@ class TestChatContracts:
             mock_response.json.return_value = json.loads(r"""{}""")
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
-            kwargs["token"] = "test_token"
             # Add request body if required
+            from xdk.chat.models import MuteConversationRequest
+            try:
+                MuteConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = MuteConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = MuteConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
             # Call the method
             try:
-                method = getattr(self.chat_client, "get_group_invite")
+                method = getattr(self.chat_client, "mute_conversation")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -2242,7 +668,7 @@ class TestChatContracts:
                     )
                     # First call returns mock response, second call raises to prevent infinite reconnect loop
                     from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
+                    mock_session.post.side_effect = [
                         mock_streaming_response,
                         StreamError(
                             "Test complete", StreamErrorType.AUTHENTICATION_ERROR
@@ -2291,16 +717,16 @@ class TestChatContracts:
                 # Verify the request was made
                 if is_streaming:
                     # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
+                    assert mock_session.post.call_count >= 1
                 else:
-                    mock_session.get.assert_called_once()
+                    mock_session.post.assert_called_once()
                 # Verify request structure
-                call_args = mock_session.get.call_args
+                call_args = mock_session.post.call_args
                 # Check URL structure
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/invites/{token}"
+                expected_path = "/2/chat/conversations/{id}/mute"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -2326,14 +752,14 @@ class TestChatContracts:
                     or "not fully defined" in err_str
                 ):
                     # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
+                    mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for get_group_invite: {e}")
+                    pytest.fail(f"Contract test failed for mute_conversation: {e}")
 
 
-    def test_get_group_invite_required_parameters(self):
-        """Test that get_group_invite handles parameters correctly."""
-        method = getattr(self.chat_client, "get_group_invite")
+    def test_mute_conversation_required_parameters(self):
+        """Test that mute_conversation handles parameters correctly."""
+        method = getattr(self.chat_client, "mute_conversation")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -2341,7 +767,7 @@ class TestChatContracts:
             mock_response.status_code = 400
             mock_response.json.return_value = {"error": "Missing required parameters"}
             mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Call without required parameters should either raise locally or via server response
             # For generator methods (paginated), we need to iterate to trigger the exception
             import types
@@ -2353,8 +779,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_get_group_invite_response_structure(self):
-        """Test get_group_invite response structure validation."""
+    def test_mute_conversation_response_structure(self):
+        """Test mute_conversation response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -2364,14 +790,27 @@ class TestChatContracts:
             mock_response.content = b"binary_data"
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
-            kwargs["token"] = "test_value"
             # Add request body if required
+            from xdk.chat.models import MuteConversationRequest
+            try:
+                MuteConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = MuteConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = MuteConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "get_group_invite")
+            method = getattr(self.chat_client, "mute_conversation")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -2405,13 +844,13 @@ class TestChatContracts:
                 )
 
 
-    def test_get_group_invite_loopback_http_roundtrip(self):
-        """Execute get_group_invite end-to-end over real TCP loopback HTTP."""
+    def test_mute_conversation_loopback_http_roundtrip(self):
+        """Execute mute_conversation end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"conversation_id":"test_value","expires_at":"test_value","group_avatar_url":"test_value","group_name":"test_value","invite_url":"test_value","join_state":"test_value","member_count":1,"token":"test_value","welcome_message":"test_value"}}'
+        full_mock_json = '{"data":{"muted":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -2420,8 +859,19 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        kwargs["token"] = "test_token"
-        method = getattr(self.loopback_chat_client, "get_group_invite")
+        from xdk.chat.models import MuteConversationRequest
+        try:
+            MuteConversationRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+        try:
+            kwargs["body"] = MuteConversationRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = MuteConversationRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "mute_conversation")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -2436,7 +886,7 @@ class TestChatContracts:
                 assert isinstance(dumped, (dict, list))
         recorded = self.loopback_server.last_request()
         assert recorded is not None
-        assert recorded.method == "GET"
+        assert recorded.method == "POST"
         assert recorded.first_header("authorization") is not None
 
 
@@ -2717,2387 +1167,6 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_send_message_request_structure(self):
-        """Test send_message request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 201
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import SendMessageRequest
-            try:
-                SendMessageRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"content":{"message":{"text":"Hello from XDK!"},"reaction_add":{"emoji":"test_value","event_id":"test_value"},"reaction_remove":{"emoji":"test_value","event_id":"test_value"}},"conversation_token":"test_value","encoded_message_create_event":"test_value","encoded_message_event_signature":"test_value","message_id":"test_value","xdk_version":"test_value"}'
-            try:
-                kwargs["body"] = SendMessageRequest.model_validate_json(req_json_str)
-            except Exception:
-                kwargs["body"] = SendMessageRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "send_message")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 201
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/messages"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for send_message: {e}")
-
-
-    def test_send_message_required_parameters(self):
-        """Test that send_message handles parameters correctly."""
-        method = getattr(self.chat_client, "send_message")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_send_message_response_structure(self):
-        """Test send_message response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 201
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import SendMessageRequest
-            try:
-                SendMessageRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"content":{"message":{"text":"Hello from XDK!"},"reaction_add":{"emoji":"test_value","event_id":"test_value"},"reaction_remove":{"emoji":"test_value","event_id":"test_value"}},"conversation_token":"test_value","encoded_message_create_event":"test_value","encoded_message_event_signature":"test_value","message_id":"test_value","xdk_version":"test_value"}'
-            try:
-                kwargs["body"] = SendMessageRequest.model_validate_json(req_json_str)
-            except Exception:
-                kwargs["body"] = SendMessageRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "send_message")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_send_message_loopback_http_roundtrip(self):
-        """Execute send_message end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"encoded_message_event":"test_value","id":"1234567890","is_message_request":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                201,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import SendMessageRequest
-        try:
-            SendMessageRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"content":{"message":{"text":"Hello from XDK!"},"reaction_add":{"emoji":"test_value","event_id":"test_value"},"reaction_remove":{"emoji":"test_value","event_id":"test_value"}},"conversation_token":"test_value","encoded_message_create_event":"test_value","encoded_message_event_signature":"test_value","message_id":"test_value","xdk_version":"test_value"}'
-        try:
-            kwargs["body"] = SendMessageRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = SendMessageRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "send_message")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_media_upload_append_request_structure(self):
-        """Test media_upload_append request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import MediaUploadAppendRequest
-            try:
-                MediaUploadAppendRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"conversation_id":"test_value","media":"test_value","media_hash_key":"test_value","segment_index":1}'
-            try:
-                kwargs["body"] = MediaUploadAppendRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = MediaUploadAppendRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "media_upload_append")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/media/upload/{id}/append"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for media_upload_append: {e}")
-
-
-    def test_media_upload_append_required_parameters(self):
-        """Test that media_upload_append handles parameters correctly."""
-        method = getattr(self.chat_client, "media_upload_append")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_media_upload_append_response_structure(self):
-        """Test media_upload_append response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import MediaUploadAppendRequest
-            try:
-                MediaUploadAppendRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"conversation_id":"test_value","media":"test_value","media_hash_key":"test_value","segment_index":1}'
-            try:
-                kwargs["body"] = MediaUploadAppendRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = MediaUploadAppendRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "media_upload_append")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_media_upload_append_loopback_http_roundtrip(self):
-        """Execute media_upload_append end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"expires_at":1}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import MediaUploadAppendRequest
-        try:
-            MediaUploadAppendRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"conversation_id":"test_value","media":"test_value","media_hash_key":"test_value","segment_index":1}'
-        try:
-            kwargs["body"] = MediaUploadAppendRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = MediaUploadAppendRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "media_upload_append")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_create_conversation_request_structure(self):
-        """Test create_conversation request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 201
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            # Add request body if required
-            from xdk.chat.models import CreateConversationRequest
-            try:
-                CreateConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","conversation_id":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"group_admins":["test_value"],"group_avatar_url":"test_value","group_description":"test_value","group_members":["test_value"],"group_name":"test_value","ttl_msec":"test_value"}'
-            try:
-                kwargs["body"] = CreateConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = CreateConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "create_conversation")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 201
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/group"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for create_conversation: {e}")
-
-
-    def test_create_conversation_required_parameters(self):
-        """Test that create_conversation handles parameters correctly."""
-        method = getattr(self.chat_client, "create_conversation")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_create_conversation_response_structure(self):
-        """Test create_conversation response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 201
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            # Add request body if required
-            from xdk.chat.models import CreateConversationRequest
-            try:
-                CreateConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","conversation_id":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"group_admins":["test_value"],"group_avatar_url":"test_value","group_description":"test_value","group_members":["test_value"],"group_name":"test_value","ttl_msec":"test_value"}'
-            try:
-                kwargs["body"] = CreateConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = CreateConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "create_conversation")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_create_conversation_loopback_http_roundtrip(self):
-        """Execute create_conversation end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"conversation_id":"test_value","conversation_key_change_sequence_id":"test_value"}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                201,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        from xdk.chat.models import CreateConversationRequest
-        try:
-            CreateConversationRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","conversation_id":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"group_admins":["test_value"],"group_avatar_url":"test_value","group_description":"test_value","group_members":["test_value"],"group_name":"test_value","ttl_msec":"test_value"}'
-        try:
-            kwargs["body"] = CreateConversationRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = CreateConversationRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "create_conversation")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_update_conversation_message_ttl_request_structure(self):
-        """Test update_conversation_message_ttl request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import UpdateConversationMessageTtlRequest
-            try:
-                UpdateConversationMessageTtlRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"message_ttl_ms":"test_value"}'
-            try:
-                kwargs["body"] = (
-                    UpdateConversationMessageTtlRequest.model_validate_json(
-                        req_json_str
-                    )
-                )
-            except Exception:
-                kwargs["body"] = UpdateConversationMessageTtlRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "update_conversation_message_ttl")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.put.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.put.call_count >= 1
-                else:
-                    mock_session.put.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.put.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/message_ttl"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.put.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for update_conversation_message_ttl: {e}"
-                    )
-
-
-    def test_update_conversation_message_ttl_required_parameters(self):
-        """Test that update_conversation_message_ttl handles parameters correctly."""
-        method = getattr(self.chat_client, "update_conversation_message_ttl")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.put.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_update_conversation_message_ttl_response_structure(self):
-        """Test update_conversation_message_ttl response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import UpdateConversationMessageTtlRequest
-            try:
-                UpdateConversationMessageTtlRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"message_ttl_ms":"test_value"}'
-            try:
-                kwargs["body"] = (
-                    UpdateConversationMessageTtlRequest.model_validate_json(
-                        req_json_str
-                    )
-                )
-            except Exception:
-                kwargs["body"] = UpdateConversationMessageTtlRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "update_conversation_message_ttl")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_update_conversation_message_ttl_loopback_http_roundtrip(self):
-        """Execute update_conversation_message_ttl end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"updated":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import UpdateConversationMessageTtlRequest
-        try:
-            UpdateConversationMessageTtlRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"message_ttl_ms":"test_value"}'
-        try:
-            kwargs["body"] = UpdateConversationMessageTtlRequest.model_validate_json(
-                req_json_str
-            )
-        except Exception:
-            kwargs["body"] = UpdateConversationMessageTtlRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "update_conversation_message_ttl")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "PUT"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_get_conversation_keys_request_structure(self):
-        """Test get_conversation_keys request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "get_conversation_keys")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
-                else:
-                    mock_session.get.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.get.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/keys"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for get_conversation_keys: {e}")
-
-
-    def test_get_conversation_keys_required_parameters(self):
-        """Test that get_conversation_keys handles parameters correctly."""
-        method = getattr(self.chat_client, "get_conversation_keys")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_get_conversation_keys_response_structure(self):
-        """Test get_conversation_keys response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "get_conversation_keys")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_get_conversation_keys_loopback_http_roundtrip(self):
-        """Execute get_conversation_keys end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":[{"conversation_id":"test_value","encoded_event":"test_value","key_version":"test_value"}],"meta":{"result_count":1}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "get_conversation_keys")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "GET"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_add_conversation_keys_request_structure(self):
-        """Test add_conversation_keys request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import AddConversationKeysRequest
-            try:
-                AddConversationKeysRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","connected_app_conversation_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}]}'
-            try:
-                kwargs["body"] = AddConversationKeysRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = AddConversationKeysRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "add_conversation_keys")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/keys"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for add_conversation_keys: {e}")
-
-
-    def test_add_conversation_keys_required_parameters(self):
-        """Test that add_conversation_keys handles parameters correctly."""
-        method = getattr(self.chat_client, "add_conversation_keys")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_add_conversation_keys_response_structure(self):
-        """Test add_conversation_keys response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import AddConversationKeysRequest
-            try:
-                AddConversationKeysRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","connected_app_conversation_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}]}'
-            try:
-                kwargs["body"] = AddConversationKeysRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = AddConversationKeysRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "add_conversation_keys")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_add_conversation_keys_loopback_http_roundtrip(self):
-        """Execute add_conversation_keys end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = (
-            '{"data":{"conversation_id":"test_value","sequence_id":"test_value"}}'
-        )
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import AddConversationKeysRequest
-        try:
-            AddConversationKeysRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","connected_app_conversation_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}]}'
-        try:
-            kwargs["body"] = AddConversationKeysRequest.model_validate_json(
-                req_json_str
-            )
-        except Exception:
-            kwargs["body"] = AddConversationKeysRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "add_conversation_keys")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_update_conversation_screen_capture_request_structure(self):
-        """Test update_conversation_screen_capture request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import UpdateConversationScreenCaptureRequest
-            try:
-                UpdateConversationScreenCaptureRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"blocking":true,"blocking_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"detection":true,"detection_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = (
-                    UpdateConversationScreenCaptureRequest.model_validate_json(
-                        req_json_str
-                    )
-                )
-            except Exception:
-                kwargs["body"] = UpdateConversationScreenCaptureRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "update_conversation_screen_capture")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.put.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.put.call_count >= 1
-                else:
-                    mock_session.put.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.put.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/screen_capture"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.put.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for update_conversation_screen_capture: {e}"
-                    )
-
-
-    def test_update_conversation_screen_capture_required_parameters(self):
-        """Test that update_conversation_screen_capture handles parameters correctly."""
-        method = getattr(self.chat_client, "update_conversation_screen_capture")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.put.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_update_conversation_screen_capture_response_structure(self):
-        """Test update_conversation_screen_capture response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import UpdateConversationScreenCaptureRequest
-            try:
-                UpdateConversationScreenCaptureRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"blocking":true,"blocking_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"detection":true,"detection_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = (
-                    UpdateConversationScreenCaptureRequest.model_validate_json(
-                        req_json_str
-                    )
-                )
-            except Exception:
-                kwargs["body"] = UpdateConversationScreenCaptureRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "update_conversation_screen_capture")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_update_conversation_screen_capture_loopback_http_roundtrip(self):
-        """Execute update_conversation_screen_capture end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"blocking":true,"detection":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import UpdateConversationScreenCaptureRequest
-        try:
-            UpdateConversationScreenCaptureRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"blocking":true,"blocking_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"detection":true,"detection_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-        try:
-            kwargs["body"] = UpdateConversationScreenCaptureRequest.model_validate_json(
-                req_json_str
-            )
-        except Exception:
-            kwargs["body"] = UpdateConversationScreenCaptureRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(
-            self.loopback_chat_client, "update_conversation_screen_capture"
-        )
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "PUT"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_accept_message_request_request_structure(self):
-        """Test accept_message_request request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "accept_message_request")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/message_requests/{id}/accept"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for accept_message_request: {e}")
-
-
-    def test_accept_message_request_required_parameters(self):
-        """Test that accept_message_request handles parameters correctly."""
-        method = getattr(self.chat_client, "accept_message_request")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_accept_message_request_response_structure(self):
-        """Test accept_message_request response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "accept_message_request")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_accept_message_request_loopback_http_roundtrip(self):
-        """Execute accept_message_request end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"accepted":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "accept_message_request")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_get_message_requests_request_structure(self):
-        """Test get_message_requests request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "get_message_requests")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
-                else:
-                    mock_session.get.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.get.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/message_requests"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for get_message_requests: {e}")
-
-
-    def test_get_message_requests_required_parameters(self):
-        """Test that get_message_requests handles parameters correctly."""
-        method = getattr(self.chat_client, "get_message_requests")
-        # No required parameters, method should be callable without args
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.content = b""
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            try:
-                method()
-            except Exception as e:
-                pytest.fail(f"Method with no required params should be callable: {e}")
-
-
-    def test_get_message_requests_response_structure(self):
-        """Test get_message_requests response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "get_message_requests")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_get_message_requests_loopback_http_roundtrip(self):
-        """Execute get_message_requests end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":[{"conversation_id":"test_value","conversation_key_events":["test_value"],"encoded_message_create_event":"test_value","has_more_events":true,"message_events":["test_value"],"sender_id":"test_value","sender_recently_modified_profile":true,"social_proof_user_ids":["test_value"]}],"meta":{"result_count":1,"total_count":1}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        method = getattr(self.loopback_chat_client, "get_message_requests")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "GET"
-        assert recorded.first_header("authorization") is not None
-
-
     def test_mark_conversation_read_request_structure(self):
         """Test mark_conversation_read request structure."""
         # Mock the session to capture request details
@@ -5374,480 +1443,6 @@ class TestChatContracts:
         recorded = self.loopback_server.last_request()
         assert recorded is not None
         assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_get_conversation_pinned_messages_request_structure(self):
-        """Test get_conversation_pinned_messages request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "get_conversation_pinned_messages")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
-                else:
-                    mock_session.get.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.get.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/pinned_messages"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for get_conversation_pinned_messages: {e}"
-                    )
-
-
-    def test_get_conversation_pinned_messages_required_parameters(self):
-        """Test that get_conversation_pinned_messages handles parameters correctly."""
-        method = getattr(self.chat_client, "get_conversation_pinned_messages")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_get_conversation_pinned_messages_response_structure(self):
-        """Test get_conversation_pinned_messages response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "get_conversation_pinned_messages")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_get_conversation_pinned_messages_loopback_http_roundtrip(self):
-        """Execute get_conversation_pinned_messages end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = (
-            '{"data":[{"encoded_event":"test_value"}],"meta":{"result_count":1}}'
-        )
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "get_conversation_pinned_messages")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "GET"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_media_download_request_structure(self):
-        """Test media_download request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            kwargs["media_hash_key"] = "test_media_hash_key"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "media_download")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
-                else:
-                    mock_session.get.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.get.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/media/{id}/{media_hash_key}"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for media_download: {e}")
-
-
-    def test_media_download_required_parameters(self):
-        """Test that media_download handles parameters correctly."""
-        method = getattr(self.chat_client, "media_download")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_media_download_response_structure(self):
-        """Test media_download response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            kwargs["media_hash_key"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "media_download")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-
-
-    def test_media_download_loopback_http_roundtrip(self):
-        """Execute media_download end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = "{}"
-        expected_binary = b"\x00\x01XDK\xff"
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.raw_bytes(
-                200,
-                "application/octet-stream",
-                expected_binary,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        kwargs["media_hash_key"] = "test_media_hash_key"
-        method = getattr(self.loopback_chat_client, "media_download")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert isinstance(result, bytes)
-            assert result == expected_binary
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "GET"
         assert recorded.first_header("authorization") is not None
 
 
@@ -6411,8 +2006,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_delete_messages_request_structure(self):
-        """Test delete_messages request structure."""
+    def test_add_user_public_key_request_structure(self):
+        """Test add_user_public_key request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -6425,23 +2020,25 @@ class TestChatContracts:
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
-            kwargs["id"] = "test_id"
+            kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import DeleteMessagesRequest
+            from xdk.chat.models import AddUserPublicKeyRequest
             try:
-                DeleteMessagesRequest.model_rebuild()
+                AddUserPublicKeyRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"delete_message_action":"delete_for_all","media_hash_keys":["test_value"],"sequence_ids":["test_value"]}'
+            req_json_str = '{"public_key":{"identity_public_key_signature":"test_value","public_key":"test_value","public_key_fingerprint":"test_value","registration_method":"test_value","signing_public_key":"test_value","signing_public_key_signature":"test_value"}}'
             try:
-                kwargs["body"] = DeleteMessagesRequest.model_validate_json(req_json_str)
+                kwargs["body"] = AddUserPublicKeyRequest.model_validate_json(
+                    req_json_str
+                )
             except Exception:
-                kwargs["body"] = DeleteMessagesRequest.model_construct(
+                kwargs["body"] = AddUserPublicKeyRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "delete_messages")
+                method = getattr(self.chat_client, "add_user_public_key")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -6522,7 +2119,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/messages/delete"
+                expected_path = "/2/users/{id}/public_keys"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -6550,12 +2147,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for delete_messages: {e}")
+                    pytest.fail(f"Contract test failed for add_user_public_key: {e}")
 
 
-    def test_delete_messages_required_parameters(self):
-        """Test that delete_messages handles parameters correctly."""
-        method = getattr(self.chat_client, "delete_messages")
+    def test_add_user_public_key_required_parameters(self):
+        """Test that add_user_public_key handles parameters correctly."""
+        method = getattr(self.chat_client, "add_user_public_key")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -6575,8 +2172,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_delete_messages_response_structure(self):
-        """Test delete_messages response structure validation."""
+    def test_add_user_public_key_response_structure(self):
+        """Test add_user_public_key response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -6589,22 +2186,24 @@ class TestChatContracts:
             mock_session.post.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
-            kwargs["id"] = "test_value"
+            kwargs["id"] = "test"
             # Add request body if required
-            from xdk.chat.models import DeleteMessagesRequest
+            from xdk.chat.models import AddUserPublicKeyRequest
             try:
-                DeleteMessagesRequest.model_rebuild()
+                AddUserPublicKeyRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"delete_message_action":"delete_for_all","media_hash_keys":["test_value"],"sequence_ids":["test_value"]}'
+            req_json_str = '{"public_key":{"identity_public_key_signature":"test_value","public_key":"test_value","public_key_fingerprint":"test_value","registration_method":"test_value","signing_public_key":"test_value","signing_public_key_signature":"test_value"}}'
             try:
-                kwargs["body"] = DeleteMessagesRequest.model_validate_json(req_json_str)
+                kwargs["body"] = AddUserPublicKeyRequest.model_validate_json(
+                    req_json_str
+                )
             except Exception:
-                kwargs["body"] = DeleteMessagesRequest.model_construct(
+                kwargs["body"] = AddUserPublicKeyRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "delete_messages")
+            method = getattr(self.chat_client, "add_user_public_key")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -6638,8 +2237,287 @@ class TestChatContracts:
                 )
 
 
-    def test_delete_messages_loopback_http_roundtrip(self):
-        """Execute delete_messages end-to-end over real TCP loopback HTTP."""
+    def test_add_user_public_key_loopback_http_roundtrip(self):
+        """Execute add_user_public_key end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = (
+            '{"data":{"juicebox_config":{},"public_key_version":"test_value"}}'
+        )
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_value"
+        from xdk.chat.models import AddUserPublicKeyRequest
+        try:
+            AddUserPublicKeyRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"public_key":{"identity_public_key_signature":"test_value","public_key":"test_value","public_key_fingerprint":"test_value","registration_method":"test_value","signing_public_key":"test_value","signing_public_key_signature":"test_value"}}'
+        try:
+            kwargs["body"] = AddUserPublicKeyRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = AddUserPublicKeyRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "add_user_public_key")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_delete_conversation_request_structure(self):
+        """Test delete_conversation request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import DeleteConversationRequest
+            try:
+                DeleteConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = DeleteConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = DeleteConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "delete_conversation")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/delete"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for delete_conversation: {e}")
+
+
+    def test_delete_conversation_required_parameters(self):
+        """Test that delete_conversation handles parameters correctly."""
+        method = getattr(self.chat_client, "delete_conversation")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_delete_conversation_response_structure(self):
+        """Test delete_conversation response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import DeleteConversationRequest
+            try:
+                DeleteConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = DeleteConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = DeleteConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "delete_conversation")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_delete_conversation_loopback_http_roundtrip(self):
+        """Execute delete_conversation end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
@@ -6653,19 +2531,19 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.chat.models import DeleteMessagesRequest
+        from xdk.chat.models import DeleteConversationRequest
         try:
-            DeleteMessagesRequest.model_rebuild()
+            DeleteConversationRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"delete_message_action":"delete_for_all","media_hash_keys":["test_value"],"sequence_ids":["test_value"]}'
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
         try:
-            kwargs["body"] = DeleteMessagesRequest.model_validate_json(req_json_str)
+            kwargs["body"] = DeleteConversationRequest.model_validate_json(req_json_str)
         except Exception:
-            kwargs["body"] = DeleteMessagesRequest.model_construct(
+            kwargs["body"] = DeleteConversationRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "delete_messages")
+        method = getattr(self.loopback_chat_client, "delete_conversation")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -6684,8 +2562,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_reject_group_admin_request_request_structure(self):
-        """Test reject_group_admin_request request structure."""
+    def test_reject_group_join_requests_request_structure(self):
+        """Test reject_group_join_requests request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -6699,25 +2577,24 @@ class TestChatContracts:
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
-            kwargs["user_id"] = "test_user_id"
             # Add request body if required
-            from xdk.chat.models import RejectGroupAdminRequestRequest
+            from xdk.chat.models import RejectGroupJoinRequestsRequest
             try:
-                RejectGroupAdminRequestRequest.model_rebuild()
+                RejectGroupJoinRequestsRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
             try:
-                kwargs["body"] = RejectGroupAdminRequestRequest.model_validate_json(
+                kwargs["body"] = RejectGroupJoinRequestsRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = RejectGroupAdminRequestRequest.model_construct(
+                kwargs["body"] = RejectGroupJoinRequestsRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "reject_group_admin_request")
+                method = getattr(self.chat_client, "reject_group_join_requests")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -6798,9 +2675,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = (
-                    "/2/chat/conversations/{id}/admin_requests/{user_id}/reject"
-                )
+                expected_path = "/2/chat/conversations/{id}/join_requests/reject"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -6829,13 +2704,13 @@ class TestChatContracts:
                     mock_session.post.assert_called_once()
                 else:
                     pytest.fail(
-                        f"Contract test failed for reject_group_admin_request: {e}"
+                        f"Contract test failed for reject_group_join_requests: {e}"
                     )
 
 
-    def test_reject_group_admin_request_required_parameters(self):
-        """Test that reject_group_admin_request handles parameters correctly."""
-        method = getattr(self.chat_client, "reject_group_admin_request")
+    def test_reject_group_join_requests_required_parameters(self):
+        """Test that reject_group_join_requests handles parameters correctly."""
+        method = getattr(self.chat_client, "reject_group_join_requests")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -6855,8 +2730,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_reject_group_admin_request_response_structure(self):
-        """Test reject_group_admin_request response structure validation."""
+    def test_reject_group_join_requests_response_structure(self):
+        """Test reject_group_join_requests response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -6870,24 +2745,23 @@ class TestChatContracts:
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
-            kwargs["user_id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import RejectGroupAdminRequestRequest
+            from xdk.chat.models import RejectGroupJoinRequestsRequest
             try:
-                RejectGroupAdminRequestRequest.model_rebuild()
+                RejectGroupJoinRequestsRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
             try:
-                kwargs["body"] = RejectGroupAdminRequestRequest.model_validate_json(
+                kwargs["body"] = RejectGroupJoinRequestsRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = RejectGroupAdminRequestRequest.model_construct(
+                kwargs["body"] = RejectGroupJoinRequestsRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "reject_group_admin_request")
+            method = getattr(self.chat_client, "reject_group_join_requests")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -6921,8 +2795,8 @@ class TestChatContracts:
                 )
 
 
-    def test_reject_group_admin_request_loopback_http_roundtrip(self):
-        """Execute reject_group_admin_request end-to-end over real TCP loopback HTTP."""
+    def test_reject_group_join_requests_loopback_http_roundtrip(self):
+        """Execute reject_group_join_requests end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
@@ -6936,1097 +2810,21 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        kwargs["user_id"] = "test_user_id"
-        from xdk.chat.models import RejectGroupAdminRequestRequest
+        from xdk.chat.models import RejectGroupJoinRequestsRequest
         try:
-            RejectGroupAdminRequestRequest.model_rebuild()
+            RejectGroupJoinRequestsRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
         try:
-            kwargs["body"] = RejectGroupAdminRequestRequest.model_validate_json(
+            kwargs["body"] = RejectGroupJoinRequestsRequest.model_validate_json(
                 req_json_str
             )
         except Exception:
-            kwargs["body"] = RejectGroupAdminRequestRequest.model_construct(
+            kwargs["body"] = RejectGroupJoinRequestsRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "reject_group_admin_request")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_add_group_members_request_structure(self):
-        """Test add_group_members request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import AddGroupMembersRequest
-            try:
-                AddGroupMembersRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar_url":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","user_ids":["test_value"]}'
-            try:
-                kwargs["body"] = AddGroupMembersRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = AddGroupMembersRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "add_group_members")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/members"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for add_group_members: {e}")
-
-
-    def test_add_group_members_required_parameters(self):
-        """Test that add_group_members handles parameters correctly."""
-        method = getattr(self.chat_client, "add_group_members")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_add_group_members_response_structure(self):
-        """Test add_group_members response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import AddGroupMembersRequest
-            try:
-                AddGroupMembersRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar_url":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","user_ids":["test_value"]}'
-            try:
-                kwargs["body"] = AddGroupMembersRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = AddGroupMembersRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "add_group_members")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_add_group_members_loopback_http_roundtrip(self):
-        """Execute add_group_members end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"conversation_key_change_sequence_id":"test_value","current_member_ids":["test_value"]}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import AddGroupMembersRequest
-        try:
-            AddGroupMembersRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar_url":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","user_ids":["test_value"]}'
-        try:
-            kwargs["body"] = AddGroupMembersRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = AddGroupMembersRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "add_group_members")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_get_group_admin_requests_request_structure(self):
-        """Test get_group_admin_requests request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "get_group_admin_requests")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.get.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.get.call_count >= 1
-                else:
-                    mock_session.get.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.get.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/admin_requests"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.get.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for get_group_admin_requests: {e}"
-                    )
-
-
-    def test_get_group_admin_requests_required_parameters(self):
-        """Test that get_group_admin_requests handles parameters correctly."""
-        method = getattr(self.chat_client, "get_group_admin_requests")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.get.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_get_group_admin_requests_response_structure(self):
-        """Test get_group_admin_requests response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.get.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "get_group_admin_requests")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_get_group_admin_requests_loopback_http_roundtrip(self):
-        """Execute get_group_admin_requests end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":[{"active_follower_count":1,"affiliation":{},"confirmed_email":"test_value","connection_status":["blocking"],"created_at":"2025-01-15T12:00:00.000Z","description":"test_value","entities":{},"id":"1234567890","is_identity_verified":true,"location":"test_value","most_recent_post_id":"test_value","name":"test_value","org_only":true,"parody":true,"pinned_post_id":"test_value","profile_banner_url":"test_value","profile_image_url":"test_value","protected":true,"public_metrics":{"followers_count":1,"following_count":1,"listed_count":1,"post_count":1},"receives_your_chat":"test_value","receives_your_dm":true,"subscriber_count":1,"subscribes_to_you":true,"subscription":{"subscribes_to_you":true},"subscription_type":"test_value","url":"test_value","username":"XDevelopers","verified":true,"verified_followers_count":1,"verified_type":"test_value","withheld":{}}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"result_count":1,"total_count":1}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "get_group_admin_requests")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "GET"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_create_group_admin_request_request_structure(self):
-        """Test create_group_admin_request request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import CreateGroupAdminRequestRequest
-            try:
-                CreateGroupAdminRequestRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = CreateGroupAdminRequestRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = CreateGroupAdminRequestRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "create_group_admin_request")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/admin_requests"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for create_group_admin_request: {e}"
-                    )
-
-
-    def test_create_group_admin_request_required_parameters(self):
-        """Test that create_group_admin_request handles parameters correctly."""
-        method = getattr(self.chat_client, "create_group_admin_request")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_create_group_admin_request_response_structure(self):
-        """Test create_group_admin_request response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import CreateGroupAdminRequestRequest
-            try:
-                CreateGroupAdminRequestRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = CreateGroupAdminRequestRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = CreateGroupAdminRequestRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "create_group_admin_request")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_create_group_admin_request_loopback_http_roundtrip(self):
-        """Execute create_group_admin_request end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"requested":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import CreateGroupAdminRequestRequest
-        try:
-            CreateGroupAdminRequestRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-        try:
-            kwargs["body"] = CreateGroupAdminRequestRequest.model_validate_json(
-                req_json_str
-            )
-        except Exception:
-            kwargs["body"] = CreateGroupAdminRequestRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "create_group_admin_request")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_media_upload_initialize_request_structure(self):
-        """Test media_upload_initialize request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            # Add request body if required
-            from xdk.chat.models import MediaUploadInitializeRequest
-            try:
-                MediaUploadInitializeRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"conversation_id":"test_value","total_bytes":5000000000}'
-            try:
-                kwargs["body"] = MediaUploadInitializeRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = MediaUploadInitializeRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "media_upload_initialize")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/media/upload/initialize"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for media_upload_initialize: {e}"
-                    )
-
-
-    def test_media_upload_initialize_required_parameters(self):
-        """Test that media_upload_initialize handles parameters correctly."""
-        method = getattr(self.chat_client, "media_upload_initialize")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_media_upload_initialize_response_structure(self):
-        """Test media_upload_initialize response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            # Add request body if required
-            from xdk.chat.models import MediaUploadInitializeRequest
-            try:
-                MediaUploadInitializeRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"conversation_id":"test_value","total_bytes":5000000000}'
-            try:
-                kwargs["body"] = MediaUploadInitializeRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = MediaUploadInitializeRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "media_upload_initialize")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_media_upload_initialize_loopback_http_roundtrip(self):
-        """Execute media_upload_initialize end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"conversation_id":"test_value","media_hash_key":"test_value","session_id":"test_value"}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        from xdk.chat.models import MediaUploadInitializeRequest
-        try:
-            MediaUploadInitializeRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"conversation_id":"test_value","total_bytes":5000000000}'
-        try:
-            kwargs["body"] = MediaUploadInitializeRequest.model_validate_json(
-                req_json_str
-            )
-        except Exception:
-            kwargs["body"] = MediaUploadInitializeRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "media_upload_initialize")
+        method = getattr(self.loopback_chat_client, "reject_group_join_requests")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -8545,8 +3343,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_update_group_admin_settings_request_structure(self):
-        """Test update_group_admin_settings request structure."""
+    def test_reject_group_admin_request_request_structure(self):
+        """Test reject_group_admin_request request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -8555,29 +3353,30 @@ class TestChatContracts:
             mock_response.json.return_value = json.loads(r"""{}""")
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
             kwargs["id"] = "test_id"
+            kwargs["user_id"] = "test_user_id"
             # Add request body if required
-            from xdk.chat.models import UpdateGroupAdminSettingsRequest
+            from xdk.chat.models import RejectGroupAdminRequestRequest
             try:
-                UpdateGroupAdminSettingsRequest.model_rebuild()
+                RejectGroupAdminRequestRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"add_member":true,"block_screen_capture":true,"edit_group_info":true,"edit_message_ttl":true,"send_message":true,"start_call":true}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
             try:
-                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_validate_json(
+                kwargs["body"] = RejectGroupAdminRequestRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_construct(
+                kwargs["body"] = RejectGroupAdminRequestRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "update_group_admin_settings")
+                method = getattr(self.chat_client, "reject_group_admin_request")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -8600,7 +3399,7 @@ class TestChatContracts:
                     )
                     # First call returns mock response, second call raises to prevent infinite reconnect loop
                     from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.put.side_effect = [
+                    mock_session.post.side_effect = [
                         mock_streaming_response,
                         StreamError(
                             "Test complete", StreamErrorType.AUTHENTICATION_ERROR
@@ -8649,16 +3448,18 @@ class TestChatContracts:
                 # Verify the request was made
                 if is_streaming:
                     # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.put.call_count >= 1
+                    assert mock_session.post.call_count >= 1
                 else:
-                    mock_session.put.assert_called_once()
+                    mock_session.post.assert_called_once()
                 # Verify request structure
-                call_args = mock_session.put.call_args
+                call_args = mock_session.post.call_args
                 # Check URL structure
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/admin_settings"
+                expected_path = (
+                    "/2/chat/conversations/{id}/admin_requests/{user_id}/reject"
+                )
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -8684,16 +3485,16 @@ class TestChatContracts:
                     or "not fully defined" in err_str
                 ):
                     # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.put.assert_called_once()
+                    mock_session.post.assert_called_once()
                 else:
                     pytest.fail(
-                        f"Contract test failed for update_group_admin_settings: {e}"
+                        f"Contract test failed for reject_group_admin_request: {e}"
                     )
 
 
-    def test_update_group_admin_settings_required_parameters(self):
-        """Test that update_group_admin_settings handles parameters correctly."""
-        method = getattr(self.chat_client, "update_group_admin_settings")
+    def test_reject_group_admin_request_required_parameters(self):
+        """Test that reject_group_admin_request handles parameters correctly."""
+        method = getattr(self.chat_client, "reject_group_admin_request")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -8701,7 +3502,7 @@ class TestChatContracts:
             mock_response.status_code = 400
             mock_response.json.return_value = {"error": "Missing required parameters"}
             mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.put.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Call without required parameters should either raise locally or via server response
             # For generator methods (paginated), we need to iterate to trigger the exception
             import types
@@ -8713,8 +3514,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_update_group_admin_settings_response_structure(self):
-        """Test update_group_admin_settings response structure validation."""
+    def test_reject_group_admin_request_response_structure(self):
+        """Test reject_group_admin_request response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -8724,27 +3525,28 @@ class TestChatContracts:
             mock_response.content = b"binary_data"
             mock_response.raise_for_status.return_value = None
             mock_response.headers = {"content-type": "application/json"}
-            mock_session.put.return_value = mock_response
+            mock_session.post.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
             kwargs["id"] = "test_value"
+            kwargs["user_id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import UpdateGroupAdminSettingsRequest
+            from xdk.chat.models import RejectGroupAdminRequestRequest
             try:
-                UpdateGroupAdminSettingsRequest.model_rebuild()
+                RejectGroupAdminRequestRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"add_member":true,"block_screen_capture":true,"edit_group_info":true,"edit_message_ttl":true,"send_message":true,"start_call":true}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
             try:
-                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_validate_json(
+                kwargs["body"] = RejectGroupAdminRequestRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_construct(
+                kwargs["body"] = RejectGroupAdminRequestRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "update_group_admin_settings")
+            method = getattr(self.chat_client, "reject_group_admin_request")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -8778,13 +3580,13 @@ class TestChatContracts:
                 )
 
 
-    def test_update_group_admin_settings_loopback_http_roundtrip(self):
-        """Execute update_group_admin_settings end-to-end over real TCP loopback HTTP."""
+    def test_reject_group_admin_request_loopback_http_roundtrip(self):
+        """Execute reject_group_admin_request end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"updated":true}}'
+        full_mock_json = '{"data":{"rejected":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -8793,21 +3595,22 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.chat.models import UpdateGroupAdminSettingsRequest
+        kwargs["user_id"] = "test_user_id"
+        from xdk.chat.models import RejectGroupAdminRequestRequest
         try:
-            UpdateGroupAdminSettingsRequest.model_rebuild()
+            RejectGroupAdminRequestRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"add_member":true,"block_screen_capture":true,"edit_group_info":true,"edit_message_ttl":true,"send_message":true,"start_call":true}'
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
         try:
-            kwargs["body"] = UpdateGroupAdminSettingsRequest.model_validate_json(
+            kwargs["body"] = RejectGroupAdminRequestRequest.model_validate_json(
                 req_json_str
             )
         except Exception:
-            kwargs["body"] = UpdateGroupAdminSettingsRequest.model_construct(
+            kwargs["body"] = RejectGroupAdminRequestRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "update_group_admin_settings")
+        method = getattr(self.loopback_chat_client, "reject_group_admin_request")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -8822,7 +3625,1046 @@ class TestChatContracts:
                 assert isinstance(dumped, (dict, list))
         recorded = self.loopback_server.last_request()
         assert recorded is not None
-        assert recorded.method == "PUT"
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_approve_group_admin_request_request_structure(self):
+        """Test approve_group_admin_request request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            kwargs["user_id"] = "test_user_id"
+            # Add request body if required
+            from xdk.chat.models import ApproveGroupAdminRequestRequest
+            try:
+                ApproveGroupAdminRequestRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = ApproveGroupAdminRequestRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = ApproveGroupAdminRequestRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "approve_group_admin_request")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = (
+                    "/2/chat/conversations/{id}/admin_requests/{user_id}/approve"
+                )
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for approve_group_admin_request: {e}"
+                    )
+
+
+    def test_approve_group_admin_request_required_parameters(self):
+        """Test that approve_group_admin_request handles parameters correctly."""
+        method = getattr(self.chat_client, "approve_group_admin_request")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_approve_group_admin_request_response_structure(self):
+        """Test approve_group_admin_request response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            kwargs["user_id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import ApproveGroupAdminRequestRequest
+            try:
+                ApproveGroupAdminRequestRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = ApproveGroupAdminRequestRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = ApproveGroupAdminRequestRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "approve_group_admin_request")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_approve_group_admin_request_loopback_http_roundtrip(self):
+        """Execute approve_group_admin_request end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"approved":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        kwargs["user_id"] = "test_user_id"
+        from xdk.chat.models import ApproveGroupAdminRequestRequest
+        try:
+            ApproveGroupAdminRequestRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+        try:
+            kwargs["body"] = ApproveGroupAdminRequestRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = ApproveGroupAdminRequestRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "approve_group_admin_request")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_conversation_events_request_structure(self):
+        """Test get_conversation_events request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "get_conversation_events")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/events"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for get_conversation_events: {e}"
+                    )
+
+
+    def test_get_conversation_events_required_parameters(self):
+        """Test that get_conversation_events handles parameters correctly."""
+        method = getattr(self.chat_client, "get_conversation_events")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.get.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_get_conversation_events_response_structure(self):
+        """Test get_conversation_events response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "get_conversation_events")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_get_conversation_events_loopback_http_roundtrip(self):
+        """Execute get_conversation_events end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":[{"conversation_id":"test_value","conversation_key_version":"test_value","conversation_token":"test_value","created_at":"2025-01-15T12:00:00.000Z","encoded_event":"test_value","id":"1234567890","is_trusted":true,"message_event_signature":{},"previous_id":"test_value","sender_id":"test_value"}],"meta":{"conversation_key_events":["test_value"],"has_more":true,"result_count":1}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_chat_client, "get_conversation_events")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_disable_group_invite_request_structure(self):
+        """Test disable_group_invite request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import DisableGroupInviteRequest
+            try:
+                DisableGroupInviteRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = DisableGroupInviteRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = DisableGroupInviteRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "disable_group_invite")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/invite/disable"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for disable_group_invite: {e}")
+
+
+    def test_disable_group_invite_required_parameters(self):
+        """Test that disable_group_invite handles parameters correctly."""
+        method = getattr(self.chat_client, "disable_group_invite")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_disable_group_invite_response_structure(self):
+        """Test disable_group_invite response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import DisableGroupInviteRequest
+            try:
+                DisableGroupInviteRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = DisableGroupInviteRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = DisableGroupInviteRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "disable_group_invite")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_disable_group_invite_loopback_http_roundtrip(self):
+        """Execute disable_group_invite end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"disabled":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import DisableGroupInviteRequest
+        try:
+            DisableGroupInviteRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+        try:
+            kwargs["body"] = DisableGroupInviteRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = DisableGroupInviteRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "disable_group_invite")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_message_request_request_structure(self):
+        """Test get_message_request request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "get_message_request")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/message_requests/{id}"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for get_message_request: {e}")
+
+
+    def test_get_message_request_required_parameters(self):
+        """Test that get_message_request handles parameters correctly."""
+        method = getattr(self.chat_client, "get_message_request")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.get.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_get_message_request_response_structure(self):
+        """Test get_message_request response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "get_message_request")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_get_message_request_loopback_http_roundtrip(self):
+        """Execute get_message_request end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"conversation_id":"test_value","conversation_key_events":["test_value"],"has_more_events":true,"message_events":["test_value"],"message_request_state":"test_value","participant_id":"test_value"}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_chat_client, "get_message_request")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
         assert recorded.first_header("authorization") is not None
 
 
@@ -9056,285 +4898,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_mute_conversation_request_structure(self):
-        """Test mute_conversation request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import MuteConversationRequest
-            try:
-                MuteConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = MuteConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = MuteConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "mute_conversation")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/mute"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for mute_conversation: {e}")
-
-
-    def test_mute_conversation_required_parameters(self):
-        """Test that mute_conversation handles parameters correctly."""
-        method = getattr(self.chat_client, "mute_conversation")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_mute_conversation_response_structure(self):
-        """Test mute_conversation response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import MuteConversationRequest
-            try:
-                MuteConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = MuteConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = MuteConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "mute_conversation")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_mute_conversation_loopback_http_roundtrip(self):
-        """Execute mute_conversation end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"muted":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import MuteConversationRequest
-        try:
-            MuteConversationRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-        try:
-            kwargs["body"] = MuteConversationRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = MuteConversationRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "mute_conversation")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_get_conversations_request_structure(self):
-        """Test get_conversations request structure."""
+    def test_get_conversation_keys_request_structure(self):
+        """Test get_conversation_keys request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -9347,10 +4912,11 @@ class TestChatContracts:
             # Prepare test parameters
             kwargs = {}
             # Add required parameters
+            kwargs["id"] = "test_id"
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.chat_client, "get_conversations")
+                method = getattr(self.chat_client, "get_conversation_keys")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -9431,7 +4997,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations"
+                expected_path = "/2/chat/conversations/{id}/keys"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -9459,29 +5025,33 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.get.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for get_conversations: {e}")
+                    pytest.fail(f"Contract test failed for get_conversation_keys: {e}")
 
 
-    def test_get_conversations_required_parameters(self):
-        """Test that get_conversations handles parameters correctly."""
-        method = getattr(self.chat_client, "get_conversations")
-        # No required parameters, method should be callable without args
+    def test_get_conversation_keys_required_parameters(self):
+        """Test that get_conversation_keys handles parameters correctly."""
+        method = getattr(self.chat_client, "get_conversation_keys")
+        # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
             mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.content = b""
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
             mock_session.get.return_value = mock_response
-            try:
-                method()
-            except Exception as e:
-                pytest.fail(f"Method with no required params should be callable: {e}")
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
 
 
-    def test_get_conversations_response_structure(self):
-        """Test get_conversations response structure validation."""
+    def test_get_conversation_keys_response_structure(self):
+        """Test get_conversation_keys response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -9494,9 +5064,10 @@ class TestChatContracts:
             mock_session.get.return_value = mock_response
             # Prepare minimal valid parameters
             kwargs = {}
+            kwargs["id"] = "test_value"
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.chat_client, "get_conversations")
+            method = getattr(self.chat_client, "get_conversation_keys")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -9530,13 +5101,13 @@ class TestChatContracts:
                 )
 
 
-    def test_get_conversations_loopback_http_roundtrip(self):
-        """Execute get_conversations end-to-end over real TCP loopback HTTP."""
+    def test_get_conversation_keys_loopback_http_roundtrip(self):
+        """Execute get_conversation_keys end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":[{"admin_ids":["test_value"],"admin_settings":{},"created_at":"2025-01-15T12:00:00.000Z","group_avatar_url":"test_value","group_description":"test_value","group_description_key_version":"test_value","group_name":"test_value","id":"1234567890","invite":{"invite_url":"test_value"},"is_archived":true,"is_muted":true,"last_read_event_id":"test_value","member_ids":["test_value"],"message_ttl_ms":5000000000,"newest_event_id":"test_value","participant_ids":["test_value"],"pending_member_ids":["test_value"],"screen_capture_blocking_enabled":true,"screen_capture_detection_enabled":true,"type":"test_value","unread":true,"updated_at":"2025-01-15T12:00:00.000Z"}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"has_message_requests":true,"has_more":true,"result_count":1}}'
+        full_mock_json = '{"data":[{"conversation_id":"test_value","encoded_event":"test_value","key_version":"test_value"}],"meta":{"result_count":1}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -9544,7 +5115,8 @@ class TestChatContracts:
             )
         )
         kwargs = {}
-        method = getattr(self.loopback_chat_client, "get_conversations")
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_chat_client, "get_conversation_keys")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -9563,8 +5135,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_enable_group_invite_request_structure(self):
-        """Test enable_group_invite request structure."""
+    def test_add_conversation_keys_request_structure(self):
+        """Test add_conversation_keys request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -9579,23 +5151,23 @@ class TestChatContracts:
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.chat.models import EnableGroupInviteRequest
+            from xdk.chat.models import AddConversationKeysRequest
             try:
-                EnableGroupInviteRequest.model_rebuild()
+                AddConversationKeysRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"affiliate_user_id":"test_value","decrypted_avatar_url":"test_value","decrypted_title":"test_value","invite_url":"test_value","validity_duration_msec":"test_value","validity_expiry_timestamp_msec":"test_value","welcome_message":"test_value"}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","connected_app_conversation_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}]}'
             try:
-                kwargs["body"] = EnableGroupInviteRequest.model_validate_json(
+                kwargs["body"] = AddConversationKeysRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = EnableGroupInviteRequest.model_construct(
+                kwargs["body"] = AddConversationKeysRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "enable_group_invite")
+                method = getattr(self.chat_client, "add_conversation_keys")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -9676,7 +5248,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/invite"
+                expected_path = "/2/chat/conversations/{id}/keys"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -9704,12 +5276,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for enable_group_invite: {e}")
+                    pytest.fail(f"Contract test failed for add_conversation_keys: {e}")
 
 
-    def test_enable_group_invite_required_parameters(self):
-        """Test that enable_group_invite handles parameters correctly."""
-        method = getattr(self.chat_client, "enable_group_invite")
+    def test_add_conversation_keys_required_parameters(self):
+        """Test that add_conversation_keys handles parameters correctly."""
+        method = getattr(self.chat_client, "add_conversation_keys")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -9729,8 +5301,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_enable_group_invite_response_structure(self):
-        """Test enable_group_invite response structure validation."""
+    def test_add_conversation_keys_response_structure(self):
+        """Test add_conversation_keys response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -9745,22 +5317,22 @@ class TestChatContracts:
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import EnableGroupInviteRequest
+            from xdk.chat.models import AddConversationKeysRequest
             try:
-                EnableGroupInviteRequest.model_rebuild()
+                AddConversationKeysRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"affiliate_user_id":"test_value","decrypted_avatar_url":"test_value","decrypted_title":"test_value","invite_url":"test_value","validity_duration_msec":"test_value","validity_expiry_timestamp_msec":"test_value","welcome_message":"test_value"}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","connected_app_conversation_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}]}'
             try:
-                kwargs["body"] = EnableGroupInviteRequest.model_validate_json(
+                kwargs["body"] = AddConversationKeysRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = EnableGroupInviteRequest.model_construct(
+                kwargs["body"] = AddConversationKeysRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "enable_group_invite")
+            method = getattr(self.chat_client, "add_conversation_keys")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -9794,13 +5366,15 @@ class TestChatContracts:
                 )
 
 
-    def test_enable_group_invite_loopback_http_roundtrip(self):
-        """Execute enable_group_invite end-to-end over real TCP loopback HTTP."""
+    def test_add_conversation_keys_loopback_http_roundtrip(self):
+        """Execute add_conversation_keys end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"conversation_id":"test_value","expires_at":"test_value","group_avatar_url":"test_value","group_name":"test_value","invite_url":"test_value","token":"test_value","welcome_message":"test_value"}}'
+        full_mock_json = (
+            '{"data":{"conversation_id":"test_value","sequence_id":"test_value"}}'
+        )
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -9809,298 +5383,21 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.chat.models import EnableGroupInviteRequest
+        from xdk.chat.models import AddConversationKeysRequest
         try:
-            EnableGroupInviteRequest.model_rebuild()
+            AddConversationKeysRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"affiliate_user_id":"test_value","decrypted_avatar_url":"test_value","decrypted_title":"test_value","invite_url":"test_value","validity_duration_msec":"test_value","validity_expiry_timestamp_msec":"test_value","welcome_message":"test_value"}'
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","connected_app_conversation_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}]}'
         try:
-            kwargs["body"] = EnableGroupInviteRequest.model_validate_json(req_json_str)
-        except Exception:
-            kwargs["body"] = EnableGroupInviteRequest.model_construct(
-                **json.loads(req_json_str)
-            )
-        method = getattr(self.loopback_chat_client, "enable_group_invite")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_unarchive_conversation_request_structure(self):
-        """Test unarchive_conversation request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import UnarchiveConversationRequest
-            try:
-                UnarchiveConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = UnarchiveConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = UnarchiveConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "unarchive_conversation")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/unarchive"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(f"Contract test failed for unarchive_conversation: {e}")
-
-
-    def test_unarchive_conversation_required_parameters(self):
-        """Test that unarchive_conversation handles parameters correctly."""
-        method = getattr(self.chat_client, "unarchive_conversation")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_unarchive_conversation_response_structure(self):
-        """Test unarchive_conversation response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import UnarchiveConversationRequest
-            try:
-                UnarchiveConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = UnarchiveConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = UnarchiveConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "unarchive_conversation")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_unarchive_conversation_loopback_http_roundtrip(self):
-        """Execute unarchive_conversation end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"archived":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import UnarchiveConversationRequest
-        try:
-            UnarchiveConversationRequest.model_rebuild()
-        except Exception:
-            pass
-        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-        try:
-            kwargs["body"] = UnarchiveConversationRequest.model_validate_json(
+            kwargs["body"] = AddConversationKeysRequest.model_validate_json(
                 req_json_str
             )
         except Exception:
-            kwargs["body"] = UnarchiveConversationRequest.model_construct(
+            kwargs["body"] = AddConversationKeysRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "unarchive_conversation")
+        method = getattr(self.loopback_chat_client, "add_conversation_keys")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -10119,8 +5416,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_mark_conversation_unread_request_structure(self):
-        """Test mark_conversation_unread request structure."""
+    def test_add_group_admins_request_structure(self):
+        """Test add_group_admins request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -10135,9 +5432,21 @@ class TestChatContracts:
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
+            from xdk.chat.models import AddGroupAdminsRequest
+            try:
+                AddGroupAdminsRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            try:
+                kwargs["body"] = AddGroupAdminsRequest.model_validate_json(req_json_str)
+            except Exception:
+                kwargs["body"] = AddGroupAdminsRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
             # Call the method
             try:
-                method = getattr(self.chat_client, "mark_conversation_unread")
+                method = getattr(self.chat_client, "add_group_admins")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -10218,7 +5527,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/unread"
+                expected_path = "/2/chat/conversations/{id}/admins"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -10246,14 +5555,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(
-                        f"Contract test failed for mark_conversation_unread: {e}"
-                    )
+                    pytest.fail(f"Contract test failed for add_group_admins: {e}")
 
 
-    def test_mark_conversation_unread_required_parameters(self):
-        """Test that mark_conversation_unread handles parameters correctly."""
-        method = getattr(self.chat_client, "mark_conversation_unread")
+    def test_add_group_admins_required_parameters(self):
+        """Test that add_group_admins handles parameters correctly."""
+        method = getattr(self.chat_client, "add_group_admins")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -10273,8 +5580,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_mark_conversation_unread_response_structure(self):
-        """Test mark_conversation_unread response structure validation."""
+    def test_add_group_admins_response_structure(self):
+        """Test add_group_admins response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -10289,8 +5596,20 @@ class TestChatContracts:
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
+            from xdk.chat.models import AddGroupAdminsRequest
+            try:
+                AddGroupAdminsRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            try:
+                kwargs["body"] = AddGroupAdminsRequest.model_validate_json(req_json_str)
+            except Exception:
+                kwargs["body"] = AddGroupAdminsRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "mark_conversation_unread")
+            method = getattr(self.chat_client, "add_group_admins")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -10324,13 +5643,13 @@ class TestChatContracts:
                 )
 
 
-    def test_mark_conversation_unread_loopback_http_roundtrip(self):
-        """Execute mark_conversation_unread end-to-end over real TCP loopback HTTP."""
+    def test_add_group_admins_loopback_http_roundtrip(self):
+        """Execute add_group_admins end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"success":true}}'
+        full_mock_json = '{"data":{"added":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -10339,288 +5658,292 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "mark_conversation_unread")
-        result = method(**kwargs)
-        if isinstance(result, _types.GeneratorType):
-            first_item = next(result)
-            assert first_item is not None
-            if hasattr(first_item, "model_dump"):
-                dumped = first_item.model_dump()
-                assert isinstance(dumped, (dict, list))
-        else:
-            assert result is not None
-            if hasattr(result, "model_dump"):
-                dumped = result.model_dump()
-                assert isinstance(dumped, (dict, list))
-        recorded = self.loopback_server.last_request()
-        assert recorded is not None
-        assert recorded.method == "POST"
-        assert recorded.first_header("authorization") is not None
-
-
-    def test_reject_group_join_requests_request_structure(self):
-        """Test reject_group_join_requests request structure."""
-        # Mock the session to capture request details
-        with patch.object(self.client, "session") as mock_session:
-            mock_response = Mock()
-            mock_response.status_code = 200
-            # Minimal spec-valid payload generated from the OpenAPI response schema
-            mock_response.json.return_value = json.loads(r"""{}""")
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare test parameters
-            kwargs = {}
-            # Add required parameters
-            kwargs["id"] = "test_id"
-            # Add request body if required
-            from xdk.chat.models import RejectGroupJoinRequestsRequest
-            try:
-                RejectGroupJoinRequestsRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
-            try:
-                kwargs["body"] = RejectGroupJoinRequestsRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = RejectGroupJoinRequestsRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call the method
-            try:
-                method = getattr(self.chat_client, "reject_group_join_requests")
-                # Check if this is a true streaming operation (has stream_config parameter)
-                import types
-                import inspect
-                sig = inspect.signature(method)
-                has_stream_config_param = "stream_config" in sig.parameters
-                # Set up streaming mock only for actual streaming operations
-                if has_stream_config_param:
-                    mock_streaming_response = Mock()
-                    mock_streaming_response.status_code = 200
-                    mock_streaming_response.raise_for_status.return_value = None
-                    # Make it a proper context manager
-                    mock_streaming_response.__enter__ = Mock(
-                        return_value=mock_streaming_response
-                    )
-                    mock_streaming_response.__exit__ = Mock(return_value=None)
-                    # Set up iter_content to return an iterator that yields test data then stops
-                    test_data = '{"data": "test"}\n'
-                    mock_streaming_response.iter_content = Mock(
-                        side_effect=lambda *args, **kw: iter([test_data])
-                    )
-                    # First call returns mock response, second call raises to prevent infinite reconnect loop
-                    from xdk.streaming import StreamError, StreamErrorType
-                    mock_session.post.side_effect = [
-                        mock_streaming_response,
-                        StreamError(
-                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
-                        ),
-                    ]
-                    # Pass stream_config with max_retries=0 to exit quickly on error
-                    from xdk.streaming import StreamConfig
-                    kwargs["stream_config"] = StreamConfig(max_retries=0)
-                result = method(**kwargs)
-                # Check if result is a generator (streaming or paginated)
-                is_generator = isinstance(result, types.GeneratorType)
-                is_streaming = has_stream_config_param and is_generator
-                if is_generator:
-                    # Consume the generator to trigger the HTTP request
-                    # For both streaming and paginated methods, request happens on iteration
-                    try:
-                        # Try to get first item - this will trigger the HTTP request
-                        next(result)
-                    except StopIteration:
-                        # Generator exhausted immediately - request was still made
-                        pass
-                    except (
-                        requests.exceptions.RequestException,
-                        json.JSONDecodeError,
-                        AttributeError,
-                        ValueError,
-                    ) as e:
-                        # These exceptions can occur during streaming/pagination
-                        pass
-                    except Exception as e:
-                        # Accept validation errors - we're testing request structure, not response parsing
-                        # Also accept streaming errors
-                        err_str = str(e).lower()
-                        err_type = type(e).__name__
-                        if (
-                            "validation" in err_str
-                            or "ValidationError" in err_type
-                            or "PydanticUserError" in err_type
-                            or "Max retries" in str(e)
-                            or "StreamError" in err_type
-                            or "not fully defined" in err_str
-                        ):
-                            pass
-                        else:
-                            raise
-                # Verify the request was made
-                if is_streaming:
-                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
-                    assert mock_session.post.call_count >= 1
-                else:
-                    mock_session.post.assert_called_once()
-                # Verify request structure
-                call_args = mock_session.post.call_args
-                # Check URL structure
-                called_url = (
-                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
-                )
-                expected_path = "/2/chat/conversations/{id}/join_requests/reject"
-                assert expected_path.replace("{", "").replace(
-                    "}", ""
-                ) in called_url or any(
-                    param in called_url for param in ["test_", "42"]
-                ), f"URL should contain path template elements: {called_url}"
-                # Verify response structure
-                if is_streaming:
-                    # For streaming, verify we got a generator
-                    assert isinstance(
-                        result, types.GeneratorType
-                    ), "Streaming method should return a generator"
-                else:
-                    # For regular operations, verify we got a result
-                    assert result is not None, "Method should return a result"
-            except Exception as e:
-                # Accept validation errors - we're testing request structure, not response parsing
-                err_str = str(e).lower()
-                err_type = type(e).__name__
-                if (
-                    "validation" in err_str
-                    or "ValidationError" in err_type
-                    or "PydanticUserError" in err_type
-                    or "not fully defined" in err_str
-                ):
-                    # Validation error is acceptable - request was made, just response parsing failed
-                    mock_session.post.assert_called_once()
-                else:
-                    pytest.fail(
-                        f"Contract test failed for reject_group_join_requests: {e}"
-                    )
-
-
-    def test_reject_group_join_requests_required_parameters(self):
-        """Test that reject_group_join_requests handles parameters correctly."""
-        method = getattr(self.chat_client, "reject_group_join_requests")
-        # Test with missing required parameters - mock the request to avoid network calls
-        with patch.object(self.client, "session") as mock_session:
-            # Mock a 400 response (typical for missing required parameters)
-            mock_response = Mock()
-            mock_response.status_code = 400
-            mock_response.json.return_value = {"error": "Missing required parameters"}
-            mock_response.raise_for_status.side_effect = Exception("Bad Request")
-            mock_session.post.return_value = mock_response
-            # Call without required parameters should either raise locally or via server response
-            # For generator methods (paginated), we need to iterate to trigger the exception
-            import types
-            with pytest.raises((TypeError, ValueError, Exception)):
-                result = method()
-                # Check if it's a generator (paginated method)
-                if isinstance(result, types.GeneratorType):
-                    # For generators, exception is raised when iterating
-                    next(result)
-
-
-    def test_reject_group_join_requests_response_structure(self):
-        """Test reject_group_join_requests response structure validation."""
-        with patch.object(self.client, "session") as mock_session:
-            # Create mock response from the OpenAPI response schema (minimal valid payload)
-            mock_response_data = json.loads(r"""{}""")
-            mock_response = Mock()
-            mock_response.status_code = 200
-            mock_response.json.return_value = mock_response_data
-            mock_response.content = b"binary_data"
-            mock_response.raise_for_status.return_value = None
-            mock_response.headers = {"content-type": "application/json"}
-            mock_session.post.return_value = mock_response
-            # Prepare minimal valid parameters
-            kwargs = {}
-            kwargs["id"] = "test_value"
-            # Add request body if required
-            from xdk.chat.models import RejectGroupJoinRequestsRequest
-            try:
-                RejectGroupJoinRequestsRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
-            try:
-                kwargs["body"] = RejectGroupJoinRequestsRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = RejectGroupJoinRequestsRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
-            # Call method and verify response structure
-            method = getattr(self.chat_client, "reject_group_join_requests")
-            import inspect
-            if "stream_config" in inspect.signature(method).parameters:
-                # Streaming operations yield from a live connection; response
-                # structure is validated by the streaming tests instead.
-                return
-            result = method(**kwargs)
-            # Verify response round-trips the spec-valid payload: every key in
-            # the mocked response must surface on the model (RootModel
-            # wrappers expose the payload via .root instead).
-            import types as _types
-            if isinstance(result, _types.GeneratorType):
-                # Paginated methods return generators; validate the first page.
-                _pages = list(result)
-                target = _pages[0] if _pages else None
-            else:
-                target = result.root if hasattr(result, "root") else result
-            if target is not None and isinstance(mock_response_data, dict):
-                for _key in mock_response_data:
-                    if isinstance(target, dict):
-                        assert _key in target, f"Response should have '{_key}' key"
-                    else:
-                        assert hasattr(
-                            target, _key
-                        ), f"Response should have '{_key}' field"
-            # Optional field - just check it doesn't cause errors if accessed
-            try:
-                getattr(result, "data", None)
-            except Exception as e:
-                pytest.fail(
-                    f"Accessing optional field 'data' should not cause errors: {e}"
-                )
-
-
-    def test_reject_group_join_requests_loopback_http_roundtrip(self):
-        """Execute reject_group_join_requests end-to-end over real TCP loopback HTTP."""
-        import types as _types
-        from examples.mock_x_api_server import MockResponse
-        from xdk.streaming import StreamConfig
-        self.loopback_server.reset()
-        full_mock_json = '{"data":{"rejected":true}}'
-        self.loopback_server.set_responder(
-            lambda _req: MockResponse.json(
-                200,
-                full_mock_json,
-            )
-        )
-        kwargs = {}
-        kwargs["id"] = "test_id"
-        from xdk.chat.models import RejectGroupJoinRequestsRequest
+        from xdk.chat.models import AddGroupAdminsRequest
         try:
-            RejectGroupJoinRequestsRequest.model_rebuild()
+            AddGroupAdminsRequest.model_rebuild()
         except Exception:
             pass
         req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
         try:
-            kwargs["body"] = RejectGroupJoinRequestsRequest.model_validate_json(
-                req_json_str
-            )
+            kwargs["body"] = AddGroupAdminsRequest.model_validate_json(req_json_str)
         except Exception:
-            kwargs["body"] = RejectGroupJoinRequestsRequest.model_construct(
+            kwargs["body"] = AddGroupAdminsRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "reject_group_join_requests")
+        method = getattr(self.loopback_chat_client, "add_group_admins")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_delete_messages_request_structure(self):
+        """Test delete_messages request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import DeleteMessagesRequest
+            try:
+                DeleteMessagesRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"delete_message_action":"delete_for_all","media_hash_keys":["test_value"],"sequence_ids":["test_value"]}'
+            try:
+                kwargs["body"] = DeleteMessagesRequest.model_validate_json(req_json_str)
+            except Exception:
+                kwargs["body"] = DeleteMessagesRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "delete_messages")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/messages/delete"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for delete_messages: {e}")
+
+
+    def test_delete_messages_required_parameters(self):
+        """Test that delete_messages handles parameters correctly."""
+        method = getattr(self.chat_client, "delete_messages")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_delete_messages_response_structure(self):
+        """Test delete_messages response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import DeleteMessagesRequest
+            try:
+                DeleteMessagesRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"delete_message_action":"delete_for_all","media_hash_keys":["test_value"],"sequence_ids":["test_value"]}'
+            try:
+                kwargs["body"] = DeleteMessagesRequest.model_validate_json(req_json_str)
+            except Exception:
+                kwargs["body"] = DeleteMessagesRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "delete_messages")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_delete_messages_loopback_http_roundtrip(self):
+        """Execute delete_messages end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"deleted":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import DeleteMessagesRequest
+        try:
+            DeleteMessagesRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"delete_message_action":"delete_for_all","media_hash_keys":["test_value"],"sequence_ids":["test_value"]}'
+        try:
+            kwargs["body"] = DeleteMessagesRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = DeleteMessagesRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "delete_messages")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -10920,6 +6243,293 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
+    def test_update_conversation_screen_capture_request_structure(self):
+        """Test update_conversation_screen_capture request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.put.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import UpdateConversationScreenCaptureRequest
+            try:
+                UpdateConversationScreenCaptureRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"blocking":true,"blocking_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"detection":true,"detection_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = (
+                    UpdateConversationScreenCaptureRequest.model_validate_json(
+                        req_json_str
+                    )
+                )
+            except Exception:
+                kwargs["body"] = UpdateConversationScreenCaptureRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "update_conversation_screen_capture")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.put.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.put.call_count >= 1
+                else:
+                    mock_session.put.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.put.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/screen_capture"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.put.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for update_conversation_screen_capture: {e}"
+                    )
+
+
+    def test_update_conversation_screen_capture_required_parameters(self):
+        """Test that update_conversation_screen_capture handles parameters correctly."""
+        method = getattr(self.chat_client, "update_conversation_screen_capture")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.put.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_update_conversation_screen_capture_response_structure(self):
+        """Test update_conversation_screen_capture response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.put.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import UpdateConversationScreenCaptureRequest
+            try:
+                UpdateConversationScreenCaptureRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"blocking":true,"blocking_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"detection":true,"detection_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = (
+                    UpdateConversationScreenCaptureRequest.model_validate_json(
+                        req_json_str
+                    )
+                )
+            except Exception:
+                kwargs["body"] = UpdateConversationScreenCaptureRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "update_conversation_screen_capture")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_update_conversation_screen_capture_loopback_http_roundtrip(self):
+        """Execute update_conversation_screen_capture end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"blocking":true,"detection":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import UpdateConversationScreenCaptureRequest
+        try:
+            UpdateConversationScreenCaptureRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"blocking":true,"blocking_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"detection":true,"detection_action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+        try:
+            kwargs["body"] = UpdateConversationScreenCaptureRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = UpdateConversationScreenCaptureRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(
+            self.loopback_chat_client, "update_conversation_screen_capture"
+        )
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "PUT"
+        assert recorded.first_header("authorization") is not None
+
+
     def test_delete_conversation_message_ttl_request_structure(self):
         """Test delete_conversation_message_ttl request structure."""
         # Mock the session to capture request details
@@ -11187,6 +6797,1563 @@ class TestChatContracts:
                 **json.loads(req_json_str)
             )
         method = getattr(self.loopback_chat_client, "delete_conversation_message_ttl")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_remove_group_admins_request_structure(self):
+        """Test remove_group_admins request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import RemoveGroupAdminsRequest
+            try:
+                RemoveGroupAdminsRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            try:
+                kwargs["body"] = RemoveGroupAdminsRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = RemoveGroupAdminsRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "remove_group_admins")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/admins/remove"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for remove_group_admins: {e}")
+
+
+    def test_remove_group_admins_required_parameters(self):
+        """Test that remove_group_admins handles parameters correctly."""
+        method = getattr(self.chat_client, "remove_group_admins")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_remove_group_admins_response_structure(self):
+        """Test remove_group_admins response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import RemoveGroupAdminsRequest
+            try:
+                RemoveGroupAdminsRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+            try:
+                kwargs["body"] = RemoveGroupAdminsRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = RemoveGroupAdminsRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "remove_group_admins")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_remove_group_admins_loopback_http_roundtrip(self):
+        """Execute remove_group_admins end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"removed":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import RemoveGroupAdminsRequest
+        try:
+            RemoveGroupAdminsRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"user_ids":["test_value"]}'
+        try:
+            kwargs["body"] = RemoveGroupAdminsRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = RemoveGroupAdminsRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "remove_group_admins")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_group_invite_request_structure(self):
+        """Test get_group_invite request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            kwargs["token"] = "test_token"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "get_group_invite")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/invites/{token}"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for get_group_invite: {e}")
+
+
+    def test_get_group_invite_required_parameters(self):
+        """Test that get_group_invite handles parameters correctly."""
+        method = getattr(self.chat_client, "get_group_invite")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.get.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_get_group_invite_response_structure(self):
+        """Test get_group_invite response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            kwargs["token"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "get_group_invite")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_get_group_invite_loopback_http_roundtrip(self):
+        """Execute get_group_invite end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"conversation_id":"test_value","expires_at":"test_value","group_avatar_url":"test_value","group_name":"test_value","invite_url":"test_value","join_state":"test_value","member_count":1,"token":"test_value","welcome_message":"test_value"}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        kwargs["token"] = "test_token"
+        method = getattr(self.loopback_chat_client, "get_group_invite")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_mark_conversation_unread_request_structure(self):
+        """Test mark_conversation_unread request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "mark_conversation_unread")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/unread"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for mark_conversation_unread: {e}"
+                    )
+
+
+    def test_mark_conversation_unread_required_parameters(self):
+        """Test that mark_conversation_unread handles parameters correctly."""
+        method = getattr(self.chat_client, "mark_conversation_unread")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_mark_conversation_unread_response_structure(self):
+        """Test mark_conversation_unread response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "mark_conversation_unread")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_mark_conversation_unread_loopback_http_roundtrip(self):
+        """Execute mark_conversation_unread end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"success":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_chat_client, "mark_conversation_unread")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_update_group_admin_settings_request_structure(self):
+        """Test update_group_admin_settings request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.put.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import UpdateGroupAdminSettingsRequest
+            try:
+                UpdateGroupAdminSettingsRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"add_member":true,"block_screen_capture":true,"edit_group_info":true,"edit_message_ttl":true,"send_message":true,"start_call":true}'
+            try:
+                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "update_group_admin_settings")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.put.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.put.call_count >= 1
+                else:
+                    mock_session.put.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.put.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/admin_settings"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.put.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for update_group_admin_settings: {e}"
+                    )
+
+
+    def test_update_group_admin_settings_required_parameters(self):
+        """Test that update_group_admin_settings handles parameters correctly."""
+        method = getattr(self.chat_client, "update_group_admin_settings")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.put.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_update_group_admin_settings_response_structure(self):
+        """Test update_group_admin_settings response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.put.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import UpdateGroupAdminSettingsRequest
+            try:
+                UpdateGroupAdminSettingsRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"add_member":true,"block_screen_capture":true,"edit_group_info":true,"edit_message_ttl":true,"send_message":true,"start_call":true}'
+            try:
+                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = UpdateGroupAdminSettingsRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "update_group_admin_settings")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_update_group_admin_settings_loopback_http_roundtrip(self):
+        """Execute update_group_admin_settings end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"updated":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import UpdateGroupAdminSettingsRequest
+        try:
+            UpdateGroupAdminSettingsRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"add_member":true,"block_screen_capture":true,"edit_group_info":true,"edit_message_ttl":true,"send_message":true,"start_call":true}'
+        try:
+            kwargs["body"] = UpdateGroupAdminSettingsRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = UpdateGroupAdminSettingsRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "update_group_admin_settings")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "PUT"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_group_admin_requests_request_structure(self):
+        """Test get_group_admin_requests request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "get_group_admin_requests")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/admin_requests"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for get_group_admin_requests: {e}"
+                    )
+
+
+    def test_get_group_admin_requests_required_parameters(self):
+        """Test that get_group_admin_requests handles parameters correctly."""
+        method = getattr(self.chat_client, "get_group_admin_requests")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.get.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_get_group_admin_requests_response_structure(self):
+        """Test get_group_admin_requests response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "get_group_admin_requests")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_get_group_admin_requests_loopback_http_roundtrip(self):
+        """Execute get_group_admin_requests end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":[{"active_follower_count":1,"affiliation":{},"confirmed_email":"test_value","connection_status":["blocking"],"created_at":"2025-01-15T12:00:00.000Z","description":"test_value","entities":{},"id":"1234567890","is_identity_verified":true,"location":"test_value","most_recent_post_id":"test_value","name":"test_value","org_only":true,"parody":true,"pinned_post_id":"test_value","profile_banner_url":"test_value","profile_image_url":"test_value","protected":true,"public_metrics":{"followers_count":1,"following_count":1,"listed_count":1,"post_count":1},"receives_your_chat":"test_value","receives_your_dm":true,"subscriber_count":1,"subscribes_to_you":true,"subscription":{"subscribes_to_you":true},"subscription_type":"test_value","url":"test_value","username":"XDevelopers","verified":true,"verified_followers_count":1,"verified_type":"test_value","withheld":{}}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"result_count":1,"total_count":1}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_chat_client, "get_group_admin_requests")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_create_group_admin_request_request_structure(self):
+        """Test create_group_admin_request request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import CreateGroupAdminRequestRequest
+            try:
+                CreateGroupAdminRequestRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = CreateGroupAdminRequestRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = CreateGroupAdminRequestRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "create_group_admin_request")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/admin_requests"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for create_group_admin_request: {e}"
+                    )
+
+
+    def test_create_group_admin_request_required_parameters(self):
+        """Test that create_group_admin_request handles parameters correctly."""
+        method = getattr(self.chat_client, "create_group_admin_request")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_create_group_admin_request_response_structure(self):
+        """Test create_group_admin_request response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import CreateGroupAdminRequestRequest
+            try:
+                CreateGroupAdminRequestRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = CreateGroupAdminRequestRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = CreateGroupAdminRequestRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "create_group_admin_request")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_create_group_admin_request_loopback_http_roundtrip(self):
+        """Execute create_group_admin_request end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"requested":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import CreateGroupAdminRequestRequest
+        try:
+            CreateGroupAdminRequestRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+        try:
+            kwargs["body"] = CreateGroupAdminRequestRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = CreateGroupAdminRequestRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "create_group_admin_request")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -11996,8 +9163,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_media_upload_finalize_request_structure(self):
-        """Test media_upload_finalize request structure."""
+    def test_enable_group_invite_request_structure(self):
+        """Test enable_group_invite request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -12012,23 +9179,23 @@ class TestChatContracts:
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.chat.models import MediaUploadFinalizeRequest
+            from xdk.chat.models import EnableGroupInviteRequest
             try:
-                MediaUploadFinalizeRequest.model_rebuild()
+                EnableGroupInviteRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"conversation_id":"test_value","media_hash_key":"test_value","message_id":"test_value","num_parts":"test_value","ttl_msec":"test_value"}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"affiliate_user_id":"test_value","decrypted_avatar_url":"test_value","decrypted_title":"test_value","invite_url":"test_value","validity_duration_msec":"test_value","validity_expiry_timestamp_msec":"test_value","welcome_message":"test_value"}'
             try:
-                kwargs["body"] = MediaUploadFinalizeRequest.model_validate_json(
+                kwargs["body"] = EnableGroupInviteRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = MediaUploadFinalizeRequest.model_construct(
+                kwargs["body"] = EnableGroupInviteRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call the method
             try:
-                method = getattr(self.chat_client, "media_upload_finalize")
+                method = getattr(self.chat_client, "enable_group_invite")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -12109,7 +9276,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/media/upload/{id}/finalize"
+                expected_path = "/2/chat/conversations/{id}/invite"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -12137,12 +9304,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for media_upload_finalize: {e}")
+                    pytest.fail(f"Contract test failed for enable_group_invite: {e}")
 
 
-    def test_media_upload_finalize_required_parameters(self):
-        """Test that media_upload_finalize handles parameters correctly."""
-        method = getattr(self.chat_client, "media_upload_finalize")
+    def test_enable_group_invite_required_parameters(self):
+        """Test that enable_group_invite handles parameters correctly."""
+        method = getattr(self.chat_client, "enable_group_invite")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -12162,8 +9329,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_media_upload_finalize_response_structure(self):
-        """Test media_upload_finalize response structure validation."""
+    def test_enable_group_invite_response_structure(self):
+        """Test enable_group_invite response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -12178,22 +9345,22 @@ class TestChatContracts:
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import MediaUploadFinalizeRequest
+            from xdk.chat.models import EnableGroupInviteRequest
             try:
-                MediaUploadFinalizeRequest.model_rebuild()
+                EnableGroupInviteRequest.model_rebuild()
             except Exception:
                 pass
-            req_json_str = '{"conversation_id":"test_value","media_hash_key":"test_value","message_id":"test_value","num_parts":"test_value","ttl_msec":"test_value"}'
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"affiliate_user_id":"test_value","decrypted_avatar_url":"test_value","decrypted_title":"test_value","invite_url":"test_value","validity_duration_msec":"test_value","validity_expiry_timestamp_msec":"test_value","welcome_message":"test_value"}'
             try:
-                kwargs["body"] = MediaUploadFinalizeRequest.model_validate_json(
+                kwargs["body"] = EnableGroupInviteRequest.model_validate_json(
                     req_json_str
                 )
             except Exception:
-                kwargs["body"] = MediaUploadFinalizeRequest.model_construct(
+                kwargs["body"] = EnableGroupInviteRequest.model_construct(
                     **json.loads(req_json_str)
                 )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "media_upload_finalize")
+            method = getattr(self.chat_client, "enable_group_invite")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -12227,13 +9394,13 @@ class TestChatContracts:
                 )
 
 
-    def test_media_upload_finalize_loopback_http_roundtrip(self):
-        """Execute media_upload_finalize end-to-end over real TCP loopback HTTP."""
+    def test_enable_group_invite_loopback_http_roundtrip(self):
+        """Execute enable_group_invite end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"success":true}}'
+        full_mock_json = '{"data":{"conversation_id":"test_value","expires_at":"test_value","group_avatar_url":"test_value","group_name":"test_value","invite_url":"test_value","token":"test_value","welcome_message":"test_value"}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -12242,21 +9409,19 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.chat.models import MediaUploadFinalizeRequest
+        from xdk.chat.models import EnableGroupInviteRequest
         try:
-            MediaUploadFinalizeRequest.model_rebuild()
+            EnableGroupInviteRequest.model_rebuild()
         except Exception:
             pass
-        req_json_str = '{"conversation_id":"test_value","media_hash_key":"test_value","message_id":"test_value","num_parts":"test_value","ttl_msec":"test_value"}'
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"affiliate_user_id":"test_value","decrypted_avatar_url":"test_value","decrypted_title":"test_value","invite_url":"test_value","validity_duration_msec":"test_value","validity_expiry_timestamp_msec":"test_value","welcome_message":"test_value"}'
         try:
-            kwargs["body"] = MediaUploadFinalizeRequest.model_validate_json(
-                req_json_str
-            )
+            kwargs["body"] = EnableGroupInviteRequest.model_validate_json(req_json_str)
         except Exception:
-            kwargs["body"] = MediaUploadFinalizeRequest.model_construct(
+            kwargs["body"] = EnableGroupInviteRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "media_upload_finalize")
+        method = getattr(self.loopback_chat_client, "enable_group_invite")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -12275,8 +9440,285 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_get_conversation_events_request_structure(self):
-        """Test get_conversation_events request structure."""
+    def test_media_upload_append_request_structure(self):
+        """Test media_upload_append request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import MediaUploadAppendRequest
+            try:
+                MediaUploadAppendRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"conversation_id":"test_value","media":"test_value","media_hash_key":"test_value","segment_index":1}'
+            try:
+                kwargs["body"] = MediaUploadAppendRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = MediaUploadAppendRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "media_upload_append")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/media/upload/{id}/append"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for media_upload_append: {e}")
+
+
+    def test_media_upload_append_required_parameters(self):
+        """Test that media_upload_append handles parameters correctly."""
+        method = getattr(self.chat_client, "media_upload_append")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_media_upload_append_response_structure(self):
+        """Test media_upload_append response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import MediaUploadAppendRequest
+            try:
+                MediaUploadAppendRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"conversation_id":"test_value","media":"test_value","media_hash_key":"test_value","segment_index":1}'
+            try:
+                kwargs["body"] = MediaUploadAppendRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = MediaUploadAppendRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "media_upload_append")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_media_upload_append_loopback_http_roundtrip(self):
+        """Execute media_upload_append end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"expires_at":1}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import MediaUploadAppendRequest
+        try:
+            MediaUploadAppendRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"conversation_id":"test_value","media":"test_value","media_hash_key":"test_value","segment_index":1}'
+        try:
+            kwargs["body"] = MediaUploadAppendRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = MediaUploadAppendRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "media_upload_append")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_conversation_pinned_messages_request_structure(self):
+        """Test get_conversation_pinned_messages request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -12293,7 +9735,7 @@ class TestChatContracts:
             # Add request body if required
             # Call the method
             try:
-                method = getattr(self.chat_client, "get_conversation_events")
+                method = getattr(self.chat_client, "get_conversation_pinned_messages")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -12374,7 +9816,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/events"
+                expected_path = "/2/chat/conversations/{id}/pinned_messages"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -12403,13 +9845,13 @@ class TestChatContracts:
                     mock_session.get.assert_called_once()
                 else:
                     pytest.fail(
-                        f"Contract test failed for get_conversation_events: {e}"
+                        f"Contract test failed for get_conversation_pinned_messages: {e}"
                     )
 
 
-    def test_get_conversation_events_required_parameters(self):
-        """Test that get_conversation_events handles parameters correctly."""
-        method = getattr(self.chat_client, "get_conversation_events")
+    def test_get_conversation_pinned_messages_required_parameters(self):
+        """Test that get_conversation_pinned_messages handles parameters correctly."""
+        method = getattr(self.chat_client, "get_conversation_pinned_messages")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -12429,8 +9871,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_get_conversation_events_response_structure(self):
-        """Test get_conversation_events response structure validation."""
+    def test_get_conversation_pinned_messages_response_structure(self):
+        """Test get_conversation_pinned_messages response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -12446,7 +9888,7 @@ class TestChatContracts:
             kwargs["id"] = "test_value"
             # Add request body if required
             # Call method and verify response structure
-            method = getattr(self.chat_client, "get_conversation_events")
+            method = getattr(self.chat_client, "get_conversation_pinned_messages")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -12480,13 +9922,15 @@ class TestChatContracts:
                 )
 
 
-    def test_get_conversation_events_loopback_http_roundtrip(self):
-        """Execute get_conversation_events end-to-end over real TCP loopback HTTP."""
+    def test_get_conversation_pinned_messages_loopback_http_roundtrip(self):
+        """Execute get_conversation_pinned_messages end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":[{"conversation_id":"test_value","conversation_key_version":"test_value","conversation_token":"test_value","created_at":"2025-01-15T12:00:00.000Z","encoded_event":"test_value","id":"1234567890","is_trusted":true,"message_event_signature":{},"previous_id":"test_value","sender_id":"test_value"}],"meta":{"conversation_key_events":["test_value"],"has_more":true,"result_count":1}}'
+        full_mock_json = (
+            '{"data":[{"encoded_event":"test_value"}],"meta":{"result_count":1}}'
+        )
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -12495,7 +9939,7 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        method = getattr(self.loopback_chat_client, "get_conversation_events")
+        method = getattr(self.loopback_chat_client, "get_conversation_pinned_messages")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)
@@ -12514,8 +9958,8 @@ class TestChatContracts:
         assert recorded.first_header("authorization") is not None
 
 
-    def test_delete_conversation_request_structure(self):
-        """Test delete_conversation request structure."""
+    def test_accept_message_request_request_structure(self):
+        """Test accept_message_request request structure."""
         # Mock the session to capture request details
         with patch.object(self.client, "session") as mock_session:
             mock_response = Mock()
@@ -12530,23 +9974,9 @@ class TestChatContracts:
             # Add required parameters
             kwargs["id"] = "test_id"
             # Add request body if required
-            from xdk.chat.models import DeleteConversationRequest
-            try:
-                DeleteConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = DeleteConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = DeleteConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
             # Call the method
             try:
-                method = getattr(self.chat_client, "delete_conversation")
+                method = getattr(self.chat_client, "accept_message_request")
                 # Check if this is a true streaming operation (has stream_config parameter)
                 import types
                 import inspect
@@ -12627,7 +10057,7 @@ class TestChatContracts:
                 called_url = (
                     call_args[0][0] if call_args[0] else call_args[1].get("url", "")
                 )
-                expected_path = "/2/chat/conversations/{id}/delete"
+                expected_path = "/2/chat/message_requests/{id}/accept"
                 assert expected_path.replace("{", "").replace(
                     "}", ""
                 ) in called_url or any(
@@ -12655,12 +10085,12 @@ class TestChatContracts:
                     # Validation error is acceptable - request was made, just response parsing failed
                     mock_session.post.assert_called_once()
                 else:
-                    pytest.fail(f"Contract test failed for delete_conversation: {e}")
+                    pytest.fail(f"Contract test failed for accept_message_request: {e}")
 
 
-    def test_delete_conversation_required_parameters(self):
-        """Test that delete_conversation handles parameters correctly."""
-        method = getattr(self.chat_client, "delete_conversation")
+    def test_accept_message_request_required_parameters(self):
+        """Test that accept_message_request handles parameters correctly."""
+        method = getattr(self.chat_client, "accept_message_request")
         # Test with missing required parameters - mock the request to avoid network calls
         with patch.object(self.client, "session") as mock_session:
             # Mock a 400 response (typical for missing required parameters)
@@ -12680,8 +10110,8 @@ class TestChatContracts:
                     next(result)
 
 
-    def test_delete_conversation_response_structure(self):
-        """Test delete_conversation response structure validation."""
+    def test_accept_message_request_response_structure(self):
+        """Test accept_message_request response structure validation."""
         with patch.object(self.client, "session") as mock_session:
             # Create mock response from the OpenAPI response schema (minimal valid payload)
             mock_response_data = json.loads(r"""{}""")
@@ -12696,22 +10126,8 @@ class TestChatContracts:
             kwargs = {}
             kwargs["id"] = "test_value"
             # Add request body if required
-            from xdk.chat.models import DeleteConversationRequest
-            try:
-                DeleteConversationRequest.model_rebuild()
-            except Exception:
-                pass
-            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
-            try:
-                kwargs["body"] = DeleteConversationRequest.model_validate_json(
-                    req_json_str
-                )
-            except Exception:
-                kwargs["body"] = DeleteConversationRequest.model_construct(
-                    **json.loads(req_json_str)
-                )
             # Call method and verify response structure
-            method = getattr(self.chat_client, "delete_conversation")
+            method = getattr(self.chat_client, "accept_message_request")
             import inspect
             if "stream_config" in inspect.signature(method).parameters:
                 # Streaming operations yield from a live connection; response
@@ -12745,13 +10161,13 @@ class TestChatContracts:
                 )
 
 
-    def test_delete_conversation_loopback_http_roundtrip(self):
-        """Execute delete_conversation end-to-end over real TCP loopback HTTP."""
+    def test_accept_message_request_loopback_http_roundtrip(self):
+        """Execute accept_message_request end-to-end over real TCP loopback HTTP."""
         import types as _types
         from examples.mock_x_api_server import MockResponse
         from xdk.streaming import StreamConfig
         self.loopback_server.reset()
-        full_mock_json = '{"data":{"deleted":true}}'
+        full_mock_json = '{"data":{"accepted":true}}'
         self.loopback_server.set_responder(
             lambda _req: MockResponse.json(
                 200,
@@ -12760,19 +10176,2603 @@ class TestChatContracts:
         )
         kwargs = {}
         kwargs["id"] = "test_id"
-        from xdk.chat.models import DeleteConversationRequest
+        method = getattr(self.loopback_chat_client, "accept_message_request")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_create_conversation_request_structure(self):
+        """Test create_conversation request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 201
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            # Add request body if required
+            from xdk.chat.models import CreateConversationRequest
+            try:
+                CreateConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","conversation_id":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"group_admins":["test_value"],"group_avatar_url":"test_value","group_description":"test_value","group_members":["test_value"],"group_name":"test_value","ttl_msec":"test_value"}'
+            try:
+                kwargs["body"] = CreateConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = CreateConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "create_conversation")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 201
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/group"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for create_conversation: {e}")
+
+
+    def test_create_conversation_required_parameters(self):
+        """Test that create_conversation handles parameters correctly."""
+        method = getattr(self.chat_client, "create_conversation")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_create_conversation_response_structure(self):
+        """Test create_conversation response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 201
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            # Add request body if required
+            from xdk.chat.models import CreateConversationRequest
+            try:
+                CreateConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","conversation_id":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"group_admins":["test_value"],"group_avatar_url":"test_value","group_description":"test_value","group_members":["test_value"],"group_name":"test_value","ttl_msec":"test_value"}'
+            try:
+                kwargs["body"] = CreateConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = CreateConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "create_conversation")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_create_conversation_loopback_http_roundtrip(self):
+        """Execute create_conversation end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"conversation_id":"test_value","conversation_key_change_sequence_id":"test_value"}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                201,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        from xdk.chat.models import CreateConversationRequest
         try:
-            DeleteConversationRequest.model_rebuild()
+            CreateConversationRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"base64_encoded_key_rotation":"test_value","conversation_id":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"group_admins":["test_value"],"group_avatar_url":"test_value","group_description":"test_value","group_members":["test_value"],"group_name":"test_value","ttl_msec":"test_value"}'
+        try:
+            kwargs["body"] = CreateConversationRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = CreateConversationRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "create_conversation")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_media_download_request_structure(self):
+        """Test media_download request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            kwargs["media_hash_key"] = "test_media_hash_key"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "media_download")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/media/{id}/{media_hash_key}"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for media_download: {e}")
+
+
+    def test_media_download_required_parameters(self):
+        """Test that media_download handles parameters correctly."""
+        method = getattr(self.chat_client, "media_download")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.get.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_media_download_response_structure(self):
+        """Test media_download response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            kwargs["media_hash_key"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "media_download")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+
+
+    def test_media_download_loopback_http_roundtrip(self):
+        """Execute media_download end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = "{}"
+        expected_binary = b"\x00\x01XDK\xff"
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.raw_bytes(
+                200,
+                "application/octet-stream",
+                expected_binary,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        kwargs["media_hash_key"] = "test_media_hash_key"
+        method = getattr(self.loopback_chat_client, "media_download")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert isinstance(result, bytes)
+            assert result == expected_binary
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_send_message_request_structure(self):
+        """Test send_message request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 201
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import SendMessageRequest
+            try:
+                SendMessageRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"content":{"message":{"text":"Hello from XDK!"},"reaction_add":{"emoji":"test_value","event_id":"test_value"},"reaction_remove":{"emoji":"test_value","event_id":"test_value"}},"conversation_token":"test_value","encoded_message_create_event":"test_value","encoded_message_event_signature":"test_value","message_id":"test_value","xdk_version":"test_value"}'
+            try:
+                kwargs["body"] = SendMessageRequest.model_validate_json(req_json_str)
+            except Exception:
+                kwargs["body"] = SendMessageRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "send_message")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 201
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/messages"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for send_message: {e}")
+
+
+    def test_send_message_required_parameters(self):
+        """Test that send_message handles parameters correctly."""
+        method = getattr(self.chat_client, "send_message")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_send_message_response_structure(self):
+        """Test send_message response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 201
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import SendMessageRequest
+            try:
+                SendMessageRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"content":{"message":{"text":"Hello from XDK!"},"reaction_add":{"emoji":"test_value","event_id":"test_value"},"reaction_remove":{"emoji":"test_value","event_id":"test_value"}},"conversation_token":"test_value","encoded_message_create_event":"test_value","encoded_message_event_signature":"test_value","message_id":"test_value","xdk_version":"test_value"}'
+            try:
+                kwargs["body"] = SendMessageRequest.model_validate_json(req_json_str)
+            except Exception:
+                kwargs["body"] = SendMessageRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "send_message")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_send_message_loopback_http_roundtrip(self):
+        """Execute send_message end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"encoded_message_event":"test_value","id":"1234567890","is_message_request":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                201,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import SendMessageRequest
+        try:
+            SendMessageRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"content":{"message":{"text":"Hello from XDK!"},"reaction_add":{"emoji":"test_value","event_id":"test_value"},"reaction_remove":{"emoji":"test_value","event_id":"test_value"}},"conversation_token":"test_value","encoded_message_create_event":"test_value","encoded_message_event_signature":"test_value","message_id":"test_value","xdk_version":"test_value"}'
+        try:
+            kwargs["body"] = SendMessageRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = SendMessageRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "send_message")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_conversations_request_structure(self):
+        """Test get_conversations request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "get_conversations")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for get_conversations: {e}")
+
+
+    def test_get_conversations_required_parameters(self):
+        """Test that get_conversations handles parameters correctly."""
+        method = getattr(self.chat_client, "get_conversations")
+        # No required parameters, method should be callable without args
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.content = b""
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            try:
+                method()
+            except Exception as e:
+                pytest.fail(f"Method with no required params should be callable: {e}")
+
+
+    def test_get_conversations_response_structure(self):
+        """Test get_conversations response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "get_conversations")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_get_conversations_loopback_http_roundtrip(self):
+        """Execute get_conversations end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":[{"admin_ids":["test_value"],"admin_settings":{},"created_at":"2025-01-15T12:00:00.000Z","group_avatar_url":"test_value","group_description":"test_value","group_description_key_version":"test_value","group_name":"test_value","id":"1234567890","invite":{"invite_url":"test_value"},"is_archived":true,"is_muted":true,"last_read_event_id":"test_value","member_ids":["test_value"],"message_ttl_ms":5000000000,"newest_event_id":"test_value","participant_ids":["test_value"],"pending_member_ids":["test_value"],"screen_capture_blocking_enabled":true,"screen_capture_detection_enabled":true,"type":"test_value","unread":true,"updated_at":"2025-01-15T12:00:00.000Z"}],"includes":{"calls":[{"id":"1234567890"}],"media":[{}],"places":[{"id":"1234567890","name":"test_value"}],"polls":[{"id":"1234567890"}],"posts":[{"id":"1234567890","text":"Hello from XDK!","username":"XDevelopers"}],"topics":[{"id":"1234567890","name":"test_value"}],"users":[{"id":"1234567890","name":"test_value","username":"XDevelopers"}]},"meta":{"has_message_requests":true,"has_more":true,"result_count":1}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        method = getattr(self.loopback_chat_client, "get_conversations")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_remove_group_members_request_structure(self):
+        """Test remove_group_members request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import RemoveGroupMembersRequest
+            try:
+                RemoveGroupMembersRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"group_key_rotation_data":{"base64_encoded_key_rotation":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","rotated_pmk_bundle":[{"message_sequence_id":"test_value"}]},"user_ids":["test_value"]}'
+            try:
+                kwargs["body"] = RemoveGroupMembersRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = RemoveGroupMembersRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "remove_group_members")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/members/remove"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for remove_group_members: {e}")
+
+
+    def test_remove_group_members_required_parameters(self):
+        """Test that remove_group_members handles parameters correctly."""
+        method = getattr(self.chat_client, "remove_group_members")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_remove_group_members_response_structure(self):
+        """Test remove_group_members response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import RemoveGroupMembersRequest
+            try:
+                RemoveGroupMembersRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"group_key_rotation_data":{"base64_encoded_key_rotation":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","rotated_pmk_bundle":[{"message_sequence_id":"test_value"}]},"user_ids":["test_value"]}'
+            try:
+                kwargs["body"] = RemoveGroupMembersRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = RemoveGroupMembersRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "remove_group_members")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_remove_group_members_loopback_http_roundtrip(self):
+        """Execute remove_group_members end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"removed":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import RemoveGroupMembersRequest
+        try:
+            RemoveGroupMembersRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"group_key_rotation_data":{"base64_encoded_key_rotation":"test_value","conversation_key_version":"test_value","conversation_participant_keys":[{"encrypted_conversation_key":"test_value","public_key_version":"test_value","user_id":"1234567890"}],"encrypted_avatar":"test_value","encrypted_description":"test_value","encrypted_title":"test_value","rotated_pmk_bundle":[{"message_sequence_id":"test_value"}]},"user_ids":["test_value"]}'
+        try:
+            kwargs["body"] = RemoveGroupMembersRequest.model_validate_json(req_json_str)
+        except Exception:
+            kwargs["body"] = RemoveGroupMembersRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "remove_group_members")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_unarchive_conversation_request_structure(self):
+        """Test unarchive_conversation request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import UnarchiveConversationRequest
+            try:
+                UnarchiveConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = UnarchiveConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = UnarchiveConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "unarchive_conversation")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/unarchive"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for unarchive_conversation: {e}")
+
+
+    def test_unarchive_conversation_required_parameters(self):
+        """Test that unarchive_conversation handles parameters correctly."""
+        method = getattr(self.chat_client, "unarchive_conversation")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_unarchive_conversation_response_structure(self):
+        """Test unarchive_conversation response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import UnarchiveConversationRequest
+            try:
+                UnarchiveConversationRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
+            try:
+                kwargs["body"] = UnarchiveConversationRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = UnarchiveConversationRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "unarchive_conversation")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_unarchive_conversation_loopback_http_roundtrip(self):
+        """Execute unarchive_conversation end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"archived":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import UnarchiveConversationRequest
+        try:
+            UnarchiveConversationRequest.model_rebuild()
         except Exception:
             pass
         req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}]}'
         try:
-            kwargs["body"] = DeleteConversationRequest.model_validate_json(req_json_str)
+            kwargs["body"] = UnarchiveConversationRequest.model_validate_json(
+                req_json_str
+            )
         except Exception:
-            kwargs["body"] = DeleteConversationRequest.model_construct(
+            kwargs["body"] = UnarchiveConversationRequest.model_construct(
                 **json.loads(req_json_str)
             )
-        method = getattr(self.loopback_chat_client, "delete_conversation")
+        method = getattr(self.loopback_chat_client, "unarchive_conversation")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_media_upload_initialize_request_structure(self):
+        """Test media_upload_initialize request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            # Add request body if required
+            from xdk.chat.models import MediaUploadInitializeRequest
+            try:
+                MediaUploadInitializeRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"conversation_id":"test_value","total_bytes":5000000000}'
+            try:
+                kwargs["body"] = MediaUploadInitializeRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = MediaUploadInitializeRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "media_upload_initialize")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/media/upload/initialize"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for media_upload_initialize: {e}"
+                    )
+
+
+    def test_media_upload_initialize_required_parameters(self):
+        """Test that media_upload_initialize handles parameters correctly."""
+        method = getattr(self.chat_client, "media_upload_initialize")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_media_upload_initialize_response_structure(self):
+        """Test media_upload_initialize response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            # Add request body if required
+            from xdk.chat.models import MediaUploadInitializeRequest
+            try:
+                MediaUploadInitializeRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"conversation_id":"test_value","total_bytes":5000000000}'
+            try:
+                kwargs["body"] = MediaUploadInitializeRequest.model_validate_json(
+                    req_json_str
+                )
+            except Exception:
+                kwargs["body"] = MediaUploadInitializeRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "media_upload_initialize")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_media_upload_initialize_loopback_http_roundtrip(self):
+        """Execute media_upload_initialize end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"conversation_id":"test_value","media_hash_key":"test_value","session_id":"test_value"}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        from xdk.chat.models import MediaUploadInitializeRequest
+        try:
+            MediaUploadInitializeRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"conversation_id":"test_value","total_bytes":5000000000}'
+        try:
+            kwargs["body"] = MediaUploadInitializeRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = MediaUploadInitializeRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "media_upload_initialize")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "POST"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_get_message_requests_request_structure(self):
+        """Test get_message_requests request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "get_message_requests")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.get.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.get.call_count >= 1
+                else:
+                    mock_session.get.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.get.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/message_requests"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.get.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for get_message_requests: {e}")
+
+
+    def test_get_message_requests_required_parameters(self):
+        """Test that get_message_requests handles parameters correctly."""
+        method = getattr(self.chat_client, "get_message_requests")
+        # No required parameters, method should be callable without args
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.content = b""
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            try:
+                method()
+            except Exception as e:
+                pytest.fail(f"Method with no required params should be callable: {e}")
+
+
+    def test_get_message_requests_response_structure(self):
+        """Test get_message_requests response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.get.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "get_message_requests")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_get_message_requests_loopback_http_roundtrip(self):
+        """Execute get_message_requests end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":[{"conversation_id":"test_value","conversation_key_events":["test_value"],"encoded_message_create_event":"test_value","has_more_events":true,"message_events":["test_value"],"sender_id":"test_value","sender_recently_modified_profile":true,"social_proof_user_ids":["test_value"]}],"meta":{"result_count":1,"total_count":1}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        method = getattr(self.loopback_chat_client, "get_message_requests")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "GET"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_update_conversation_message_ttl_request_structure(self):
+        """Test update_conversation_message_ttl request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.put.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            from xdk.chat.models import UpdateConversationMessageTtlRequest
+            try:
+                UpdateConversationMessageTtlRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"message_ttl_ms":"test_value"}'
+            try:
+                kwargs["body"] = (
+                    UpdateConversationMessageTtlRequest.model_validate_json(
+                        req_json_str
+                    )
+                )
+            except Exception:
+                kwargs["body"] = UpdateConversationMessageTtlRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "update_conversation_message_ttl")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.put.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.put.call_count >= 1
+                else:
+                    mock_session.put.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.put.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/message_ttl"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.put.assert_called_once()
+                else:
+                    pytest.fail(
+                        f"Contract test failed for update_conversation_message_ttl: {e}"
+                    )
+
+
+    def test_update_conversation_message_ttl_required_parameters(self):
+        """Test that update_conversation_message_ttl handles parameters correctly."""
+        method = getattr(self.chat_client, "update_conversation_message_ttl")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.put.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_update_conversation_message_ttl_response_structure(self):
+        """Test update_conversation_message_ttl response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.put.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            from xdk.chat.models import UpdateConversationMessageTtlRequest
+            try:
+                UpdateConversationMessageTtlRequest.model_rebuild()
+            except Exception:
+                pass
+            req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"message_ttl_ms":"test_value"}'
+            try:
+                kwargs["body"] = (
+                    UpdateConversationMessageTtlRequest.model_validate_json(
+                        req_json_str
+                    )
+                )
+            except Exception:
+                kwargs["body"] = UpdateConversationMessageTtlRequest.model_construct(
+                    **json.loads(req_json_str)
+                )
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "update_conversation_message_ttl")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_update_conversation_message_ttl_loopback_http_roundtrip(self):
+        """Execute update_conversation_message_ttl end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"updated":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        from xdk.chat.models import UpdateConversationMessageTtlRequest
+        try:
+            UpdateConversationMessageTtlRequest.model_rebuild()
+        except Exception:
+            pass
+        req_json_str = '{"action_signatures":[{"encoded_message_event_detail":"test_value","message_event_signature":{},"message_id":"test_value","signature_payload":"test_value"}],"message_ttl_ms":"test_value"}'
+        try:
+            kwargs["body"] = UpdateConversationMessageTtlRequest.model_validate_json(
+                req_json_str
+            )
+        except Exception:
+            kwargs["body"] = UpdateConversationMessageTtlRequest.model_construct(
+                **json.loads(req_json_str)
+            )
+        method = getattr(self.loopback_chat_client, "update_conversation_message_ttl")
+        result = method(**kwargs)
+        if isinstance(result, _types.GeneratorType):
+            first_item = next(result)
+            assert first_item is not None
+            if hasattr(first_item, "model_dump"):
+                dumped = first_item.model_dump()
+                assert isinstance(dumped, (dict, list))
+        else:
+            assert result is not None
+            if hasattr(result, "model_dump"):
+                dumped = result.model_dump()
+                assert isinstance(dumped, (dict, list))
+        recorded = self.loopback_server.last_request()
+        assert recorded is not None
+        assert recorded.method == "PUT"
+        assert recorded.first_header("authorization") is not None
+
+
+    def test_send_typing_indicator_request_structure(self):
+        """Test send_typing_indicator request structure."""
+        # Mock the session to capture request details
+        with patch.object(self.client, "session") as mock_session:
+            mock_response = Mock()
+            mock_response.status_code = 200
+            # Minimal spec-valid payload generated from the OpenAPI response schema
+            mock_response.json.return_value = json.loads(r"""{}""")
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare test parameters
+            kwargs = {}
+            # Add required parameters
+            kwargs["id"] = "test_id"
+            # Add request body if required
+            # Call the method
+            try:
+                method = getattr(self.chat_client, "send_typing_indicator")
+                # Check if this is a true streaming operation (has stream_config parameter)
+                import types
+                import inspect
+                sig = inspect.signature(method)
+                has_stream_config_param = "stream_config" in sig.parameters
+                # Set up streaming mock only for actual streaming operations
+                if has_stream_config_param:
+                    mock_streaming_response = Mock()
+                    mock_streaming_response.status_code = 200
+                    mock_streaming_response.raise_for_status.return_value = None
+                    # Make it a proper context manager
+                    mock_streaming_response.__enter__ = Mock(
+                        return_value=mock_streaming_response
+                    )
+                    mock_streaming_response.__exit__ = Mock(return_value=None)
+                    # Set up iter_content to return an iterator that yields test data then stops
+                    test_data = '{"data": "test"}\n'
+                    mock_streaming_response.iter_content = Mock(
+                        side_effect=lambda *args, **kw: iter([test_data])
+                    )
+                    # First call returns mock response, second call raises to prevent infinite reconnect loop
+                    from xdk.streaming import StreamError, StreamErrorType
+                    mock_session.post.side_effect = [
+                        mock_streaming_response,
+                        StreamError(
+                            "Test complete", StreamErrorType.AUTHENTICATION_ERROR
+                        ),
+                    ]
+                    # Pass stream_config with max_retries=0 to exit quickly on error
+                    from xdk.streaming import StreamConfig
+                    kwargs["stream_config"] = StreamConfig(max_retries=0)
+                result = method(**kwargs)
+                # Check if result is a generator (streaming or paginated)
+                is_generator = isinstance(result, types.GeneratorType)
+                is_streaming = has_stream_config_param and is_generator
+                if is_generator:
+                    # Consume the generator to trigger the HTTP request
+                    # For both streaming and paginated methods, request happens on iteration
+                    try:
+                        # Try to get first item - this will trigger the HTTP request
+                        next(result)
+                    except StopIteration:
+                        # Generator exhausted immediately - request was still made
+                        pass
+                    except (
+                        requests.exceptions.RequestException,
+                        json.JSONDecodeError,
+                        AttributeError,
+                        ValueError,
+                    ) as e:
+                        # These exceptions can occur during streaming/pagination
+                        pass
+                    except Exception as e:
+                        # Accept validation errors - we're testing request structure, not response parsing
+                        # Also accept streaming errors
+                        err_str = str(e).lower()
+                        err_type = type(e).__name__
+                        if (
+                            "validation" in err_str
+                            or "ValidationError" in err_type
+                            or "PydanticUserError" in err_type
+                            or "Max retries" in str(e)
+                            or "StreamError" in err_type
+                            or "not fully defined" in err_str
+                        ):
+                            pass
+                        else:
+                            raise
+                # Verify the request was made
+                if is_streaming:
+                    # Streaming methods may be called twice (first success, then error to stop reconnect loop)
+                    assert mock_session.post.call_count >= 1
+                else:
+                    mock_session.post.assert_called_once()
+                # Verify request structure
+                call_args = mock_session.post.call_args
+                # Check URL structure
+                called_url = (
+                    call_args[0][0] if call_args[0] else call_args[1].get("url", "")
+                )
+                expected_path = "/2/chat/conversations/{id}/typing"
+                assert expected_path.replace("{", "").replace(
+                    "}", ""
+                ) in called_url or any(
+                    param in called_url for param in ["test_", "42"]
+                ), f"URL should contain path template elements: {called_url}"
+                # Verify response structure
+                if is_streaming:
+                    # For streaming, verify we got a generator
+                    assert isinstance(
+                        result, types.GeneratorType
+                    ), "Streaming method should return a generator"
+                else:
+                    # For regular operations, verify we got a result
+                    assert result is not None, "Method should return a result"
+            except Exception as e:
+                # Accept validation errors - we're testing request structure, not response parsing
+                err_str = str(e).lower()
+                err_type = type(e).__name__
+                if (
+                    "validation" in err_str
+                    or "ValidationError" in err_type
+                    or "PydanticUserError" in err_type
+                    or "not fully defined" in err_str
+                ):
+                    # Validation error is acceptable - request was made, just response parsing failed
+                    mock_session.post.assert_called_once()
+                else:
+                    pytest.fail(f"Contract test failed for send_typing_indicator: {e}")
+
+
+    def test_send_typing_indicator_required_parameters(self):
+        """Test that send_typing_indicator handles parameters correctly."""
+        method = getattr(self.chat_client, "send_typing_indicator")
+        # Test with missing required parameters - mock the request to avoid network calls
+        with patch.object(self.client, "session") as mock_session:
+            # Mock a 400 response (typical for missing required parameters)
+            mock_response = Mock()
+            mock_response.status_code = 400
+            mock_response.json.return_value = {"error": "Missing required parameters"}
+            mock_response.raise_for_status.side_effect = Exception("Bad Request")
+            mock_session.post.return_value = mock_response
+            # Call without required parameters should either raise locally or via server response
+            # For generator methods (paginated), we need to iterate to trigger the exception
+            import types
+            with pytest.raises((TypeError, ValueError, Exception)):
+                result = method()
+                # Check if it's a generator (paginated method)
+                if isinstance(result, types.GeneratorType):
+                    # For generators, exception is raised when iterating
+                    next(result)
+
+
+    def test_send_typing_indicator_response_structure(self):
+        """Test send_typing_indicator response structure validation."""
+        with patch.object(self.client, "session") as mock_session:
+            # Create mock response from the OpenAPI response schema (minimal valid payload)
+            mock_response_data = json.loads(r"""{}""")
+            mock_response = Mock()
+            mock_response.status_code = 200
+            mock_response.json.return_value = mock_response_data
+            mock_response.content = b"binary_data"
+            mock_response.raise_for_status.return_value = None
+            mock_response.headers = {"content-type": "application/json"}
+            mock_session.post.return_value = mock_response
+            # Prepare minimal valid parameters
+            kwargs = {}
+            kwargs["id"] = "test_value"
+            # Add request body if required
+            # Call method and verify response structure
+            method = getattr(self.chat_client, "send_typing_indicator")
+            import inspect
+            if "stream_config" in inspect.signature(method).parameters:
+                # Streaming operations yield from a live connection; response
+                # structure is validated by the streaming tests instead.
+                return
+            result = method(**kwargs)
+            # Verify response round-trips the spec-valid payload: every key in
+            # the mocked response must surface on the model (RootModel
+            # wrappers expose the payload via .root instead).
+            import types as _types
+            if isinstance(result, _types.GeneratorType):
+                # Paginated methods return generators; validate the first page.
+                _pages = list(result)
+                target = _pages[0] if _pages else None
+            else:
+                target = result.root if hasattr(result, "root") else result
+            if target is not None and isinstance(mock_response_data, dict):
+                for _key in mock_response_data:
+                    if isinstance(target, dict):
+                        assert _key in target, f"Response should have '{_key}' key"
+                    else:
+                        assert hasattr(
+                            target, _key
+                        ), f"Response should have '{_key}' field"
+            # Optional field - just check it doesn't cause errors if accessed
+            try:
+                getattr(result, "data", None)
+            except Exception as e:
+                pytest.fail(
+                    f"Accessing optional field 'data' should not cause errors: {e}"
+                )
+
+
+    def test_send_typing_indicator_loopback_http_roundtrip(self):
+        """Execute send_typing_indicator end-to-end over real TCP loopback HTTP."""
+        import types as _types
+        from examples.mock_x_api_server import MockResponse
+        from xdk.streaming import StreamConfig
+        self.loopback_server.reset()
+        full_mock_json = '{"data":{"success":true}}'
+        self.loopback_server.set_responder(
+            lambda _req: MockResponse.json(
+                200,
+                full_mock_json,
+            )
+        )
+        kwargs = {}
+        kwargs["id"] = "test_id"
+        method = getattr(self.loopback_chat_client, "send_typing_indicator")
         result = method(**kwargs)
         if isinstance(result, _types.GeneratorType):
             first_item = next(result)

@@ -43,448 +43,6 @@ class TestBroadcastsStructure:
         self.broadcasts_client = getattr(self.client, "broadcasts")
 
 
-    def test_go_live_scheduled_broadcast_exists(self):
-        """Test that go_live_scheduled_broadcast method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "go_live_scheduled_broadcast", None)
-        assert (
-            method is not None
-        ), f"Method go_live_scheduled_broadcast does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"go_live_scheduled_broadcast is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"go_live_scheduled_broadcast should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from go_live_scheduled_broadcast"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_go_live_scheduled_broadcast_return_annotation(self):
-        """Test that go_live_scheduled_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "go_live_scheduled_broadcast")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method go_live_scheduled_broadcast should have return type annotation"
-
-
-    def test_update_broadcast_state_exists(self):
-        """Test that update_broadcast_state method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "update_broadcast_state", None)
-        assert (
-            method is not None
-        ), f"Method update_broadcast_state does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"update_broadcast_state is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"update_broadcast_state should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from update_broadcast_state"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_update_broadcast_state_return_annotation(self):
-        """Test that update_broadcast_state has proper return type annotation."""
-        method = getattr(BroadcastsClient, "update_broadcast_state")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_broadcast_state should have return type annotation"
-
-
-    def test_list_user_exists(self):
-        """Test that list_user method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "list_user", None)
-        assert (
-            method is not None
-        ), f"Method list_user does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"list_user is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"list_user should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from list_user"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "pagination_token",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_list_user_return_annotation(self):
-        """Test that list_user has proper return type annotation."""
-        method = getattr(BroadcastsClient, "list_user")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method list_user should have return type annotation"
-
-
-    def test_create_user_broadcast_exists(self):
-        """Test that create_user_broadcast method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "create_user_broadcast", None)
-        assert (
-            method is not None
-        ), f"Method create_user_broadcast does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"create_user_broadcast is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"create_user_broadcast should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from create_user_broadcast"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_create_user_broadcast_return_annotation(self):
-        """Test that create_user_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "create_user_broadcast")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_user_broadcast should have return type annotation"
-
-
-    def test_get_chat_moderators_exists(self):
-        """Test that get_chat_moderators method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "get_chat_moderators", None)
-        assert (
-            method is not None
-        ), f"Method get_chat_moderators does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"get_chat_moderators is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_chat_moderators should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_chat_moderators"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_chat_moderators_return_annotation(self):
-        """Test that get_chat_moderators has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_chat_moderators")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_chat_moderators should have return type annotation"
-
-
-    def test_add_chat_moderator_exists(self):
-        """Test that add_chat_moderator method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "add_chat_moderator", None)
-        assert (
-            method is not None
-        ), f"Method add_chat_moderator does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"add_chat_moderator is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"add_chat_moderator should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from add_chat_moderator"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_add_chat_moderator_return_annotation(self):
-        """Test that add_chat_moderator has proper return type annotation."""
-        method = getattr(BroadcastsClient, "add_chat_moderator")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method add_chat_moderator should have return type annotation"
-
-
-    def test_unmute_chat_user_exists(self):
-        """Test that unmute_chat_user method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "unmute_chat_user", None)
-        assert (
-            method is not None
-        ), f"Method unmute_chat_user does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"unmute_chat_user is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"unmute_chat_user should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "user_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from unmute_chat_user"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "broadcast_id",
-            "host_id",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_unmute_chat_user_return_annotation(self):
-        """Test that unmute_chat_user has proper return type annotation."""
-        method = getattr(BroadcastsClient, "unmute_chat_user")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unmute_chat_user should have return type annotation"
-
-
-    def test_list_exists(self):
-        """Test that list method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "list", None)
-        assert method is not None, f"Method list does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"list is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"list should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from list"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "ids",
-            "max_results",
-            "pagination_token",
-            "broadcast_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_list_return_annotation(self):
-        """Test that list has proper return type annotation."""
-        method = getattr(BroadcastsClient, "list")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method list should have return type annotation"
-
-
-    def test_list_pagination_params(self):
-        """Test that list has pagination parameters."""
-        method = getattr(BroadcastsClient, "list")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method list should have pagination parameters"
-
-
-    def test_create_broadcast_exists(self):
-        """Test that create_broadcast method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "create_broadcast", None)
-        assert (
-            method is not None
-        ), f"Method create_broadcast does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"create_broadcast is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"create_broadcast should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from create_broadcast"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_create_broadcast_return_annotation(self):
-        """Test that create_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "create_broadcast")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_broadcast should have return type annotation"
-
-
     def test_delete_broadcast_chat_message_exists(self):
         """Test that delete_broadcast_chat_message method exists with correct signature."""
         # Check method exists
@@ -531,141 +89,6 @@ class TestBroadcastsStructure:
         assert (
             sig.return_annotation is not inspect.Signature.empty
         ), f"Method delete_broadcast_chat_message should have return type annotation"
-
-
-    def test_get_source_exists(self):
-        """Test that get_source method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "get_source", None)
-        assert (
-            method is not None
-        ), f"Method get_source does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"get_source is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_source should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_source"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_source_return_annotation(self):
-        """Test that get_source has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_source")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_source should have return type annotation"
-
-
-    def test_update_source_exists(self):
-        """Test that update_source method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "update_source", None)
-        assert (
-            method is not None
-        ), f"Method update_source does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"update_source is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"update_source should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from update_source"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_update_source_return_annotation(self):
-        """Test that update_source has proper return type annotation."""
-        method = getattr(BroadcastsClient, "update_source")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_source should have return type annotation"
-
-
-    def test_delete_source_exists(self):
-        """Test that delete_source method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "delete_source", None)
-        assert (
-            method is not None
-        ), f"Method delete_source does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"delete_source is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"delete_source should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_source"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_delete_source_return_annotation(self):
-        """Test that delete_source has proper return type annotation."""
-        method = getattr(BroadcastsClient, "delete_source")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_source should have return type annotation"
 
 
     def test_mute_broadcast_chat_user_exists(self):
@@ -715,34 +138,34 @@ class TestBroadcastsStructure:
         ), f"Method mute_broadcast_chat_user should have return type annotation"
 
 
-    def test_update_user_broadcast_state_exists(self):
-        """Test that update_user_broadcast_state method exists with correct signature."""
+    def test_unmute_broadcast_chat_user_exists(self):
+        """Test that unmute_broadcast_chat_user method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "update_user_broadcast_state", None)
+        method = getattr(BroadcastsClient, "unmute_broadcast_chat_user", None)
         assert (
             method is not None
-        ), f"Method update_user_broadcast_state does not exist on BroadcastsClient"
+        ), f"Method unmute_broadcast_chat_user does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"update_user_broadcast_state is not callable"
+        assert callable(method), f"unmute_broadcast_chat_user is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"update_user_broadcast_state should have at least 'self' parameter"
+        ), f"unmute_broadcast_chat_user should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
             "id",
-            "broadcast_id",
+            "user_id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from update_user_broadcast_state"
+            ), f"Required parameter '{required_param}' missing from unmute_broadcast_chat_user"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -753,108 +176,43 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_update_user_broadcast_state_return_annotation(self):
-        """Test that update_user_broadcast_state has proper return type annotation."""
-        method = getattr(BroadcastsClient, "update_user_broadcast_state")
+    def test_unmute_broadcast_chat_user_return_annotation(self):
+        """Test that unmute_broadcast_chat_user has proper return type annotation."""
+        method = getattr(BroadcastsClient, "unmute_broadcast_chat_user")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_user_broadcast_state should have return type annotation"
+        ), f"Method unmute_broadcast_chat_user should have return type annotation"
 
 
-    def test_list_scheduled_exists(self):
-        """Test that list_scheduled method exists with correct signature."""
+    def test_get_source_stream_key_exists(self):
+        """Test that get_source_stream_key method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "list_scheduled", None)
+        method = getattr(BroadcastsClient, "get_source_stream_key", None)
         assert (
             method is not None
-        ), f"Method list_scheduled does not exist on BroadcastsClient"
+        ), f"Method get_source_stream_key does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"list_scheduled is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"list_scheduled should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from list_scheduled"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "oldest_start_time",
-            "newest_start_time",
-            "pagination_token",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_list_scheduled_return_annotation(self):
-        """Test that list_scheduled has proper return type annotation."""
-        method = getattr(BroadcastsClient, "list_scheduled")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method list_scheduled should have return type annotation"
-
-
-    def test_list_scheduled_pagination_params(self):
-        """Test that list_scheduled has pagination parameters."""
-        method = getattr(BroadcastsClient, "list_scheduled")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method list_scheduled should have pagination parameters"
-
-
-    def test_create_scheduled_broadcast_exists(self):
-        """Test that create_scheduled_broadcast method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "create_scheduled_broadcast", None)
-        assert (
-            method is not None
-        ), f"Method create_scheduled_broadcast does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"create_scheduled_broadcast is not callable"
+        assert callable(method), f"get_source_stream_key is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"create_scheduled_broadcast should have at least 'self' parameter"
+        ), f"get_source_stream_key should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
-        required_params = []
+        required_params = [
+            "id",
+        ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from create_scheduled_broadcast"
+            ), f"Required parameter '{required_param}' missing from get_source_stream_key"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -865,14 +223,61 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_create_scheduled_broadcast_return_annotation(self):
-        """Test that create_scheduled_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "create_scheduled_broadcast")
+    def test_get_source_stream_key_return_annotation(self):
+        """Test that get_source_stream_key has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_source_stream_key")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_scheduled_broadcast should have return type annotation"
+        ), f"Method get_source_stream_key should have return type annotation"
+
+
+    def test_update_broadcast_state_exists(self):
+        """Test that update_broadcast_state method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "update_broadcast_state", None)
+        assert (
+            method is not None
+        ), f"Method update_broadcast_state does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"update_broadcast_state is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"update_broadcast_state should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from update_broadcast_state"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_update_broadcast_state_return_annotation(self):
+        """Test that update_broadcast_state has proper return type annotation."""
+        method = getattr(BroadcastsClient, "update_broadcast_state")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method update_broadcast_state should have return type annotation"
 
 
     def test_list_user_sources_exists(self):
@@ -969,80 +374,34 @@ class TestBroadcastsStructure:
         ), f"Method create_user_source should have return type annotation"
 
 
-    def test_get_broadcast_exists(self):
-        """Test that get_broadcast method exists with correct signature."""
+    def test_update_broadcast_cohost_exists(self):
+        """Test that update_broadcast_cohost method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "get_broadcast", None)
+        method = getattr(BroadcastsClient, "update_broadcast_cohost", None)
         assert (
             method is not None
-        ), f"Method get_broadcast does not exist on BroadcastsClient"
+        ), f"Method update_broadcast_cohost does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"get_broadcast is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_broadcast should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_broadcast"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "broadcast_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_broadcast_return_annotation(self):
-        """Test that get_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_broadcast")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_broadcast should have return type annotation"
-
-
-    def test_update_broadcast_exists(self):
-        """Test that update_broadcast method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "update_broadcast", None)
-        assert (
-            method is not None
-        ), f"Method update_broadcast does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"update_broadcast is not callable"
+        assert callable(method), f"update_broadcast_cohost is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"update_broadcast should have at least 'self' parameter"
+        ), f"update_broadcast_cohost should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
+            "user_id",
             "id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from update_broadcast"
+            ), f"Required parameter '{required_param}' missing from update_broadcast_cohost"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1053,43 +412,44 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_update_broadcast_return_annotation(self):
-        """Test that update_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "update_broadcast")
+    def test_update_broadcast_cohost_return_annotation(self):
+        """Test that update_broadcast_cohost has proper return type annotation."""
+        method = getattr(BroadcastsClient, "update_broadcast_cohost")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_broadcast should have return type annotation"
+        ), f"Method update_broadcast_cohost should have return type annotation"
 
 
-    def test_delete_broadcast_exists(self):
-        """Test that delete_broadcast method exists with correct signature."""
+    def test_remove_broadcast_cohost_exists(self):
+        """Test that remove_broadcast_cohost method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "delete_broadcast", None)
+        method = getattr(BroadcastsClient, "remove_broadcast_cohost", None)
         assert (
             method is not None
-        ), f"Method delete_broadcast does not exist on BroadcastsClient"
+        ), f"Method remove_broadcast_cohost does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"delete_broadcast is not callable"
+        assert callable(method), f"remove_broadcast_cohost is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"delete_broadcast should have at least 'self' parameter"
+        ), f"remove_broadcast_cohost should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
+            "user_id",
             "id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_broadcast"
+            ), f"Required parameter '{required_param}' missing from remove_broadcast_cohost"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1100,92 +460,43 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_delete_broadcast_return_annotation(self):
-        """Test that delete_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "delete_broadcast")
+    def test_remove_broadcast_cohost_return_annotation(self):
+        """Test that remove_broadcast_cohost has proper return type annotation."""
+        method = getattr(BroadcastsClient, "remove_broadcast_cohost")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_broadcast should have return type annotation"
+        ), f"Method remove_broadcast_cohost should have return type annotation"
 
 
-    def test_get_broadcast_cohosts_exists(self):
-        """Test that get_broadcast_cohosts method exists with correct signature."""
+    def test_remove_chat_moderator_exists(self):
+        """Test that remove_chat_moderator method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "get_broadcast_cohosts", None)
+        method = getattr(BroadcastsClient, "remove_chat_moderator", None)
         assert (
             method is not None
-        ), f"Method get_broadcast_cohosts does not exist on BroadcastsClient"
+        ), f"Method remove_chat_moderator does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"get_broadcast_cohosts is not callable"
+        assert callable(method), f"remove_chat_moderator is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_broadcast_cohosts should have at least 'self' parameter"
+        ), f"remove_chat_moderator should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
-            "id",
+            "user_id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_broadcast_cohosts"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "broadcast_cohost_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_broadcast_cohosts_return_annotation(self):
-        """Test that get_broadcast_cohosts has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_broadcast_cohosts")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_broadcast_cohosts should have return type annotation"
-
-
-    def test_invite_broadcast_cohost_exists(self):
-        """Test that invite_broadcast_cohost method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "invite_broadcast_cohost", None)
-        assert (
-            method is not None
-        ), f"Method invite_broadcast_cohost does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"invite_broadcast_cohost is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"invite_broadcast_cohost should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from invite_broadcast_cohost"
+            ), f"Required parameter '{required_param}' missing from remove_chat_moderator"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1196,32 +507,175 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_invite_broadcast_cohost_return_annotation(self):
-        """Test that invite_broadcast_cohost has proper return type annotation."""
-        method = getattr(BroadcastsClient, "invite_broadcast_cohost")
+    def test_remove_chat_moderator_return_annotation(self):
+        """Test that remove_chat_moderator has proper return type annotation."""
+        method = getattr(BroadcastsClient, "remove_chat_moderator")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method invite_broadcast_cohost should have return type annotation"
+        ), f"Method remove_chat_moderator should have return type annotation"
 
 
-    def test_get_chat_muted_users_exists(self):
-        """Test that get_chat_muted_users method exists with correct signature."""
+    def test_get_user_broadcast_exists(self):
+        """Test that get_user_broadcast method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "get_chat_muted_users", None)
+        method = getattr(BroadcastsClient, "get_user_broadcast", None)
         assert (
             method is not None
-        ), f"Method get_chat_muted_users does not exist on BroadcastsClient"
+        ), f"Method get_user_broadcast does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"get_chat_muted_users is not callable"
+        assert callable(method), f"get_user_broadcast is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_chat_muted_users should have at least 'self' parameter"
+        ), f"get_user_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "broadcast_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_user_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_user_broadcast_return_annotation(self):
+        """Test that get_user_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_user_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_user_broadcast should have return type annotation"
+
+
+    def test_delete_user_broadcast_exists(self):
+        """Test that delete_user_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "delete_user_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method delete_user_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"delete_user_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"delete_user_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "broadcast_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_user_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_user_broadcast_return_annotation(self):
+        """Test that delete_user_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "delete_user_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_user_broadcast should have return type annotation"
+
+
+    def test_go_live_scheduled_broadcast_exists(self):
+        """Test that go_live_scheduled_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "go_live_scheduled_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method go_live_scheduled_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"go_live_scheduled_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"go_live_scheduled_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from go_live_scheduled_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_go_live_scheduled_broadcast_return_annotation(self):
+        """Test that go_live_scheduled_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "go_live_scheduled_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method go_live_scheduled_broadcast should have return type annotation"
+
+
+    def test_list_live_categories_exists(self):
+        """Test that list_live_categories method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "list_live_categories", None)
+        assert (
+            method is not None
+        ), f"Method list_live_categories does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"list_live_categories is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"list_live_categories should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1230,75 +684,7 @@ class TestBroadcastsStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_chat_muted_users"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "broadcast_chat_mute_fields",
-            "expansions",
-            "user_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_chat_muted_users_return_annotation(self):
-        """Test that get_chat_muted_users has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_chat_muted_users")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_chat_muted_users should have return type annotation"
-
-
-    def test_get_chat_muted_users_pagination_params(self):
-        """Test that get_chat_muted_users has pagination parameters."""
-        method = getattr(BroadcastsClient, "get_chat_muted_users")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_chat_muted_users should have pagination parameters"
-
-
-    def test_mute_chat_user_exists(self):
-        """Test that mute_chat_user method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "mute_chat_user", None)
-        assert (
-            method is not None
-        ), f"Method mute_chat_user does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"mute_chat_user is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"mute_chat_user should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from mute_chat_user"
+            ), f"Required parameter '{required_param}' missing from list_live_categories"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1309,14 +695,14 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_mute_chat_user_return_annotation(self):
-        """Test that mute_chat_user has proper return type annotation."""
-        method = getattr(BroadcastsClient, "mute_chat_user")
+    def test_list_live_categories_return_annotation(self):
+        """Test that list_live_categories has proper return type annotation."""
+        method = getattr(BroadcastsClient, "list_live_categories")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method mute_chat_user should have return type annotation"
+        ), f"Method list_live_categories should have return type annotation"
 
 
     def test_get_broadcast_chat_exists(self):
@@ -1436,97 +822,6 @@ class TestBroadcastsStructure:
         assert (
             sig.return_annotation is not inspect.Signature.empty
         ), f"Method send_broadcast_chat should have return type annotation"
-
-
-    def test_unmute_broadcast_chat_user_exists(self):
-        """Test that unmute_broadcast_chat_user method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "unmute_broadcast_chat_user", None)
-        assert (
-            method is not None
-        ), f"Method unmute_broadcast_chat_user does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"unmute_broadcast_chat_user is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"unmute_broadcast_chat_user should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "user_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from unmute_broadcast_chat_user"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_unmute_broadcast_chat_user_return_annotation(self):
-        """Test that unmute_broadcast_chat_user has proper return type annotation."""
-        method = getattr(BroadcastsClient, "unmute_broadcast_chat_user")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unmute_broadcast_chat_user should have return type annotation"
-
-
-    def test_get_region_exists(self):
-        """Test that get_region method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "get_region", None)
-        assert (
-            method is not None
-        ), f"Method get_region does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"get_region is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_region should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_region"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_region_return_annotation(self):
-        """Test that get_region has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_region")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_region should have return type annotation"
 
 
     def test_get_scheduled_broadcast_exists(self):
@@ -1672,22 +967,20 @@ class TestBroadcastsStructure:
         ), f"Method delete_scheduled_broadcast should have return type annotation"
 
 
-    def test_get_source_stream_key_exists(self):
-        """Test that get_source_stream_key method exists with correct signature."""
+    def test_list_user_exists(self):
+        """Test that list_user method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "get_source_stream_key", None)
+        method = getattr(BroadcastsClient, "list_user", None)
         assert (
             method is not None
-        ), f"Method get_source_stream_key does not exist on BroadcastsClient"
+        ), f"Method list_user does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"get_source_stream_key is not callable"
+        assert callable(method), f"list_user is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_source_stream_key should have at least 'self' parameter"
+        assert len(params) >= 1, f"list_user should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -1698,9 +991,11 @@ class TestBroadcastsStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_source_stream_key"
+            ), f"Required parameter '{required_param}' missing from list_user"
         # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
+        optional_params = [
+            "pagination_token",
+        ]
         for optional_param in optional_params:
             if optional_param in params:
                 param_obj = sig.parameters[optional_param]
@@ -1709,44 +1004,43 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_source_stream_key_return_annotation(self):
-        """Test that get_source_stream_key has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_source_stream_key")
+    def test_list_user_return_annotation(self):
+        """Test that list_user has proper return type annotation."""
+        method = getattr(BroadcastsClient, "list_user")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_source_stream_key should have return type annotation"
+        ), f"Method list_user should have return type annotation"
 
 
-    def test_update_broadcast_cohost_exists(self):
-        """Test that update_broadcast_cohost method exists with correct signature."""
+    def test_create_user_broadcast_exists(self):
+        """Test that create_user_broadcast method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "update_broadcast_cohost", None)
+        method = getattr(BroadcastsClient, "create_user_broadcast", None)
         assert (
             method is not None
-        ), f"Method update_broadcast_cohost does not exist on BroadcastsClient"
+        ), f"Method create_user_broadcast does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"update_broadcast_cohost is not callable"
+        assert callable(method), f"create_user_broadcast is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"update_broadcast_cohost should have at least 'self' parameter"
+        ), f"create_user_broadcast should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
-            "user_id",
             "id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from update_broadcast_cohost"
+            ), f"Required parameter '{required_param}' missing from create_user_broadcast"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1757,46 +1051,44 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_update_broadcast_cohost_return_annotation(self):
-        """Test that update_broadcast_cohost has proper return type annotation."""
-        method = getattr(BroadcastsClient, "update_broadcast_cohost")
+    def test_create_user_broadcast_return_annotation(self):
+        """Test that create_user_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "create_user_broadcast")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method update_broadcast_cohost should have return type annotation"
+        ), f"Method create_user_broadcast should have return type annotation"
 
 
-    def test_remove_broadcast_cohost_exists(self):
-        """Test that remove_broadcast_cohost method exists with correct signature."""
+    def test_list_exists(self):
+        """Test that list method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "remove_broadcast_cohost", None)
-        assert (
-            method is not None
-        ), f"Method remove_broadcast_cohost does not exist on BroadcastsClient"
+        method = getattr(BroadcastsClient, "list", None)
+        assert method is not None, f"Method list does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"remove_broadcast_cohost is not callable"
+        assert callable(method), f"list is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"remove_broadcast_cohost should have at least 'self' parameter"
+        assert len(params) >= 1, f"list should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
-        required_params = [
-            "user_id",
-            "id",
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from list"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "ids",
+            "max_results",
+            "pagination_token",
+            "broadcast_fields",
         ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from remove_broadcast_cohost"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
         for optional_param in optional_params:
             if optional_param in params:
                 param_obj = sig.parameters[optional_param]
@@ -1805,174 +1097,60 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_remove_broadcast_cohost_return_annotation(self):
-        """Test that remove_broadcast_cohost has proper return type annotation."""
-        method = getattr(BroadcastsClient, "remove_broadcast_cohost")
+    def test_list_return_annotation(self):
+        """Test that list has proper return type annotation."""
+        method = getattr(BroadcastsClient, "list")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method remove_broadcast_cohost should have return type annotation"
+        ), f"Method list should have return type annotation"
 
 
-    def test_list_live_categories_exists(self):
-        """Test that list_live_categories method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "list_live_categories", None)
-        assert (
-            method is not None
-        ), f"Method list_live_categories does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"list_live_categories is not callable"
-        # Check method signature
+    def test_list_pagination_params(self):
+        """Test that list has pagination parameters."""
+        method = getattr(BroadcastsClient, "list")
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"list_live_categories should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from list_live_categories"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_list_live_categories_return_annotation(self):
-        """Test that list_live_categories has proper return type annotation."""
-        method = getattr(BroadcastsClient, "list_live_categories")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method list_live_categories should have return type annotation"
-
-
-    def test_list_sources_exists(self):
-        """Test that list_sources method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "list_sources", None)
-        assert (
-            method is not None
-        ), f"Method list_sources does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"list_sources is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"list_sources should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from list_sources"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_list_sources_return_annotation(self):
-        """Test that list_sources has proper return type annotation."""
-        method = getattr(BroadcastsClient, "list_sources")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method list_sources should have return type annotation"
-
-
-    def test_create_source_exists(self):
-        """Test that create_source method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "create_source", None)
-        assert (
-            method is not None
-        ), f"Method create_source does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"create_source is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"create_source should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from create_source"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_create_source_return_annotation(self):
-        """Test that create_source has proper return type annotation."""
-        method = getattr(BroadcastsClient, "create_source")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_source should have return type annotation"
-
-
-    def test_remove_chat_moderator_exists(self):
-        """Test that remove_chat_moderator method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "remove_chat_moderator", None)
-        assert (
-            method is not None
-        ), f"Method remove_chat_moderator does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"remove_chat_moderator is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"remove_chat_moderator should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "user_id",
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
         ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method list should have pagination parameters"
+
+
+    def test_create_broadcast_exists(self):
+        """Test that create_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "create_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method create_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"create_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"create_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from remove_chat_moderator"
+            ), f"Required parameter '{required_param}' missing from create_broadcast"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1983,32 +1161,32 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_remove_chat_moderator_return_annotation(self):
-        """Test that remove_chat_moderator has proper return type annotation."""
-        method = getattr(BroadcastsClient, "remove_chat_moderator")
+    def test_create_broadcast_return_annotation(self):
+        """Test that create_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "create_broadcast")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method remove_chat_moderator should have return type annotation"
+        ), f"Method create_broadcast should have return type annotation"
 
 
-    def test_get_user_broadcast_exists(self):
-        """Test that get_user_broadcast method exists with correct signature."""
+    def test_update_user_broadcast_state_exists(self):
+        """Test that update_user_broadcast_state method exists with correct signature."""
         # Check method exists
-        method = getattr(BroadcastsClient, "get_user_broadcast", None)
+        method = getattr(BroadcastsClient, "update_user_broadcast_state", None)
         assert (
             method is not None
-        ), f"Method get_user_broadcast does not exist on BroadcastsClient"
+        ), f"Method update_user_broadcast_state does not exist on BroadcastsClient"
         # Check method is callable
-        assert callable(method), f"get_user_broadcast is not callable"
+        assert callable(method), f"update_user_broadcast_state is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_user_broadcast should have at least 'self' parameter"
+        ), f"update_user_broadcast_state should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -2020,7 +1198,7 @@ class TestBroadcastsStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_user_broadcast"
+            ), f"Required parameter '{required_param}' missing from update_user_broadcast_state"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -2031,62 +1209,14 @@ class TestBroadcastsStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_user_broadcast_return_annotation(self):
-        """Test that get_user_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "get_user_broadcast")
+    def test_update_user_broadcast_state_return_annotation(self):
+        """Test that update_user_broadcast_state has proper return type annotation."""
+        method = getattr(BroadcastsClient, "update_user_broadcast_state")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_user_broadcast should have return type annotation"
-
-
-    def test_delete_user_broadcast_exists(self):
-        """Test that delete_user_broadcast method exists with correct signature."""
-        # Check method exists
-        method = getattr(BroadcastsClient, "delete_user_broadcast", None)
-        assert (
-            method is not None
-        ), f"Method delete_user_broadcast does not exist on BroadcastsClient"
-        # Check method is callable
-        assert callable(method), f"delete_user_broadcast is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"delete_user_broadcast should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "broadcast_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_user_broadcast"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_delete_user_broadcast_return_annotation(self):
-        """Test that delete_user_broadcast has proper return type annotation."""
-        method = getattr(BroadcastsClient, "delete_user_broadcast")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_user_broadcast should have return type annotation"
+        ), f"Method update_user_broadcast_state should have return type annotation"
 
 
     def test_get_user_source_exists(self):
@@ -2233,54 +1363,924 @@ class TestBroadcastsStructure:
         ), f"Method delete_user_source should have return type annotation"
 
 
+    def test_list_sources_exists(self):
+        """Test that list_sources method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "list_sources", None)
+        assert (
+            method is not None
+        ), f"Method list_sources does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"list_sources is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"list_sources should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from list_sources"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_list_sources_return_annotation(self):
+        """Test that list_sources has proper return type annotation."""
+        method = getattr(BroadcastsClient, "list_sources")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method list_sources should have return type annotation"
+
+
+    def test_create_source_exists(self):
+        """Test that create_source method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "create_source", None)
+        assert (
+            method is not None
+        ), f"Method create_source does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"create_source is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"create_source should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from create_source"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_create_source_return_annotation(self):
+        """Test that create_source has proper return type annotation."""
+        method = getattr(BroadcastsClient, "create_source")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method create_source should have return type annotation"
+
+
+    def test_get_region_exists(self):
+        """Test that get_region method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "get_region", None)
+        assert (
+            method is not None
+        ), f"Method get_region does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"get_region is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_region should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_region"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_region_return_annotation(self):
+        """Test that get_region has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_region")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_region should have return type annotation"
+
+
+    def test_get_broadcast_cohosts_exists(self):
+        """Test that get_broadcast_cohosts method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "get_broadcast_cohosts", None)
+        assert (
+            method is not None
+        ), f"Method get_broadcast_cohosts does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"get_broadcast_cohosts is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_broadcast_cohosts should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_broadcast_cohosts"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "broadcast_cohost_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_broadcast_cohosts_return_annotation(self):
+        """Test that get_broadcast_cohosts has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_broadcast_cohosts")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_broadcast_cohosts should have return type annotation"
+
+
+    def test_invite_broadcast_cohost_exists(self):
+        """Test that invite_broadcast_cohost method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "invite_broadcast_cohost", None)
+        assert (
+            method is not None
+        ), f"Method invite_broadcast_cohost does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"invite_broadcast_cohost is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"invite_broadcast_cohost should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from invite_broadcast_cohost"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_invite_broadcast_cohost_return_annotation(self):
+        """Test that invite_broadcast_cohost has proper return type annotation."""
+        method = getattr(BroadcastsClient, "invite_broadcast_cohost")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method invite_broadcast_cohost should have return type annotation"
+
+
+    def test_get_chat_moderators_exists(self):
+        """Test that get_chat_moderators method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "get_chat_moderators", None)
+        assert (
+            method is not None
+        ), f"Method get_chat_moderators does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"get_chat_moderators is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_chat_moderators should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_chat_moderators"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_chat_moderators_return_annotation(self):
+        """Test that get_chat_moderators has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_chat_moderators")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_chat_moderators should have return type annotation"
+
+
+    def test_add_chat_moderator_exists(self):
+        """Test that add_chat_moderator method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "add_chat_moderator", None)
+        assert (
+            method is not None
+        ), f"Method add_chat_moderator does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"add_chat_moderator is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"add_chat_moderator should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from add_chat_moderator"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_add_chat_moderator_return_annotation(self):
+        """Test that add_chat_moderator has proper return type annotation."""
+        method = getattr(BroadcastsClient, "add_chat_moderator")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method add_chat_moderator should have return type annotation"
+
+
+    def test_get_broadcast_exists(self):
+        """Test that get_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "get_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method get_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"get_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "broadcast_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_broadcast_return_annotation(self):
+        """Test that get_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_broadcast should have return type annotation"
+
+
+    def test_update_broadcast_exists(self):
+        """Test that update_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "update_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method update_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"update_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"update_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from update_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_update_broadcast_return_annotation(self):
+        """Test that update_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "update_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method update_broadcast should have return type annotation"
+
+
+    def test_delete_broadcast_exists(self):
+        """Test that delete_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "delete_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method delete_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"delete_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"delete_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_broadcast_return_annotation(self):
+        """Test that delete_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "delete_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_broadcast should have return type annotation"
+
+
+    def test_get_source_exists(self):
+        """Test that get_source method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "get_source", None)
+        assert (
+            method is not None
+        ), f"Method get_source does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"get_source is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_source should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_source"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_source_return_annotation(self):
+        """Test that get_source has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_source")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_source should have return type annotation"
+
+
+    def test_update_source_exists(self):
+        """Test that update_source method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "update_source", None)
+        assert (
+            method is not None
+        ), f"Method update_source does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"update_source is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"update_source should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from update_source"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_update_source_return_annotation(self):
+        """Test that update_source has proper return type annotation."""
+        method = getattr(BroadcastsClient, "update_source")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method update_source should have return type annotation"
+
+
+    def test_delete_source_exists(self):
+        """Test that delete_source method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "delete_source", None)
+        assert (
+            method is not None
+        ), f"Method delete_source does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"delete_source is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"delete_source should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_source"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_source_return_annotation(self):
+        """Test that delete_source has proper return type annotation."""
+        method = getattr(BroadcastsClient, "delete_source")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_source should have return type annotation"
+
+
+    def test_get_chat_muted_users_exists(self):
+        """Test that get_chat_muted_users method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "get_chat_muted_users", None)
+        assert (
+            method is not None
+        ), f"Method get_chat_muted_users does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"get_chat_muted_users is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_chat_muted_users should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_chat_muted_users"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "broadcast_chat_mute_fields",
+            "expansions",
+            "user_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_chat_muted_users_return_annotation(self):
+        """Test that get_chat_muted_users has proper return type annotation."""
+        method = getattr(BroadcastsClient, "get_chat_muted_users")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_chat_muted_users should have return type annotation"
+
+
+    def test_get_chat_muted_users_pagination_params(self):
+        """Test that get_chat_muted_users has pagination parameters."""
+        method = getattr(BroadcastsClient, "get_chat_muted_users")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_chat_muted_users should have pagination parameters"
+
+
+    def test_mute_chat_user_exists(self):
+        """Test that mute_chat_user method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "mute_chat_user", None)
+        assert (
+            method is not None
+        ), f"Method mute_chat_user does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"mute_chat_user is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"mute_chat_user should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from mute_chat_user"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_mute_chat_user_return_annotation(self):
+        """Test that mute_chat_user has proper return type annotation."""
+        method = getattr(BroadcastsClient, "mute_chat_user")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method mute_chat_user should have return type annotation"
+
+
+    def test_list_scheduled_exists(self):
+        """Test that list_scheduled method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "list_scheduled", None)
+        assert (
+            method is not None
+        ), f"Method list_scheduled does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"list_scheduled is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"list_scheduled should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from list_scheduled"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "oldest_start_time",
+            "newest_start_time",
+            "pagination_token",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_list_scheduled_return_annotation(self):
+        """Test that list_scheduled has proper return type annotation."""
+        method = getattr(BroadcastsClient, "list_scheduled")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method list_scheduled should have return type annotation"
+
+
+    def test_list_scheduled_pagination_params(self):
+        """Test that list_scheduled has pagination parameters."""
+        method = getattr(BroadcastsClient, "list_scheduled")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method list_scheduled should have pagination parameters"
+
+
+    def test_create_scheduled_broadcast_exists(self):
+        """Test that create_scheduled_broadcast method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "create_scheduled_broadcast", None)
+        assert (
+            method is not None
+        ), f"Method create_scheduled_broadcast does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"create_scheduled_broadcast is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"create_scheduled_broadcast should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from create_scheduled_broadcast"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_create_scheduled_broadcast_return_annotation(self):
+        """Test that create_scheduled_broadcast has proper return type annotation."""
+        method = getattr(BroadcastsClient, "create_scheduled_broadcast")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method create_scheduled_broadcast should have return type annotation"
+
+
+    def test_unmute_chat_user_exists(self):
+        """Test that unmute_chat_user method exists with correct signature."""
+        # Check method exists
+        method = getattr(BroadcastsClient, "unmute_chat_user", None)
+        assert (
+            method is not None
+        ), f"Method unmute_chat_user does not exist on BroadcastsClient"
+        # Check method is callable
+        assert callable(method), f"unmute_chat_user is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"unmute_chat_user should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "user_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unmute_chat_user"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "broadcast_id",
+            "host_id",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unmute_chat_user_return_annotation(self):
+        """Test that unmute_chat_user has proper return type annotation."""
+        method = getattr(BroadcastsClient, "unmute_chat_user")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unmute_chat_user should have return type annotation"
+
+
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
-            "go_live_scheduled_broadcast",
-            "update_broadcast_state",
-            "list_user",
-            "create_user_broadcast",
-            "get_chat_moderators",
-            "add_chat_moderator",
-            "unmute_chat_user",
-            "list",
-            "create_broadcast",
             "delete_broadcast_chat_message",
-            "get_source",
-            "update_source",
-            "delete_source",
             "mute_broadcast_chat_user",
-            "update_user_broadcast_state",
-            "list_scheduled",
-            "create_scheduled_broadcast",
+            "unmute_broadcast_chat_user",
+            "get_source_stream_key",
+            "update_broadcast_state",
             "list_user_sources",
             "create_user_source",
-            "get_broadcast",
-            "update_broadcast",
-            "delete_broadcast",
-            "get_broadcast_cohosts",
-            "invite_broadcast_cohost",
-            "get_chat_muted_users",
-            "mute_chat_user",
-            "get_broadcast_chat",
-            "send_broadcast_chat",
-            "unmute_broadcast_chat_user",
-            "get_region",
-            "get_scheduled_broadcast",
-            "update_scheduled_broadcast",
-            "delete_scheduled_broadcast",
-            "get_source_stream_key",
             "update_broadcast_cohost",
             "remove_broadcast_cohost",
-            "list_live_categories",
-            "list_sources",
-            "create_source",
             "remove_chat_moderator",
             "get_user_broadcast",
             "delete_user_broadcast",
+            "go_live_scheduled_broadcast",
+            "list_live_categories",
+            "get_broadcast_chat",
+            "send_broadcast_chat",
+            "get_scheduled_broadcast",
+            "update_scheduled_broadcast",
+            "delete_scheduled_broadcast",
+            "list_user",
+            "create_user_broadcast",
+            "list",
+            "create_broadcast",
+            "update_user_broadcast_state",
             "get_user_source",
             "update_user_source",
             "delete_user_source",
+            "list_sources",
+            "create_source",
+            "get_region",
+            "get_broadcast_cohosts",
+            "invite_broadcast_cohost",
+            "get_chat_moderators",
+            "add_chat_moderator",
+            "get_broadcast",
+            "update_broadcast",
+            "delete_broadcast",
+            "get_source",
+            "update_source",
+            "delete_source",
+            "get_chat_muted_users",
+            "mute_chat_user",
+            "list_scheduled",
+            "create_scheduled_broadcast",
+            "unmute_chat_user",
         ]
         for expected_method in expected_methods:
             assert hasattr(
