@@ -23,7 +23,7 @@ from .streaming import (
     StreamState,
 )
 
-__version__ = "0.18.3"
+__version__ = "0.19.0"
 __all__ = [
     "ApiError",
     "Client",

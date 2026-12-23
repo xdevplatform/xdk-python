@@ -43,6 +43,403 @@ class TestUsersStructure:
         self.users_client = getattr(self.client, "users")
 
 
+    def test_get_me_following_exists(self):
+        """Test that get_me_following method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_me_following", None)
+        assert (
+            method is not None
+        ), f"Method get_me_following does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_me_following is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_me_following should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_me_following"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_me_following_return_annotation(self):
+        """Test that get_me_following has proper return type annotation."""
+        method = getattr(UsersClient, "get_me_following")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_me_following should have return type annotation"
+
+
+    def test_get_me_following_pagination_params(self):
+        """Test that get_me_following has pagination parameters."""
+        method = getattr(UsersClient, "get_me_following")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_me_following should have pagination parameters"
+
+
+    def test_unfollow_list_exists(self):
+        """Test that unfollow_list method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "unfollow_list", None)
+        assert method is not None, f"Method unfollow_list does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"unfollow_list is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"unfollow_list should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "list_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unfollow_list"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unfollow_list_return_annotation(self):
+        """Test that unfollow_list has proper return type annotation."""
+        method = getattr(UsersClient, "unfollow_list")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unfollow_list should have return type annotation"
+
+
+    def test_get_public_keys_exists(self):
+        """Test that get_public_keys method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_public_keys", None)
+        assert (
+            method is not None
+        ), f"Method get_public_keys does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_public_keys is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_public_keys should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "ids",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_public_keys"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "public_key_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_public_keys_return_annotation(self):
+        """Test that get_public_keys has proper return type annotation."""
+        method = getattr(UsersClient, "get_public_keys")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_public_keys should have return type annotation"
+
+
+    def test_get_bookmark_folders_exists(self):
+        """Test that get_bookmark_folders method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_bookmark_folders", None)
+        assert (
+            method is not None
+        ), f"Method get_bookmark_folders does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_bookmark_folders is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_bookmark_folders should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_bookmark_folders"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_bookmark_folders_return_annotation(self):
+        """Test that get_bookmark_folders has proper return type annotation."""
+        method = getattr(UsersClient, "get_bookmark_folders")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_bookmark_folders should have return type annotation"
+
+
+    def test_get_bookmark_folders_pagination_params(self):
+        """Test that get_bookmark_folders has pagination parameters."""
+        method = getattr(UsersClient, "get_bookmark_folders")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_bookmark_folders should have pagination parameters"
+
+
+    def test_create_bookmark_folder_exists(self):
+        """Test that create_bookmark_folder method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "create_bookmark_folder", None)
+        assert (
+            method is not None
+        ), f"Method create_bookmark_folder does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"create_bookmark_folder is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"create_bookmark_folder should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from create_bookmark_folder"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_create_bookmark_folder_return_annotation(self):
+        """Test that create_bookmark_folder has proper return type annotation."""
+        method = getattr(UsersClient, "create_bookmark_folder")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method create_bookmark_folder should have return type annotation"
+
+
+    def test_delete_bookmark_exists(self):
+        """Test that delete_bookmark method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "delete_bookmark", None)
+        assert (
+            method is not None
+        ), f"Method delete_bookmark does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"delete_bookmark is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"delete_bookmark should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "tweet_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from delete_bookmark"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_delete_bookmark_return_annotation(self):
+        """Test that delete_bookmark has proper return type annotation."""
+        method = getattr(UsersClient, "delete_bookmark")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method delete_bookmark should have return type annotation"
+
+
+    def test_get_affiliates_exists(self):
+        """Test that get_affiliates method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_affiliates", None)
+        assert (
+            method is not None
+        ), f"Method get_affiliates does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_affiliates is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_affiliates should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_affiliates"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_affiliates_return_annotation(self):
+        """Test that get_affiliates has proper return type annotation."""
+        method = getattr(UsersClient, "get_affiliates")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_affiliates should have return type annotation"
+
+
+    def test_get_affiliates_pagination_params(self):
+        """Test that get_affiliates has pagination parameters."""
+        method = getattr(UsersClient, "get_affiliates")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_affiliates should have pagination parameters"
+
+
     def test_get_me_followers_exists(self):
         """Test that get_me_followers method exists with correct signature."""
         # Check method exists
@@ -113,6 +510,125 @@ class TestUsersStructure:
         ), f"Paginated method get_me_followers should have pagination parameters"
 
 
+    def test_get_owned_lists_exists(self):
+        """Test that get_owned_lists method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_owned_lists", None)
+        assert (
+            method is not None
+        ), f"Method get_owned_lists does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_owned_lists is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_owned_lists should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_owned_lists"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "list_fields",
+            "expansions",
+            "user_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_owned_lists_return_annotation(self):
+        """Test that get_owned_lists has proper return type annotation."""
+        method = getattr(UsersClient, "get_owned_lists")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_owned_lists should have return type annotation"
+
+
+    def test_get_owned_lists_pagination_params(self):
+        """Test that get_owned_lists has pagination parameters."""
+        method = getattr(UsersClient, "get_owned_lists")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_owned_lists should have pagination parameters"
+
+
+    def test_get_public_key_exists(self):
+        """Test that get_public_key method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_public_key", None)
+        assert (
+            method is not None
+        ), f"Method get_public_key does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_public_key is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_public_key should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_public_key"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "public_key_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_public_key_return_annotation(self):
+        """Test that get_public_key has proper return type annotation."""
+        method = getattr(UsersClient, "get_public_key")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_public_key should have return type annotation"
+
+
     def test_unpin_list_exists(self):
         """Test that unpin_list method exists with correct signature."""
         # Check method exists
@@ -155,6 +671,510 @@ class TestUsersStructure:
         assert (
             sig.return_annotation is not inspect.Signature.empty
         ), f"Method unpin_list should have return type annotation"
+
+
+    def test_block_dms_exists(self):
+        """Test that block_dms method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "block_dms", None)
+        assert method is not None, f"Method block_dms does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"block_dms is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"block_dms should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from block_dms"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_block_dms_return_annotation(self):
+        """Test that block_dms has proper return type annotation."""
+        method = getattr(UsersClient, "block_dms")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method block_dms should have return type annotation"
+
+
+    def test_get_blocking_exists(self):
+        """Test that get_blocking method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_blocking", None)
+        assert method is not None, f"Method get_blocking does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_blocking is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_blocking should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_blocking"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_blocking_return_annotation(self):
+        """Test that get_blocking has proper return type annotation."""
+        method = getattr(UsersClient, "get_blocking")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_blocking should have return type annotation"
+
+
+    def test_get_blocking_pagination_params(self):
+        """Test that get_blocking has pagination parameters."""
+        method = getattr(UsersClient, "get_blocking")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_blocking should have pagination parameters"
+
+
+    def test_id_block_exists(self):
+        """Test that id_block method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "id_block", None)
+        assert method is not None, f"Method id_block does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"id_block is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"id_block should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from id_block"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_id_block_return_annotation(self):
+        """Test that id_block has proper return type annotation."""
+        method = getattr(UsersClient, "id_block")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method id_block should have return type annotation"
+
+
+    def test_get_muting_exists(self):
+        """Test that get_muting method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_muting", None)
+        assert method is not None, f"Method get_muting does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_muting is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_muting should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_muting"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_muting_return_annotation(self):
+        """Test that get_muting has proper return type annotation."""
+        method = getattr(UsersClient, "get_muting")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_muting should have return type annotation"
+
+
+    def test_get_muting_pagination_params(self):
+        """Test that get_muting has pagination parameters."""
+        method = getattr(UsersClient, "get_muting")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_muting should have pagination parameters"
+
+
+    def test_mute_user_exists(self):
+        """Test that mute_user method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "mute_user", None)
+        assert method is not None, f"Method mute_user does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"mute_user is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"mute_user should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from mute_user"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_mute_user_return_annotation(self):
+        """Test that mute_user has proper return type annotation."""
+        method = getattr(UsersClient, "mute_user")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method mute_user should have return type annotation"
+
+
+    def test_unrepost_post_exists(self):
+        """Test that unrepost_post method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "unrepost_post", None)
+        assert method is not None, f"Method unrepost_post does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"unrepost_post is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"unrepost_post should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "source_tweet_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unrepost_post"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unrepost_post_return_annotation(self):
+        """Test that unrepost_post has proper return type annotation."""
+        method = getattr(UsersClient, "unrepost_post")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unrepost_post should have return type annotation"
+
+
+    def test_get_posts_exists(self):
+        """Test that get_posts method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_posts", None)
+        assert method is not None, f"Method get_posts does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_posts is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"get_posts should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_posts"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "start_time",
+            "end_time",
+            "since_id",
+            "until_id",
+            "exclude",
+            "post_fields",
+            "expansions",
+            "user_fields",
+            "media_fields",
+            "poll_fields",
+            "place_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_posts_return_annotation(self):
+        """Test that get_posts has proper return type annotation."""
+        method = getattr(UsersClient, "get_posts")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_posts should have return type annotation"
+
+
+    def test_get_posts_pagination_params(self):
+        """Test that get_posts has pagination parameters."""
+        method = getattr(UsersClient, "get_posts")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_posts should have pagination parameters"
+
+
+    def test_unmute_user_exists(self):
+        """Test that unmute_user method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "unmute_user", None)
+        assert method is not None, f"Method unmute_user does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"unmute_user is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"unmute_user should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "source_user_id",
+            "target_user_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from unmute_user"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_unmute_user_return_annotation(self):
+        """Test that unmute_user has proper return type annotation."""
+        method = getattr(UsersClient, "unmute_user")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method unmute_user should have return type annotation"
+
+
+    def test_get_liked_posts_exists(self):
+        """Test that get_liked_posts method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_liked_posts", None)
+        assert (
+            method is not None
+        ), f"Method get_liked_posts does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_liked_posts is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_liked_posts should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_liked_posts"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "post_fields",
+            "expansions",
+            "user_fields",
+            "media_fields",
+            "poll_fields",
+            "place_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_liked_posts_return_annotation(self):
+        """Test that get_liked_posts has proper return type annotation."""
+        method = getattr(UsersClient, "get_liked_posts")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_liked_posts should have return type annotation"
+
+
+    def test_get_liked_posts_pagination_params(self):
+        """Test that get_liked_posts has pagination parameters."""
+        method = getattr(UsersClient, "get_liked_posts")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_liked_posts should have pagination parameters"
 
 
     def test_get_timeline_exists(self):
@@ -233,35 +1253,35 @@ class TestUsersStructure:
         ), f"Paginated method get_timeline should have pagination parameters"
 
 
-    def test_get_affiliates_exists(self):
-        """Test that get_affiliates method exists with correct signature."""
+    def test_get_by_username_exists(self):
+        """Test that get_by_username method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "get_affiliates", None)
+        method = getattr(UsersClient, "get_by_username", None)
         assert (
             method is not None
-        ), f"Method get_affiliates does not exist on UsersClient"
+        ), f"Method get_by_username does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"get_affiliates is not callable"
+        assert callable(method), f"get_by_username is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_affiliates should have at least 'self' parameter"
+        assert (
+            len(params) >= 1
+        ), f"get_by_username should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
-            "id",
+            "username",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_affiliates"
+            ), f"Required parameter '{required_param}' missing from get_by_username"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
-            "max_results",
-            "pagination_token",
             "user_fields",
             "expansions",
             "post_fields",
@@ -274,33 +1294,14 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_affiliates_return_annotation(self):
-        """Test that get_affiliates has proper return type annotation."""
-        method = getattr(UsersClient, "get_affiliates")
+    def test_get_by_username_return_annotation(self):
+        """Test that get_by_username has proper return type annotation."""
+        method = getattr(UsersClient, "get_by_username")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_affiliates should have return type annotation"
-
-
-    def test_get_affiliates_pagination_params(self):
-        """Test that get_affiliates has pagination parameters."""
-        method = getattr(UsersClient, "get_affiliates")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_affiliates should have pagination parameters"
+        ), f"Method get_by_username should have return type annotation"
 
 
     def test_get_me_exists(self):
@@ -348,22 +1349,18 @@ class TestUsersStructure:
         ), f"Method get_me should have return type annotation"
 
 
-    def test_get_owned_lists_exists(self):
-        """Test that get_owned_lists method exists with correct signature."""
+    def test_repost_post_exists(self):
+        """Test that repost_post method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "get_owned_lists", None)
-        assert (
-            method is not None
-        ), f"Method get_owned_lists does not exist on UsersClient"
+        method = getattr(UsersClient, "repost_post", None)
+        assert method is not None, f"Method repost_post does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"get_owned_lists is not callable"
+        assert callable(method), f"repost_post is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_owned_lists should have at least 'self' parameter"
+        assert len(params) >= 1, f"repost_post should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -374,15 +1371,9 @@ class TestUsersStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_owned_lists"
+            ), f"Required parameter '{required_param}' missing from repost_post"
         # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "list_fields",
-            "expansions",
-            "user_fields",
-        ]
+        optional_params = []
         for optional_param in optional_params:
             if optional_param in params:
                 param_obj = sig.parameters[optional_param]
@@ -391,145 +1382,48 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_owned_lists_return_annotation(self):
-        """Test that get_owned_lists has proper return type annotation."""
-        method = getattr(UsersClient, "get_owned_lists")
+    def test_repost_post_return_annotation(self):
+        """Test that repost_post has proper return type annotation."""
+        method = getattr(UsersClient, "repost_post")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_owned_lists should have return type annotation"
+        ), f"Method repost_post should have return type annotation"
 
 
-    def test_get_owned_lists_pagination_params(self):
-        """Test that get_owned_lists has pagination parameters."""
-        method = getattr(UsersClient, "get_owned_lists")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_owned_lists should have pagination parameters"
-
-
-    def test_get_reposts_of_me_exists(self):
-        """Test that get_reposts_of_me method exists with correct signature."""
+    def test_get_by_usernames_exists(self):
+        """Test that get_by_usernames method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "get_reposts_of_me", None)
+        method = getattr(UsersClient, "get_by_usernames", None)
         assert (
             method is not None
-        ), f"Method get_reposts_of_me does not exist on UsersClient"
+        ), f"Method get_by_usernames does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"get_reposts_of_me is not callable"
+        assert callable(method), f"get_by_usernames is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
         assert (
             len(params) >= 1
-        ), f"get_reposts_of_me should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_reposts_of_me"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "post_fields",
-            "expansions",
-            "user_fields",
-            "media_fields",
-            "poll_fields",
-            "place_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_reposts_of_me_return_annotation(self):
-        """Test that get_reposts_of_me has proper return type annotation."""
-        method = getattr(UsersClient, "get_reposts_of_me")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_reposts_of_me should have return type annotation"
-
-
-    def test_get_reposts_of_me_pagination_params(self):
-        """Test that get_reposts_of_me has pagination parameters."""
-        method = getattr(UsersClient, "get_reposts_of_me")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_reposts_of_me should have pagination parameters"
-
-
-    def test_get_liked_posts_exists(self):
-        """Test that get_liked_posts method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_liked_posts", None)
-        assert (
-            method is not None
-        ), f"Method get_liked_posts does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_liked_posts is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_liked_posts should have at least 'self' parameter"
+        ), f"get_by_usernames should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
-            "id",
+            "usernames",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_liked_posts"
+            ), f"Required parameter '{required_param}' missing from get_by_usernames"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
-            "max_results",
-            "pagination_token",
-            "post_fields",
-            "expansions",
             "user_fields",
-            "media_fields",
-            "poll_fields",
-            "place_fields",
+            "expansions",
+            "post_fields",
         ]
         for optional_param in optional_params:
             if optional_param in params:
@@ -539,19 +1433,68 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_liked_posts_return_annotation(self):
-        """Test that get_liked_posts has proper return type annotation."""
-        method = getattr(UsersClient, "get_liked_posts")
+    def test_get_by_usernames_return_annotation(self):
+        """Test that get_by_usernames has proper return type annotation."""
+        method = getattr(UsersClient, "get_by_usernames")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_liked_posts should have return type annotation"
+        ), f"Method get_by_usernames should have return type annotation"
 
 
-    def test_get_liked_posts_pagination_params(self):
-        """Test that get_liked_posts has pagination parameters."""
-        method = getattr(UsersClient, "get_liked_posts")
+    def test_search_exists(self):
+        """Test that search method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "search", None)
+        assert method is not None, f"Method search does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"search is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"search should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "query",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from search"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "next_token",
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_search_return_annotation(self):
+        """Test that search has proper return type annotation."""
+        method = getattr(UsersClient, "search")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method search should have return type annotation"
+
+
+    def test_search_pagination_params(self):
+        """Test that search has pagination parameters."""
+        method = getattr(UsersClient, "search")
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have pagination-related parameters
@@ -565,7 +1508,7 @@ class TestUsersStructure:
         has_pagination_param = any(param in params for param in pagination_params)
         assert (
             has_pagination_param
-        ), f"Paginated method get_liked_posts should have pagination parameters"
+        ), f"Paginated method search should have pagination parameters"
 
 
     def test_unlike_post_exists(self):
@@ -684,20 +1627,18 @@ class TestUsersStructure:
         ), f"Paginated method get_list_memberships should have pagination parameters"
 
 
-    def test_get_public_key_exists(self):
-        """Test that get_public_key method exists with correct signature."""
+    def test_get_followers_exists(self):
+        """Test that get_followers method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "get_public_key", None)
-        assert (
-            method is not None
-        ), f"Method get_public_key does not exist on UsersClient"
+        method = getattr(UsersClient, "get_followers", None)
+        assert method is not None, f"Method get_followers does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"get_public_key is not callable"
+        assert callable(method), f"get_followers is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_public_key should have at least 'self' parameter"
+        assert len(params) >= 1, f"get_followers should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -708,10 +1649,14 @@ class TestUsersStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_public_key"
+            ), f"Required parameter '{required_param}' missing from get_followers"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
-            "public_key_fields",
+            "max_results",
+            "pagination_token",
+            "user_fields",
+            "expansions",
+            "post_fields",
         ]
         for optional_param in optional_params:
             if optional_param in params:
@@ -721,28 +1666,47 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_public_key_return_annotation(self):
-        """Test that get_public_key has proper return type annotation."""
-        method = getattr(UsersClient, "get_public_key")
+    def test_get_followers_return_annotation(self):
+        """Test that get_followers has proper return type annotation."""
+        method = getattr(UsersClient, "get_followers")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_public_key should have return type annotation"
+        ), f"Method get_followers should have return type annotation"
 
 
-    def test_get_posts_exists(self):
-        """Test that get_posts method exists with correct signature."""
+    def test_get_followers_pagination_params(self):
+        """Test that get_followers has pagination parameters."""
+        method = getattr(UsersClient, "get_followers")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_followers should have pagination parameters"
+
+
+    def test_get_mentions_exists(self):
+        """Test that get_mentions method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "get_posts", None)
-        assert method is not None, f"Method get_posts does not exist on UsersClient"
+        method = getattr(UsersClient, "get_mentions", None)
+        assert method is not None, f"Method get_mentions does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"get_posts is not callable"
+        assert callable(method), f"get_mentions is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_posts should have at least 'self' parameter"
+        assert len(params) >= 1, f"get_mentions should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
@@ -753,7 +1717,7 @@ class TestUsersStructure:
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from get_posts"
+            ), f"Required parameter '{required_param}' missing from get_mentions"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = [
             "max_results",
@@ -762,7 +1726,6 @@ class TestUsersStructure:
             "end_time",
             "since_id",
             "until_id",
-            "exclude",
             "post_fields",
             "expansions",
             "user_fields",
@@ -778,19 +1741,19 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_get_posts_return_annotation(self):
-        """Test that get_posts has proper return type annotation."""
-        method = getattr(UsersClient, "get_posts")
+    def test_get_mentions_return_annotation(self):
+        """Test that get_mentions has proper return type annotation."""
+        method = getattr(UsersClient, "get_mentions")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_posts should have return type annotation"
+        ), f"Method get_mentions should have return type annotation"
 
 
-    def test_get_posts_pagination_params(self):
-        """Test that get_posts has pagination parameters."""
-        method = getattr(UsersClient, "get_posts")
+    def test_get_mentions_pagination_params(self):
+        """Test that get_mentions has pagination parameters."""
+        method = getattr(UsersClient, "get_mentions")
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have pagination-related parameters
@@ -804,32 +1767,33 @@ class TestUsersStructure:
         has_pagination_param = any(param in params for param in pagination_params)
         assert (
             has_pagination_param
-        ), f"Paginated method get_posts should have pagination parameters"
+        ), f"Paginated method get_mentions should have pagination parameters"
 
 
-    def test_block_dms_exists(self):
-        """Test that block_dms method exists with correct signature."""
+    def test_id_unblock_exists(self):
+        """Test that id_unblock method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "block_dms", None)
-        assert method is not None, f"Method block_dms does not exist on UsersClient"
+        method = getattr(UsersClient, "id_unblock", None)
+        assert method is not None, f"Method id_unblock does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"block_dms is not callable"
+        assert callable(method), f"id_unblock is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"block_dms should have at least 'self' parameter"
+        assert len(params) >= 1, f"id_unblock should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
-            "id",
+            "source_user_id",
+            "target_user_id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from block_dms"
+            ), f"Required parameter '{required_param}' missing from id_unblock"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -840,63 +1804,14 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_block_dms_return_annotation(self):
-        """Test that block_dms has proper return type annotation."""
-        method = getattr(UsersClient, "block_dms")
+    def test_id_unblock_return_annotation(self):
+        """Test that id_unblock has proper return type annotation."""
+        method = getattr(UsersClient, "id_unblock")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method block_dms should have return type annotation"
-
-
-    def test_get_public_keys_exists(self):
-        """Test that get_public_keys method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_public_keys", None)
-        assert (
-            method is not None
-        ), f"Method get_public_keys does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_public_keys is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_public_keys should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "ids",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_public_keys"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "public_key_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_public_keys_return_annotation(self):
-        """Test that get_public_keys has proper return type annotation."""
-        method = getattr(UsersClient, "get_public_keys")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_public_keys should have return type annotation"
+        ), f"Method id_unblock should have return type annotation"
 
 
     def test_unfollow_user_exists(self):
@@ -943,34 +1858,76 @@ class TestUsersStructure:
         ), f"Method unfollow_user should have return type annotation"
 
 
-    def test_delete_bookmark_exists(self):
-        """Test that delete_bookmark method exists with correct signature."""
+    def test_get_by_id_exists(self):
+        """Test that get_by_id method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "delete_bookmark", None)
-        assert (
-            method is not None
-        ), f"Method delete_bookmark does not exist on UsersClient"
+        method = getattr(UsersClient, "get_by_id", None)
+        assert method is not None, f"Method get_by_id does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"delete_bookmark is not callable"
+        assert callable(method), f"get_by_id is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"delete_bookmark should have at least 'self' parameter"
+        assert len(params) >= 1, f"get_by_id should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
             "id",
-            "tweet_id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from delete_bookmark"
+            ), f"Required parameter '{required_param}' missing from get_by_id"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_by_id_return_annotation(self):
+        """Test that get_by_id has proper return type annotation."""
+        method = getattr(UsersClient, "get_by_id")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_by_id should have return type annotation"
+
+
+    def test_like_post_exists(self):
+        """Test that like_post method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "like_post", None)
+        assert method is not None, f"Method like_post does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"like_post is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"like_post should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from like_post"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -981,14 +1938,251 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_delete_bookmark_return_annotation(self):
-        """Test that delete_bookmark has proper return type annotation."""
-        method = getattr(UsersClient, "delete_bookmark")
+    def test_like_post_return_annotation(self):
+        """Test that like_post has proper return type annotation."""
+        method = getattr(UsersClient, "like_post")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method delete_bookmark should have return type annotation"
+        ), f"Method like_post should have return type annotation"
+
+
+    def test_get_pinned_lists_exists(self):
+        """Test that get_pinned_lists method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_pinned_lists", None)
+        assert (
+            method is not None
+        ), f"Method get_pinned_lists does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_pinned_lists is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_pinned_lists should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_pinned_lists"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "list_fields",
+            "expansions",
+            "user_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_pinned_lists_return_annotation(self):
+        """Test that get_pinned_lists has proper return type annotation."""
+        method = getattr(UsersClient, "get_pinned_lists")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_pinned_lists should have return type annotation"
+
+
+    def test_pin_list_exists(self):
+        """Test that pin_list method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "pin_list", None)
+        assert method is not None, f"Method pin_list does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"pin_list is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"pin_list should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from pin_list"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = []
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_pin_list_return_annotation(self):
+        """Test that pin_list has proper return type annotation."""
+        method = getattr(UsersClient, "pin_list")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method pin_list should have return type annotation"
+
+
+    def test_get_reposts_of_me_exists(self):
+        """Test that get_reposts_of_me method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_reposts_of_me", None)
+        assert (
+            method is not None
+        ), f"Method get_reposts_of_me does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_reposts_of_me is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_reposts_of_me should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = []
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_reposts_of_me"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "post_fields",
+            "expansions",
+            "user_fields",
+            "media_fields",
+            "poll_fields",
+            "place_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_reposts_of_me_return_annotation(self):
+        """Test that get_reposts_of_me has proper return type annotation."""
+        method = getattr(UsersClient, "get_reposts_of_me")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_reposts_of_me should have return type annotation"
+
+
+    def test_get_reposts_of_me_pagination_params(self):
+        """Test that get_reposts_of_me has pagination parameters."""
+        method = getattr(UsersClient, "get_reposts_of_me")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_reposts_of_me should have pagination parameters"
+
+
+    def test_get_bookmarks_by_folder_id_exists(self):
+        """Test that get_bookmarks_by_folder_id method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_bookmarks_by_folder_id", None)
+        assert (
+            method is not None
+        ), f"Method get_bookmarks_by_folder_id does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_bookmarks_by_folder_id is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_bookmarks_by_folder_id should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+            "folder_id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_bookmarks_by_folder_id"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_bookmarks_by_folder_id_return_annotation(self):
+        """Test that get_bookmarks_by_folder_id has proper return type annotation."""
+        method = getattr(UsersClient, "get_bookmarks_by_folder_id")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_bookmarks_by_folder_id should have return type annotation"
+
+
+    def test_get_bookmarks_by_folder_id_pagination_params(self):
+        """Test that get_bookmarks_by_folder_id has pagination parameters."""
+        method = getattr(UsersClient, "get_bookmarks_by_folder_id")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_bookmarks_by_folder_id should have pagination parameters"
 
 
     def test_unblock_dms_exists(self):
@@ -1034,30 +2228,148 @@ class TestUsersStructure:
         ), f"Method unblock_dms should have return type annotation"
 
 
-    def test_unrepost_post_exists(self):
-        """Test that unrepost_post method exists with correct signature."""
+    def test_get_by_ids_exists(self):
+        """Test that get_by_ids method exists with correct signature."""
         # Check method exists
-        method = getattr(UsersClient, "unrepost_post", None)
-        assert method is not None, f"Method unrepost_post does not exist on UsersClient"
+        method = getattr(UsersClient, "get_by_ids", None)
+        assert method is not None, f"Method get_by_ids does not exist on UsersClient"
         # Check method is callable
-        assert callable(method), f"unrepost_post is not callable"
+        assert callable(method), f"get_by_ids is not callable"
         # Check method signature
         sig = inspect.signature(method)
         params = list(sig.parameters.keys())
         # Should have 'self' as first parameter
-        assert len(params) >= 1, f"unrepost_post should have at least 'self' parameter"
+        assert len(params) >= 1, f"get_by_ids should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "ids",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from get_by_ids"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "user_fields",
+            "expansions",
+            "post_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_by_ids_return_annotation(self):
+        """Test that get_by_ids has proper return type annotation."""
+        method = getattr(UsersClient, "get_by_ids")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_by_ids should have return type annotation"
+
+
+    def test_get_followed_lists_exists(self):
+        """Test that get_followed_lists method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "get_followed_lists", None)
+        assert (
+            method is not None
+        ), f"Method get_followed_lists does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"get_followed_lists is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert (
+            len(params) >= 1
+        ), f"get_followed_lists should have at least 'self' parameter"
         assert (
             params[0] == "self"
         ), f"First parameter should be 'self', got '{params[0]}'"
         # Check required parameters exist (excluding 'self')
         required_params = [
             "id",
-            "source_tweet_id",
         ]
         for required_param in required_params:
             assert (
                 required_param in params
-            ), f"Required parameter '{required_param}' missing from unrepost_post"
+            ), f"Required parameter '{required_param}' missing from get_followed_lists"
+        # Check optional parameters have defaults (excluding 'self')
+        optional_params = [
+            "max_results",
+            "pagination_token",
+            "list_fields",
+            "expansions",
+            "user_fields",
+        ]
+        for optional_param in optional_params:
+            if optional_param in params:
+                param_obj = sig.parameters[optional_param]
+                assert (
+                    param_obj.default is not inspect.Parameter.empty
+                ), f"Optional parameter '{optional_param}' should have a default value"
+
+
+    def test_get_followed_lists_return_annotation(self):
+        """Test that get_followed_lists has proper return type annotation."""
+        method = getattr(UsersClient, "get_followed_lists")
+        sig = inspect.signature(method)
+        # Check return annotation exists
+        assert (
+            sig.return_annotation is not inspect.Signature.empty
+        ), f"Method get_followed_lists should have return type annotation"
+
+
+    def test_get_followed_lists_pagination_params(self):
+        """Test that get_followed_lists has pagination parameters."""
+        method = getattr(UsersClient, "get_followed_lists")
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have pagination-related parameters
+        pagination_params = [
+            "pagination_token",
+            "max_results",
+            "next_token",
+            "cursor",
+            "limit",
+        ]
+        has_pagination_param = any(param in params for param in pagination_params)
+        assert (
+            has_pagination_param
+        ), f"Paginated method get_followed_lists should have pagination parameters"
+
+
+    def test_follow_list_exists(self):
+        """Test that follow_list method exists with correct signature."""
+        # Check method exists
+        method = getattr(UsersClient, "follow_list", None)
+        assert method is not None, f"Method follow_list does not exist on UsersClient"
+        # Check method is callable
+        assert callable(method), f"follow_list is not callable"
+        # Check method signature
+        sig = inspect.signature(method)
+        params = list(sig.parameters.keys())
+        # Should have 'self' as first parameter
+        assert len(params) >= 1, f"follow_list should have at least 'self' parameter"
+        assert (
+            params[0] == "self"
+        ), f"First parameter should be 'self', got '{params[0]}'"
+        # Check required parameters exist (excluding 'self')
+        required_params = [
+            "id",
+        ]
+        for required_param in required_params:
+            assert (
+                required_param in params
+            ), f"Required parameter '{required_param}' missing from follow_list"
         # Check optional parameters have defaults (excluding 'self')
         optional_params = []
         for optional_param in optional_params:
@@ -1068,203 +2380,14 @@ class TestUsersStructure:
                 ), f"Optional parameter '{optional_param}' should have a default value"
 
 
-    def test_unrepost_post_return_annotation(self):
-        """Test that unrepost_post has proper return type annotation."""
-        method = getattr(UsersClient, "unrepost_post")
+    def test_follow_list_return_annotation(self):
+        """Test that follow_list has proper return type annotation."""
+        method = getattr(UsersClient, "follow_list")
         sig = inspect.signature(method)
         # Check return annotation exists
         assert (
             sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unrepost_post should have return type annotation"
-
-
-    def test_get_by_usernames_exists(self):
-        """Test that get_by_usernames method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_by_usernames", None)
-        assert (
-            method is not None
-        ), f"Method get_by_usernames does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_by_usernames is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_by_usernames should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "usernames",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_by_usernames"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_by_usernames_return_annotation(self):
-        """Test that get_by_usernames has proper return type annotation."""
-        method = getattr(UsersClient, "get_by_usernames")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_by_usernames should have return type annotation"
-
-
-    def test_get_me_following_exists(self):
-        """Test that get_me_following method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_me_following", None)
-        assert (
-            method is not None
-        ), f"Method get_me_following does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_me_following is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_me_following should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = []
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_me_following"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_me_following_return_annotation(self):
-        """Test that get_me_following has proper return type annotation."""
-        method = getattr(UsersClient, "get_me_following")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_me_following should have return type annotation"
-
-
-    def test_get_me_following_pagination_params(self):
-        """Test that get_me_following has pagination parameters."""
-        method = getattr(UsersClient, "get_me_following")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_me_following should have pagination parameters"
-
-
-    def test_search_exists(self):
-        """Test that search method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "search", None)
-        assert method is not None, f"Method search does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"search is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"search should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "query",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from search"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "next_token",
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_search_return_annotation(self):
-        """Test that search has proper return type annotation."""
-        method = getattr(UsersClient, "search")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method search should have return type annotation"
-
-
-    def test_search_pagination_params(self):
-        """Test that search has pagination parameters."""
-        method = getattr(UsersClient, "search")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method search should have pagination parameters"
+        ), f"Method follow_list should have return type annotation"
 
 
     def test_get_bookmarks_exists(self):
@@ -1385,833 +2508,6 @@ class TestUsersStructure:
         ), f"Method create_bookmark should have return type annotation"
 
 
-    def test_id_unblock_exists(self):
-        """Test that id_unblock method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "id_unblock", None)
-        assert method is not None, f"Method id_unblock does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"id_unblock is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"id_unblock should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "source_user_id",
-            "target_user_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from id_unblock"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_id_unblock_return_annotation(self):
-        """Test that id_unblock has proper return type annotation."""
-        method = getattr(UsersClient, "id_unblock")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method id_unblock should have return type annotation"
-
-
-    def test_unfollow_list_exists(self):
-        """Test that unfollow_list method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "unfollow_list", None)
-        assert method is not None, f"Method unfollow_list does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"unfollow_list is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"unfollow_list should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "list_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from unfollow_list"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_unfollow_list_return_annotation(self):
-        """Test that unfollow_list has proper return type annotation."""
-        method = getattr(UsersClient, "unfollow_list")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unfollow_list should have return type annotation"
-
-
-    def test_get_followed_lists_exists(self):
-        """Test that get_followed_lists method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_followed_lists", None)
-        assert (
-            method is not None
-        ), f"Method get_followed_lists does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_followed_lists is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_followed_lists should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_followed_lists"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "list_fields",
-            "expansions",
-            "user_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_followed_lists_return_annotation(self):
-        """Test that get_followed_lists has proper return type annotation."""
-        method = getattr(UsersClient, "get_followed_lists")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_followed_lists should have return type annotation"
-
-
-    def test_get_followed_lists_pagination_params(self):
-        """Test that get_followed_lists has pagination parameters."""
-        method = getattr(UsersClient, "get_followed_lists")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_followed_lists should have pagination parameters"
-
-
-    def test_follow_list_exists(self):
-        """Test that follow_list method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "follow_list", None)
-        assert method is not None, f"Method follow_list does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"follow_list is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"follow_list should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from follow_list"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_follow_list_return_annotation(self):
-        """Test that follow_list has proper return type annotation."""
-        method = getattr(UsersClient, "follow_list")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method follow_list should have return type annotation"
-
-
-    def test_get_by_ids_exists(self):
-        """Test that get_by_ids method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_by_ids", None)
-        assert method is not None, f"Method get_by_ids does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_by_ids is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_by_ids should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "ids",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_by_ids"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_by_ids_return_annotation(self):
-        """Test that get_by_ids has proper return type annotation."""
-        method = getattr(UsersClient, "get_by_ids")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_by_ids should have return type annotation"
-
-
-    def test_get_bookmark_folders_exists(self):
-        """Test that get_bookmark_folders method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_bookmark_folders", None)
-        assert (
-            method is not None
-        ), f"Method get_bookmark_folders does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_bookmark_folders is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_bookmark_folders should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_bookmark_folders"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_bookmark_folders_return_annotation(self):
-        """Test that get_bookmark_folders has proper return type annotation."""
-        method = getattr(UsersClient, "get_bookmark_folders")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_bookmark_folders should have return type annotation"
-
-
-    def test_get_bookmark_folders_pagination_params(self):
-        """Test that get_bookmark_folders has pagination parameters."""
-        method = getattr(UsersClient, "get_bookmark_folders")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_bookmark_folders should have pagination parameters"
-
-
-    def test_create_bookmark_folder_exists(self):
-        """Test that create_bookmark_folder method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "create_bookmark_folder", None)
-        assert (
-            method is not None
-        ), f"Method create_bookmark_folder does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"create_bookmark_folder is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"create_bookmark_folder should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from create_bookmark_folder"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_create_bookmark_folder_return_annotation(self):
-        """Test that create_bookmark_folder has proper return type annotation."""
-        method = getattr(UsersClient, "create_bookmark_folder")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method create_bookmark_folder should have return type annotation"
-
-
-    def test_like_post_exists(self):
-        """Test that like_post method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "like_post", None)
-        assert method is not None, f"Method like_post does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"like_post is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"like_post should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from like_post"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_like_post_return_annotation(self):
-        """Test that like_post has proper return type annotation."""
-        method = getattr(UsersClient, "like_post")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method like_post should have return type annotation"
-
-
-    def test_get_by_username_exists(self):
-        """Test that get_by_username method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_by_username", None)
-        assert (
-            method is not None
-        ), f"Method get_by_username does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_by_username is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_by_username should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "username",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_by_username"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_by_username_return_annotation(self):
-        """Test that get_by_username has proper return type annotation."""
-        method = getattr(UsersClient, "get_by_username")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_by_username should have return type annotation"
-
-
-    def test_repost_post_exists(self):
-        """Test that repost_post method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "repost_post", None)
-        assert method is not None, f"Method repost_post does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"repost_post is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"repost_post should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from repost_post"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_repost_post_return_annotation(self):
-        """Test that repost_post has proper return type annotation."""
-        method = getattr(UsersClient, "repost_post")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method repost_post should have return type annotation"
-
-
-    def test_unmute_user_exists(self):
-        """Test that unmute_user method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "unmute_user", None)
-        assert method is not None, f"Method unmute_user does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"unmute_user is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"unmute_user should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "source_user_id",
-            "target_user_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from unmute_user"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_unmute_user_return_annotation(self):
-        """Test that unmute_user has proper return type annotation."""
-        method = getattr(UsersClient, "unmute_user")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method unmute_user should have return type annotation"
-
-
-    def test_get_blocking_exists(self):
-        """Test that get_blocking method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_blocking", None)
-        assert method is not None, f"Method get_blocking does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_blocking is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_blocking should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_blocking"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_blocking_return_annotation(self):
-        """Test that get_blocking has proper return type annotation."""
-        method = getattr(UsersClient, "get_blocking")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_blocking should have return type annotation"
-
-
-    def test_get_blocking_pagination_params(self):
-        """Test that get_blocking has pagination parameters."""
-        method = getattr(UsersClient, "get_blocking")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_blocking should have pagination parameters"
-
-
-    def test_id_block_exists(self):
-        """Test that id_block method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "id_block", None)
-        assert method is not None, f"Method id_block does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"id_block is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"id_block should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from id_block"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_id_block_return_annotation(self):
-        """Test that id_block has proper return type annotation."""
-        method = getattr(UsersClient, "id_block")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method id_block should have return type annotation"
-
-
-    def test_get_mentions_exists(self):
-        """Test that get_mentions method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_mentions", None)
-        assert method is not None, f"Method get_mentions does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_mentions is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_mentions should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_mentions"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "start_time",
-            "end_time",
-            "since_id",
-            "until_id",
-            "post_fields",
-            "expansions",
-            "user_fields",
-            "media_fields",
-            "poll_fields",
-            "place_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_mentions_return_annotation(self):
-        """Test that get_mentions has proper return type annotation."""
-        method = getattr(UsersClient, "get_mentions")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_mentions should have return type annotation"
-
-
-    def test_get_mentions_pagination_params(self):
-        """Test that get_mentions has pagination parameters."""
-        method = getattr(UsersClient, "get_mentions")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_mentions should have pagination parameters"
-
-
-    def test_get_pinned_lists_exists(self):
-        """Test that get_pinned_lists method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_pinned_lists", None)
-        assert (
-            method is not None
-        ), f"Method get_pinned_lists does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_pinned_lists is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_pinned_lists should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_pinned_lists"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "list_fields",
-            "expansions",
-            "user_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_pinned_lists_return_annotation(self):
-        """Test that get_pinned_lists has proper return type annotation."""
-        method = getattr(UsersClient, "get_pinned_lists")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_pinned_lists should have return type annotation"
-
-
-    def test_pin_list_exists(self):
-        """Test that pin_list method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "pin_list", None)
-        assert method is not None, f"Method pin_list does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"pin_list is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"pin_list should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from pin_list"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_pin_list_return_annotation(self):
-        """Test that pin_list has proper return type annotation."""
-        method = getattr(UsersClient, "pin_list")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method pin_list should have return type annotation"
-
-
     def test_get_following_exists(self):
         """Test that get_following method exists with correct signature."""
         # Check method exists
@@ -2323,351 +2619,55 @@ class TestUsersStructure:
         ), f"Method follow_user should have return type annotation"
 
 
-    def test_get_by_id_exists(self):
-        """Test that get_by_id method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_by_id", None)
-        assert method is not None, f"Method get_by_id does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_by_id is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_by_id should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_by_id"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_by_id_return_annotation(self):
-        """Test that get_by_id has proper return type annotation."""
-        method = getattr(UsersClient, "get_by_id")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_by_id should have return type annotation"
-
-
-    def test_get_bookmarks_by_folder_id_exists(self):
-        """Test that get_bookmarks_by_folder_id method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_bookmarks_by_folder_id", None)
-        assert (
-            method is not None
-        ), f"Method get_bookmarks_by_folder_id does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_bookmarks_by_folder_id is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert (
-            len(params) >= 1
-        ), f"get_bookmarks_by_folder_id should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-            "folder_id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_bookmarks_by_folder_id"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_bookmarks_by_folder_id_return_annotation(self):
-        """Test that get_bookmarks_by_folder_id has proper return type annotation."""
-        method = getattr(UsersClient, "get_bookmarks_by_folder_id")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_bookmarks_by_folder_id should have return type annotation"
-
-
-    def test_get_bookmarks_by_folder_id_pagination_params(self):
-        """Test that get_bookmarks_by_folder_id has pagination parameters."""
-        method = getattr(UsersClient, "get_bookmarks_by_folder_id")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_bookmarks_by_folder_id should have pagination parameters"
-
-
-    def test_get_followers_exists(self):
-        """Test that get_followers method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_followers", None)
-        assert method is not None, f"Method get_followers does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_followers is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_followers should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_followers"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_followers_return_annotation(self):
-        """Test that get_followers has proper return type annotation."""
-        method = getattr(UsersClient, "get_followers")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_followers should have return type annotation"
-
-
-    def test_get_followers_pagination_params(self):
-        """Test that get_followers has pagination parameters."""
-        method = getattr(UsersClient, "get_followers")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_followers should have pagination parameters"
-
-
-    def test_get_muting_exists(self):
-        """Test that get_muting method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "get_muting", None)
-        assert method is not None, f"Method get_muting does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"get_muting is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"get_muting should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from get_muting"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = [
-            "max_results",
-            "pagination_token",
-            "user_fields",
-            "expansions",
-            "post_fields",
-        ]
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_get_muting_return_annotation(self):
-        """Test that get_muting has proper return type annotation."""
-        method = getattr(UsersClient, "get_muting")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method get_muting should have return type annotation"
-
-
-    def test_get_muting_pagination_params(self):
-        """Test that get_muting has pagination parameters."""
-        method = getattr(UsersClient, "get_muting")
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have pagination-related parameters
-        pagination_params = [
-            "pagination_token",
-            "max_results",
-            "next_token",
-            "cursor",
-            "limit",
-        ]
-        has_pagination_param = any(param in params for param in pagination_params)
-        assert (
-            has_pagination_param
-        ), f"Paginated method get_muting should have pagination parameters"
-
-
-    def test_mute_user_exists(self):
-        """Test that mute_user method exists with correct signature."""
-        # Check method exists
-        method = getattr(UsersClient, "mute_user", None)
-        assert method is not None, f"Method mute_user does not exist on UsersClient"
-        # Check method is callable
-        assert callable(method), f"mute_user is not callable"
-        # Check method signature
-        sig = inspect.signature(method)
-        params = list(sig.parameters.keys())
-        # Should have 'self' as first parameter
-        assert len(params) >= 1, f"mute_user should have at least 'self' parameter"
-        assert (
-            params[0] == "self"
-        ), f"First parameter should be 'self', got '{params[0]}'"
-        # Check required parameters exist (excluding 'self')
-        required_params = [
-            "id",
-        ]
-        for required_param in required_params:
-            assert (
-                required_param in params
-            ), f"Required parameter '{required_param}' missing from mute_user"
-        # Check optional parameters have defaults (excluding 'self')
-        optional_params = []
-        for optional_param in optional_params:
-            if optional_param in params:
-                param_obj = sig.parameters[optional_param]
-                assert (
-                    param_obj.default is not inspect.Parameter.empty
-                ), f"Optional parameter '{optional_param}' should have a default value"
-
-
-    def test_mute_user_return_annotation(self):
-        """Test that mute_user has proper return type annotation."""
-        method = getattr(UsersClient, "mute_user")
-        sig = inspect.signature(method)
-        # Check return annotation exists
-        assert (
-            sig.return_annotation is not inspect.Signature.empty
-        ), f"Method mute_user should have return type annotation"
-
-
     def test_all_expected_methods_exist(self):
         """Test that all expected methods exist on the client."""
         expected_methods = [
-            "get_me_followers",
-            "unpin_list",
-            "get_timeline",
-            "get_affiliates",
-            "get_me",
-            "get_owned_lists",
-            "get_reposts_of_me",
-            "get_liked_posts",
-            "unlike_post",
-            "get_list_memberships",
-            "get_public_key",
-            "get_posts",
-            "block_dms",
-            "get_public_keys",
-            "unfollow_user",
-            "delete_bookmark",
-            "unblock_dms",
-            "unrepost_post",
-            "get_by_usernames",
             "get_me_following",
-            "search",
-            "get_bookmarks",
-            "create_bookmark",
-            "id_unblock",
             "unfollow_list",
-            "get_followed_lists",
-            "follow_list",
-            "get_by_ids",
+            "get_public_keys",
             "get_bookmark_folders",
             "create_bookmark_folder",
-            "like_post",
-            "get_by_username",
-            "repost_post",
-            "unmute_user",
+            "delete_bookmark",
+            "get_affiliates",
+            "get_me_followers",
+            "get_owned_lists",
+            "get_public_key",
+            "unpin_list",
+            "block_dms",
             "get_blocking",
             "id_block",
-            "get_mentions",
-            "get_pinned_lists",
-            "pin_list",
-            "get_following",
-            "follow_user",
-            "get_by_id",
-            "get_bookmarks_by_folder_id",
-            "get_followers",
             "get_muting",
             "mute_user",
+            "unrepost_post",
+            "get_posts",
+            "unmute_user",
+            "get_liked_posts",
+            "get_timeline",
+            "get_by_username",
+            "get_me",
+            "repost_post",
+            "get_by_usernames",
+            "search",
+            "unlike_post",
+            "get_list_memberships",
+            "get_followers",
+            "get_mentions",
+            "id_unblock",
+            "unfollow_user",
+            "get_by_id",
+            "like_post",
+            "get_pinned_lists",
+            "pin_list",
+            "get_reposts_of_me",
+            "get_bookmarks_by_folder_id",
+            "unblock_dms",
+            "get_by_ids",
+            "get_followed_lists",
+            "follow_list",
+            "get_bookmarks",
+            "create_bookmark",
+            "get_following",
+            "follow_user",
         ]
         for expected_method in expected_methods:
             assert hasattr(

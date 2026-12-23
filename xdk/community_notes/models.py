@@ -17,8 +17,8 @@ from pydantic import BaseModel, Field, ConfigDict, RootModel
 
 from .. import schemas
 
-# Response model for delete
-DeleteResponse = schemas.DeleteCommunityNotesResponse
+# Response model for search_written
+SearchWrittenResponse = schemas.SearchCommunityNotesWrittenResponse
 
 
 # Request model for evaluate
@@ -37,13 +37,13 @@ CreateRequest = schemas.CreateCommunityNotesRequest
 CreateResponse = schemas.CreateCommunityNotesResponse
 
 
-# Response model for get_quota
-GetQuotaResponse = schemas.GetCommunityNotesQuotaResponse
-
-
 # Response model for search_eligible_posts
 SearchEligiblePostsResponse = schemas.SearchEligiblePostsResponse
 
 
-# Response model for search_written
-SearchWrittenResponse = schemas.SearchCommunityNotesWrittenResponse
+# Response model for get_quota
+GetQuotaResponse = schemas.GetCommunityNotesQuotaResponse
+
+
+# Response model for delete
+DeleteResponse = schemas.DeleteCommunityNotesResponse

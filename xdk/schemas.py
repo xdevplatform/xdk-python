@@ -9453,6 +9453,10 @@ class LinkCallCalendarResponseData(BaseModel):
         default=None,
         description="Email address of the linked calendar account, when reported.",
     )
+    exclude_from_busy: Optional[bool] = Field(
+        default=None,
+        description="Whether events from this linked calendar are excluded from availability checks, when reported.",
+    )
     link_id: Optional[str] = Field(
         default=None,
         description="Opaque identifier for this linked calendar row, when reported.",
@@ -9463,6 +9467,10 @@ class LinkCallCalendarResponseData(BaseModel):
     read_only: Optional[bool] = Field(
         default=None,
         description="Whether the linked calendar is read-only, when reported.",
+    )
+    write_target: Optional[bool] = Field(
+        default=None,
+        description="Whether this linked calendar is the write-back target for scheduled calls, when reported.",
     )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
@@ -9506,6 +9514,61 @@ class ListBroadcastsResponse(BaseModel):
     data: Optional[List["Broadcast"]] = Field(default=None)
     errors: Optional[List["Problem"]] = Field(default=None)
     meta: Optional["ListBroadcastsResponseMeta"] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class ListCallCalendarsResponseMeta(BaseModel):
+    """Nested model for ListCallCalendarsResponseMeta"""
+
+    result_count: Optional[int] = Field(
+        default=None, description="Number of items in the data array."
+    )
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class ListCallCalendarsResponse(BaseModel):
+    """Model for ListCallCalendarsResponse"""
+
+    data: Optional[List["ListCallCalendarsResponseData"]] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+    meta: Optional["ListCallCalendarsResponseMeta"] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class ListCallCalendarsResponseData(BaseModel):
+    """Model for ListCallCalendarsResponseData"""
+
+    provider: str = Field(
+        description="Calendar provider that was linked: google or outlook."
+    )
+    source: str = Field(description="How the calendar was linked: grok or direct.")
+    status: str = Field(description="State of the link: linked or revoked.")
+    account_email: Optional[str] = Field(
+        default=None,
+        description="Email address of the linked calendar account, when reported.",
+    )
+    exclude_from_busy: Optional[bool] = Field(
+        default=None,
+        description="Whether events from this linked calendar are excluded from availability checks, when reported.",
+    )
+    link_id: Optional[str] = Field(
+        default=None,
+        description="Opaque identifier for this linked calendar row, when reported.",
+    )
+    linked_at: Optional[str] = Field(
+        default=None, description="When the calendar was linked (RFC 3339)."
+    )
+    read_only: Optional[bool] = Field(
+        default=None,
+        description="Whether the linked calendar is read-only, when reported.",
+    )
+    write_target: Optional[bool] = Field(
+        default=None,
+        description="Whether this linked calendar is the write-back target for scheduled calls, when reported.",
+    )
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
@@ -13530,6 +13593,23 @@ class UnlikePostResponseData(BaseModel):
     """Model for UnlikePostResponseData"""
 
     liked: bool = Field(description="Whether the Post is liked.")
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UnlinkCallCalendarResponse(BaseModel):
+    """Model for UnlinkCallCalendarResponse"""
+
+    data: Optional["UnlinkCallCalendarResponseData"] = Field(default=None)
+    errors: Optional[List["Problem"]] = Field(default=None)
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+
+class UnlinkCallCalendarResponseData(BaseModel):
+    """Model for UnlinkCallCalendarResponseData"""
+
+    unlinked: bool = Field(description="Whether the calendar link was unlinked.")
 
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
